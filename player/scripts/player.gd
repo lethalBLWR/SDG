@@ -1,5 +1,9 @@
 class_name Player extends CharacterBody2D
 
+#region / export variables
+@export var move_speed : float = 100
+#endregion
+
 #region / state machine variables
 var states : Array[PlayerState]
 var current_state : PlayerState :
@@ -22,6 +26,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	pass
 
 func _process(_delta: float) -> void:
+	update_direction()
 	change_state( current_state.process( _delta ))
 	pass
 

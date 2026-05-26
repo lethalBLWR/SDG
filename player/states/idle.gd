@@ -20,11 +20,11 @@ func handle_input(_event : InputEvent) -> PlayerState:
 #what happens each process tick of this state?
 func process(_delta: float) -> PlayerState:
 	if player.direction.x != 0:
-		print("Moving!")
 		return run
 	return next_state
 	
 #what happens each physics_process tick of this state?
 func physics_process(_delta: float) -> PlayerState:
+	player.velocity.x = 0
 	return next_state
 	
