@@ -7,6 +7,8 @@ var next_state : PlayerState
 #region / state preferences
 # reference to all other states
 
+@onready var idle: PlayerStateIdle = %Idle
+@onready var run: PlayerStateRun = %Run
 #endregion
 
 #what happens when the state is initialized?

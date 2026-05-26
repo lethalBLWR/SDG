@@ -6,6 +6,7 @@ func init() -> void:
 	
 #what happens when we enter this state?
 func enter() -> void:
+	#Play animation
 	pass
 	
 #what happens when we exit this state?
@@ -18,6 +19,9 @@ func handle_input(_event : InputEvent) -> PlayerState:
 	
 #what happens each process tick of this state?
 func process(_delta: float) -> PlayerState:
+	if player.direction.x != 0:
+		print("Moving!")
+		return run
 	return next_state
 	
 #what happens each physics_process tick of this state?
