@@ -9,6 +9,9 @@ var next_state : PlayerState
 
 @onready var idle: PlayerStateIdle = %Idle
 @onready var run: PlayerStateRun = %Run
+@onready var jump: PlayerStateJump = %Jump
+@onready var fall: PlayerStateFall = %Fall
+
 #endregion
 
 #what happens when the state is initialized?
