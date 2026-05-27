@@ -27,5 +27,18 @@ texture = SubResource("GradientTexture2D_rupst")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1696581770]
 shape = SubResource("RectangleShape2D_wt17y")
 
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=781791580]
+position = Vector2(1345, 1097)
+rotation = 1.5707964
+scale = Vector2(11.348757, 2.445)
+texture = SubResource("GradientTexture2D_rupst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D2" unique_id=357925590]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=2101116183]
+shape = SubResource("RectangleShape2D_wt17y")
+
 [node name="Player" parent="." unique_id=1570350992 instance=ExtResource("1_rupst")]
-position = Vector2(1012, 954)
+position = Vector2(1014, 956)
+move_speed = 350.0
+jump_velocity = 600.0
