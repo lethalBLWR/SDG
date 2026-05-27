@@ -15,6 +15,7 @@ var previous_state : PlayerState :
 
 #region / standard variables
 var direction : Vector2 = Vector2.ZERO
+# This is a constant that describes the gravity that acts on the player
 var gravity : float = 1800
 var gravity_multiplier : float = 1.0
 #endregion
