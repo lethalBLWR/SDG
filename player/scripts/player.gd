@@ -1,7 +1,7 @@
 class_name Player extends CharacterBody2D
 
 #region / export variables
-@export var move_speed : float = 400
+@export var move_speed : float = 800
 @export var jump_velocity : float = 550
 #endregion
 

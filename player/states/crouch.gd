@@ -1,5 +1,6 @@
 class_name PlayerStateCrouch extends PlayerState
 
+@export var deceleration_rate : float = 10
 #what happens when the state is initialized?
 func init() -> void:
 	pass
@@ -21,13 +22,13 @@ func handle_input(_event : InputEvent) -> PlayerState:
 	
 #what happens each process tick of this state?
 func process(_delta: float) -> PlayerState:
-	#if player.direction.x != 0:
-		#return run
+	if player.direction.y <= 0.5:
+		return idle
 	return next_state
 	
 #what happens each physics_process tick of this state?
 func physics_process(_delta: float) -> PlayerState:
-	player.velocity.x = 0
+	player.velocity.x =- player.velocity.x * deceleration_rate * _delta
 	if player.is_on_floor() == false:
 		return fall
 	return next_state

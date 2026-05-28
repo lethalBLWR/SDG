@@ -43,7 +43,11 @@ script = ExtResource("6_g6k8r")
 position = Vector2(0, -72)
 texture = SubResource("PlaceholderTexture2D_kqu6x")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1392643701]
+[node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1392643701]
+position = Vector2(0, -71)
+shape = SubResource("RectangleShape2D_oul6g")
+
+[node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=1897937219]
 position = Vector2(0, -71)
 shape = SubResource("RectangleShape2D_oul6g")
 
