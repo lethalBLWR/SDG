@@ -1,5 +1,14 @@
 class_name Player extends CharacterBody2D
 
+
+#region / on-ready variables
+
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var collision_stand: CollisionShape2D = $CollisionStand
+@onready var collision_crouch: CollisionShape2D = %CollisionCrouch
+#endregion
+
+
 #region / export variables
 @export var move_speed : float = 800
 @export var jump_velocity : float = 550

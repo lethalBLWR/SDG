@@ -15,6 +15,17 @@ fill_to = Vector2(0, 0)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wt17y"]
 size = Vector2(32, 32)
 
+[sub_resource type="Gradient" id="Gradient_rupst"]
+offsets = PackedFloat32Array(0, 0.5377358, 0.6509434, 0.8805031, 0.990566)
+colors = PackedColorArray(0.078431375, 0.73333335, 1, 1, 0.6795499, 0.99999994, 0.8983675, 1, 0.6795499, 0.99999994, 0.8983675, 1, 0.6795499, 0.99999994, 0.8983675, 1, 0.6795499, 0.99999994, 0.8983675, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wt17y"]
+gradient = SubResource("Gradient_rupst")
+fill_to = Vector2(2, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m8u5f"]
+size = Vector2(63.439163, 62.399963)
+
 [node name="playground" type="Node2D" unique_id=1868460436]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1236697203]
@@ -39,6 +50,19 @@ texture = SubResource("GradientTexture2D_rupst")
 shape = SubResource("RectangleShape2D_wt17y")
 
 [node name="Player" parent="." unique_id=1570350992 instance=ExtResource("1_rupst")]
-position = Vector2(1014, 956)
+position = Vector2(769, 761)
 move_speed = 350.0
 jump_velocity = 600.0
+
+[node name="OneWayPlatform" type="Sprite2D" parent="." unique_id=1423118521]
+position = Vector2(769, 824.00006)
+scale = Vector2(4.0117183, 0.6249998)
+texture = SubResource("GradientTexture2D_wt17y")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="OneWayPlatform" unique_id=1845490365]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OneWayPlatform/StaticBody2D" unique_id=1568679672]
+position = Vector2(-0.18696594, -0.00012207031)
+scale = Vector2(0.9999996, 0.9999999)
+shape = SubResource("RectangleShape2D_m8u5f")
+one_way_collision = true

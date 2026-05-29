@@ -8,11 +8,19 @@ func init() -> void:
 #what happens when we enter this state?
 func enter() -> void:
 	#Play animation
-	pass
+	player.collision_stand.disabled = true
+	player.collision_crouch.disabled = false
+	player.sprite.scale.y = 0.625
+	player.sprite.position.y = -15
 	
 #what happens when we exit this state?
 func exit() -> void:
-	pass
+	player.collision_stand.disabled = false
+	player.collision_crouch.disabled = true
+	player.sprite.scale.y = 1
+	player.sprite.position.y = -24
+
+	
 	
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
