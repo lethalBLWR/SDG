@@ -41,6 +41,7 @@ script = ExtResource("5_g6k8r")
 [node name="Crouch" type="Node" parent="States" unique_id=2012057337]
 unique_name_in_owner = true
 script = ExtResource("6_g6k8r")
+deceleration_rate = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=607454010]
 position = Vector2(0, -72)
@@ -66,5 +67,6 @@ text = "label"
 horizontal_alignment = 1
 
 [node name="OneWayPlatformRayCast" type="RayCast2D" parent="." unique_id=1995391742]
+unique_name_in_owner = true
 target_position = Vector2(0, 4)
 collision_mask = 3
