@@ -41,7 +41,6 @@ script = ExtResource("5_g6k8r")
 [node name="Crouch" type="Node" parent="States" unique_id=2012057337]
 unique_name_in_owner = true
 script = ExtResource("6_g6k8r")
-deceleration_rate = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=607454010]
 position = Vector2(0, -72)
@@ -53,7 +52,6 @@ position = Vector2(1, -71)
 shape = SubResource("RectangleShape2D_g6k8r")
 
 [node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=1869039400]
-unique_name_in_owner = true
 position = Vector2(1, -41.5)
 shape = SubResource("RectangleShape2D_boad6")
 disabled = true
