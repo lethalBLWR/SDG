@@ -1,5 +1,7 @@
 class_name PlayerStateJump extends PlayerState
 
+
+@export var jump_velocity : float = 450.0
 #what happens when the state is initialized?
 func init() -> void:
 	pass
@@ -7,6 +9,8 @@ func init() -> void:
 #what happens when we enter this state?
 func enter() -> void:
 	#Play animation
+	player.animation_player.play( "Jump" )
+	player.animation_player.pause()
 	player.velocity.y = -player.jump_velocity
 	pass
 	
@@ -22,7 +26,7 @@ func handle_input(_event : InputEvent) -> PlayerState:
 	
 #what happens each process tick of this state?
 func process(_delta: float) -> PlayerState:
-	
+	set_jump_frame()
 	return next_state
 	
 #what happens each physics_process tick of this state?
@@ -34,3 +38,8 @@ func physics_process(_delta: float) -> PlayerState:
 	player.velocity.x = player.direction.x * player.move_speed
 	return next_state
 	
+	
+func set_jump_frame() -> void:
+	var frame : float = remap(player.velocity.y,-jump_velocity,0.0, 0.0, 0.5)
+	player.animation_player.seek(frame, true)
+	pass
