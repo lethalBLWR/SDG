@@ -1,7 +1,18 @@
 class_name Player extends CharacterBody2D
 
+
+#region / on-ready variables
+
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var collision_stand: CollisionShape2D = $CollisionStand
+@onready var collision_crouch: CollisionShape2D = $CollisionCrouch
+@onready var one_way_platform_ray_cast: RayCast2D = %OneWayPlatformRayCast
+
+#endregion
+
+
 #region / export variables
-@export var move_speed : float = 400
+@export var move_speed : float = 800
 @export var jump_velocity : float = 550
 #endregion
 
@@ -16,9 +27,9 @@ var previous_state : PlayerState :
 #region / standard variables
 var direction : Vector2 = Vector2.ZERO
 # This is a constant that describes the gravity that acts on the player
-var gravity : float = 1800
-var gravity_multiplier : float = 1.0
-#endregion
+var gravity : float = 800
+var gravity_multiplier : float = 1.5
+ #endregion
 
 func _ready() -> void:
 	initialize_states()
