@@ -57,7 +57,7 @@ var gravity_multiplier : float = 1.5
 #endregion
 
 func _ready() -> void:
-	Engine.time_scale = 0.5
+	
 	initialize_states()
 	pass
 
