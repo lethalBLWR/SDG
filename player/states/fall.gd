@@ -9,11 +9,14 @@ var buffer_timer : float = 0
 
 #what happens when the state is initialized?
 func init() -> void:
+	
 	pass
 	
 #what happens when we enter this state?
 func enter() -> void:
 	#Play animation
+	player.animation_player.play( "Jump" )
+	player.animation_player.pause()
 	player.gravity_multiplier = fall_gravity_multiplier
 	if player.previous_state == jump:
 		coyote_timer = 0
@@ -39,6 +42,7 @@ func handle_input(_event : InputEvent) -> PlayerState:
 func process(_delta: float) -> PlayerState:
 	coyote_timer -= _delta
 	buffer_timer -= _delta
+	set_jump_frame()
 	return next_state
 	
 #what happens each physics_process tick of this state?
@@ -50,3 +54,8 @@ func physics_process(_delta: float) -> PlayerState:
 	player.velocity.x = player.direction.x * player.move_speed
 	return next_state
 	
+	
+func set_jump_frame() -> void:
+	var frame : float = remap(player.velocity.y,0.0, player.max_fall_velocity, 0.5, 1)
+	player.animation_player.seek(frame, true)
+	pass
