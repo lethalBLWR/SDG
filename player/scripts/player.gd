@@ -129,13 +129,12 @@ func change_state( new_state : PlayerState) -> void:
 	states.resize( 3 )
 	# Keep a label that holds the current state's name. 
 	# This name is then going to be displayed, above the
-	# player
+	# player 
 	$Label.text = current_state.name
 	pass
 	
 func update_direction() -> void:
 	var prev_direction : Vector2 = direction
-
 	var x_axis = Input.get_axis("left", "right")
 	var y_axis = Input.get_axis("up", "down")
 	direction = Vector2(x_axis, y_axis)
