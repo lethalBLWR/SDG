@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://b5rlnwgjeruir" path="res://player/states/jump.gd" id="4_qjkh3"]
 [ext_resource type="Script" uid="uid://byxj7udnbsf2f" path="res://player/states/fall.gd" id="5_g6k8r"]
 [ext_resource type="Script" uid="uid://bhyxkcyi1vovb" path="res://player/states/crouch.gd" id="6_g6k8r"]
-[ext_resource type="Texture2D" uid="uid://dj3mf546ecu3h" path="res://Sprites/MC_SpriteSheet_2.png" id="7_boad6"]
+[ext_resource type="Texture2D" uid="uid://h038wfnnbed" path="res://Sprites/11MC_SpriteSheet_test.png" id="7_boad6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -81,22 +81,10 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-2, -83)]
-}
 
 [sub_resource type="Animation" id="Animation_8t03j"]
 resource_name = "Run"
-length = 0.8333375248353928
+length = 0.6666708532016724
 loop_mode = 1
 step = 0.041666668
 tracks/0/type = "value"
@@ -106,22 +94,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.20833333, 0.41666666, 0.625),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.083333336, 0.25, 0.41666666, 0.5833333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [6, 7, 8, 9]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = false
-tracks/1/path = NodePath("Sprite2D:position")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.0060984334, 0.20833334, 0.4166667, 0.625),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [Vector2(-2, -85), Vector2(-2, -86), Vector2(-2, -87), Vector2(-2, -86)]
+"values": [6, 7, 8, 9, 6]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_boad6"]
@@ -163,8 +139,8 @@ unique_name_in_owner = true
 script = ExtResource("6_g6k8r")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=607454010]
-position = Vector2(-2, -83)
-scale = Vector2(0.16565624, 0.16565624)
+position = Vector2(0, -77.00001)
+scale = Vector2(0.30520704, 0.30520704)
 texture = ExtResource("7_boad6")
 hframes = 6
 vframes = 4
