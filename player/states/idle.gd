@@ -28,10 +28,20 @@ func process(_delta: float) -> PlayerState:
 	return next_state
 	
 	
+func _player_can_fall_through_one_way_platform() -> bool:
+	if player.is_on_floor() == false: 
+		return false
+	if player.animation_player.is_playing():
+		return false
+	player.one_way_platform_shape_cast.force_shapecast_update()
+	return player.one_way_platform_shape_cast.is_colliding()
+	
+	
 #what happens each physics_process tick of this state?
 func physics_process(_delta: float) -> PlayerState:
 	player.velocity.x = 0
+	if _player_can_fall_through_one_way_platform():
+		player.position.y += 4
 	if player.is_on_floor() == false:
 		return fall
 	return next_state
-	

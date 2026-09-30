@@ -137,6 +137,7 @@ script = ExtResource("5_g6k8r")
 [node name="Crouch" type="Node" parent="States" unique_id=2012057337]
 unique_name_in_owner = true
 script = ExtResource("6_g6k8r")
+deceleration_rate = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=607454010]
 position = Vector2(0, -77.00001)
