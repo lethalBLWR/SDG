@@ -1,4 +1,5 @@
 class_name PlayerStateIdle extends PlayerState
+@export var deceleration_rate : float = 10
 
 #what happens when the state is initialized?
 func init() -> void:

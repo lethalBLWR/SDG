@@ -1,4 +1,5 @@
 class_name PlayerStateJump extends PlayerState
+@export var deceleration_rate : float = 10
 
 
 @export var jump_velocity : float = 450.0

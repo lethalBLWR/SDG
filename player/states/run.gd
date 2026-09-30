@@ -1,4 +1,5 @@
 class_name PlayerStateRun extends PlayerState
+@export var deceleration_rate : float = 10
 
 
 
