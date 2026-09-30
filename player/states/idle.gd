@@ -24,7 +24,7 @@ func process(_delta: float) -> PlayerState:
 	if player.direction.x != 0:
 		return run
 	elif player.direction.y > 0.5:
-		return crouch	
+		return fall	
 	return next_state
 	
 	

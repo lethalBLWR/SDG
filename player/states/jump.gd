@@ -11,12 +11,15 @@ func enter() -> void:
 	#Play animation
 	player.animation_player.play( "Jump" )
 	player.animation_player.pause()
+	player.collision_stand.disabled = true
+	player.collision_crouch.disabled = false
 	player.velocity.y = -player.jump_velocity
 	pass
 	
 #what happens when we exit this state?
 func exit() -> void:
 	pass
+	
 	
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:

@@ -26,9 +26,22 @@ func enter() -> void:
 	
 #what happens when we exit this state?
 func exit() -> void:
+	player.collision_stand.disabled = false
+	player.collision_crouch.disabled = true
 	player.gravity_multiplier = 1.0
-	pass
 	
+	pass
+
+
+func _player_can_fall_through_one_way_platform() -> bool:
+	if player.is_on_floor() == false: 
+		return false
+	if player.animation_player.is_playing():
+		return false
+	player.one_way_platform_shape_cast.force_shapecast_update()
+	return player.one_way_platform_shape_cast.is_colliding()
+	
+
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
 	if _event.is_action_pressed("jump"):
@@ -43,6 +56,8 @@ func process(_delta: float) -> PlayerState:
 	coyote_timer -= _delta
 	buffer_timer -= _delta
 	set_jump_frame()
+	if _player_can_fall_through_one_way_platform():
+		player.position.y += 4
 	return next_state
 	
 #what happens each physics_process tick of this state?
