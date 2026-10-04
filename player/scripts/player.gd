@@ -19,9 +19,9 @@ class_name Player extends CharacterBody2D
 # for when the player is standing/running
 
 @onready var collision_stand: CollisionShape2D = $CollisionStand
-# A variable to hold the collision shape for when the 
-# character is crouching
-@onready var collision_crouch: CollisionShape2D = $CollisionCrouch
+
+
+
 # This variable holds a one way shape cast, which scans 
 # underneath a region of space. Note: it is more 
 # computationally heavy and should not be used for a lot
@@ -37,6 +37,7 @@ class_name Player extends CharacterBody2D
 @export var move_speed : float = 800
 @export var jump_velocity : float = 550
 @export var max_fall_velocity : float = 600.0
+@onready var drop_timer : Timer = $Timer
 #endregion
 
 #region / state machine variables
@@ -56,8 +57,32 @@ var gravity : float = 800
 var gravity_multiplier : float = 1.5
 #endregion
 
+func drop_through() -> void:
+	# If the timer is still running, we're already mid-drop,
+	# so don't start another one
+	if !(drop_timer.is_stopped()):   
+		return
+	# Turn off mask layer 2 (One Way Platform) 
+	# so the player stops colliding with one-way platforms and falls through.
+	set_collision_mask_value(2, false)  
+	# Start the drop timer (length set by Wait Time in the Inspector). When it
+	# finishes, _on_timer_timeout() turns mask layer 2 back on."
+	drop_timer.start()                   
+	
+func can_drop_through() -> bool:
+	if  !is_on_floor():
+			return false
+	one_way_platform_shape_cast.force_shapecast_update()
+	return one_way_platform_shape_cast.is_colliding()
+		
+		
+func _on_timer_timeout() -> void:
+	set_collision_mask_value(2, true)    # see one-way platforms again
+	
+	
 func _ready() -> void:
 	
+	drop_timer.timeout.connect(_on_timer_timeout)
 	initialize_states()
 	pass
 
@@ -108,6 +133,7 @@ func initialize_states() -> void:
 	
 # Pass to a new state, if and change the current state to the
 # state that we just added. If null, exit out of the program
+# Returns a PlayerState
 func change_state( new_state : PlayerState) -> void:
 	if new_state == null:
 		return
@@ -119,6 +145,8 @@ func change_state( new_state : PlayerState) -> void:
 	# and run it 
 	if current_state:
 		current_state.exit()
+		
+		
 	# Adds the new state that you are on to front of the 
 	# array, making it the current state
 	states.push_front( new_state )

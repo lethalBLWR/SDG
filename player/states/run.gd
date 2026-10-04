@@ -27,7 +27,8 @@ func handle_input(_event : InputEvent) -> PlayerState:
 func process(_delta: float) -> PlayerState:
 	if player.direction.x == 0:
 		return idle
-	elif player.direction.y > 0.5:
+	elif player.direction.y > 0.5 && player.can_drop_through():
+		player.drop_through()
 		return fall
 	return next_state
 	

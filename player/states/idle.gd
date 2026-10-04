@@ -17,14 +17,19 @@ func exit() -> void:
 func handle_input(_event : InputEvent) -> PlayerState:
 	if _event.is_action_pressed("jump"):
 		return jump
+	if _event.is_action_pressed("down") and player.can_drop_through():
+		player.drop_through()
+		return fall
+	
 	return next_state
 	
 #what happens each process tick of this state?
 func process(_delta: float) -> PlayerState:
 	if player.direction.x != 0:
 		return run
-	elif player.direction.y > 0.5:
-		return fall	
+	elif player.direction.y > 0.5 and player.can_drop_through():
+		player.drop_through()
+		return fall
 	return next_state
 	
 	

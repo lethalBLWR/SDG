@@ -5,33 +5,11 @@
 [ext_resource type="Script" uid="uid://dnb2nu1wxj03f" path="res://player/states/run.gd" id="3_g1dw6"]
 [ext_resource type="Script" uid="uid://b5rlnwgjeruir" path="res://player/states/jump.gd" id="4_qjkh3"]
 [ext_resource type="Script" uid="uid://byxj7udnbsf2f" path="res://player/states/fall.gd" id="5_g6k8r"]
-[ext_resource type="Script" uid="uid://bhyxkcyi1vovb" path="res://player/states/crouch.gd" id="6_g6k8r"]
 [ext_resource type="Texture2D" uid="uid://c5q4oa548kelo" path="res://Sprites/MC_Sprites_V3.png" id="7_boad6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
 height = 118.0
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_boad6"]
-radius = 20.0
-height = 118.0
-
-[sub_resource type="Animation" id="Animation_rgyib"]
-resource_name = "Crouch"
-length = 0.001
-step = 0.066
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 1,
-"values": []
-}
 
 [sub_resource type="Animation" id="Animation_g6k8r"]
 resource_name = "Idle"
@@ -102,7 +80,6 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_boad6"]
 _data = {
-&"Crouch": SubResource("Animation_rgyib"),
 &"Idle": SubResource("Animation_g6k8r"),
 &"Jump": SubResource("Animation_hg6s5"),
 &"RESET": SubResource("Animation_boad6"),
@@ -113,6 +90,7 @@ _data = {
 size = Vector2(67, 5)
 
 [node name="Player" type="CharacterBody2D" unique_id=1570350992]
+floor_snap_length = 4.0
 script = ExtResource("1_oul6g")
 move_speed = 200.0
 
@@ -134,10 +112,6 @@ script = ExtResource("4_qjkh3")
 unique_name_in_owner = true
 script = ExtResource("5_g6k8r")
 
-[node name="Crouch" type="Node" parent="States" unique_id=2012057337]
-unique_name_in_owner = true
-script = ExtResource("6_g6k8r")
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=607454010]
 position = Vector2(0, -77.00001)
 scale = Vector2(0.30520704, 0.30520704)
@@ -149,11 +123,6 @@ vframes = 4
 unique_name_in_owner = true
 position = Vector2(-1, -59)
 shape = SubResource("CapsuleShape2D_g6k8r")
-
-[node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=1869039400]
-position = Vector2(-1, -59)
-shape = SubResource("CapsuleShape2D_boad6")
-disabled = true
 
 [node name="Label" type="Label" parent="." unique_id=160047926]
 offset_left = -49.0
@@ -168,10 +137,14 @@ libraries/ = SubResource("AnimationLibrary_boad6")
 autoplay = &"Idle"
 
 [node name="OneWayPlatformShapeCast" type="ShapeCast2D" parent="." unique_id=364304182]
-visible = false
 position = Vector2(-1, -1)
 enabled = false
 shape = SubResource("RectangleShape2D_g6k8r")
 target_position = Vector2(0, 5)
 max_results = 12
 collision_mask = 2
+
+[node name="Timer" type="Timer" parent="." unique_id=1083983936]
+process_callback = 0
+wait_time = 0.2
+one_shot = true
