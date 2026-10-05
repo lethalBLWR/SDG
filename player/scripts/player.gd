@@ -51,9 +51,12 @@ var previous_state : PlayerState :
 #endregion
 
 #region / standard variables
+# This vector starts the direction at 0
 var direction : Vector2 = Vector2.ZERO
-# This is a constant that describes the gravity that acts on the player
+# This is a constant that describes the gravity that acts on the player,
+# this determines how floaty a player is
 var gravity : float = 800
+# This is a multipler for how heavy the gravity will act on the player
 var gravity_multiplier : float = 1.5
 #endregion
 
@@ -71,21 +74,26 @@ func drop_through() -> void:
 	
 func can_drop_through() -> bool:
 	if  !is_on_floor():
+			# Returning a false statement whenever 
 			return false
 	one_way_platform_shape_cast.force_shapecast_update()
+	# returns a boolean of whether the one way plat is colliding with the 
+	# player or
 	return one_way_platform_shape_cast.is_colliding()
 		
-		
+# Chaning the collision layer to the layer that deals with one way platforms
 func _on_timer_timeout() -> void:
-	set_collision_mask_value(2, true)    # see one-way platforms again
+	set_collision_mask_value(2, true)    
 	
 	
 func _ready() -> void:
-	
+	# This connects the timer for the one way plat collision and the 
+	# function that allows for the one way platform to collide with players
 	drop_timer.timeout.connect(_on_timer_timeout)
+	# Creates the player's states
 	initialize_states()
 	pass
-
+# Changes the state based on 
 func _unhandled_input(event: InputEvent) -> void:
 	change_state( current_state.handle_input( event ))
 	pass
@@ -131,15 +139,17 @@ func initialize_states() -> void:
 	$Label.text = current_state.name
 	pass
 	
-# Pass to a new state, if and change the current state to the
+# Pass to a new state, if the new state is null, leave the current state and 
+# print out a debug log 
 # state that we just added. If null, exit out of the program
 # Returns a PlayerState
 func change_state( new_state : PlayerState) -> void:
 	if new_state == null:
+		print("Null state")
 		return
 	elif new_state == current_state:
 		return
-	# If in current state(first state in in the states array
+	# 
 	# This is the one that will be running all of the states
 	# If in this state, use the exit function of that state 
 	# and run it 
@@ -147,7 +157,7 @@ func change_state( new_state : PlayerState) -> void:
 		current_state.exit()
 		
 		
-	# Adds the new state that you are on to front of the 
+	# Adds the new state to the front of the array
 	# array, making it the current state
 	states.push_front( new_state )
 	# Call the enter function of the current state
@@ -162,12 +172,15 @@ func change_state( new_state : PlayerState) -> void:
 	pass
 	
 func update_direction() -> void:
+	# Updates what the previous direction is based on what the current 
+	# direction is
 	var prev_direction : Vector2 = direction
 	var x_axis = Input.get_axis("left", "right")
 	var y_axis = Input.get_axis("up", "down")
 	direction = Vector2(x_axis, y_axis)
 	if prev_direction.x != direction.x:
 		if direction.x < 0:
+			# Allows for the sprite to be flipped
 			sprite.flip_h = true
 	
 		elif direction.x > 0:

@@ -17,13 +17,13 @@ fill_to = Vector2(0, 0)
 size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_is3ju"]
-size = Vector2(32, 32)
+size = Vector2(38.546753, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o00ia"]
-size = Vector2(32.296947, 30.396334)
+size = Vector2(32.296947, 31.652573)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bqqs"]
-size = Vector2(31.9, 31.9)
+size = Vector2(32.726204, 32.110092)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ynsuh"]
 size = Vector2(32, 32)
@@ -68,8 +68,8 @@ size = Vector2(32, 32.611565)
 [node name="playground" type="Node2D" unique_id=1868460436]
 
 [node name="Floor" type="Sprite2D" parent="." unique_id=1236697203]
-position = Vector2(930.75, 1049)
-scale = Vector2(60.328125, 3.125)
+position = Vector2(931, 1166.0001)
+scale = Vector2(60.328125, 10.868446)
 texture = SubResource("GradientTexture2D_rupst")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Floor" unique_id=358298542]
@@ -78,41 +78,43 @@ texture = SubResource("GradientTexture2D_rupst")
 shape = SubResource("RectangleShape2D_wt17y")
 
 [node name="Roof" type="Sprite2D" parent="." unique_id=448041600]
-position = Vector2(983, 28.999985)
-scale = Vector2(61.84375, 3.125)
+position = Vector2(780.75, -274)
+scale = Vector2(74.484375, 19.625)
 texture = SubResource("GradientTexture2D_rupst")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Roof" unique_id=1814148198]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Roof/StaticBody2D" unique_id=2103553665]
+position = Vector2(3.461337, 0)
 shape = SubResource("RectangleShape2D_is3ju")
 
 [node name="Left Wall" type="Sprite2D" parent="." unique_id=1437911524]
-position = Vector2(-11.000018, 545.20105)
+position = Vector2(-195, 551)
 rotation = 1.5707964
-scale = Vector2(36.206184, 3.125)
+scale = Vector2(36.206184, 12.924999)
 texture = SubResource("GradientTexture2D_rupst")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Left Wall" unique_id=549515188]
 rotation = -0.017453292
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Left Wall/StaticBody2D" unique_id=155560796]
-position = Vector2(0.07015133, 0.43895936)
+position = Vector2(0.070150375, -0.18916035)
+scale = Vector2(0.99999994, 1)
 shape = SubResource("RectangleShape2D_o00ia")
 
 [node name="Right Wall" type="Sprite2D" parent="." unique_id=1735099326]
-position = Vector2(1957.5615, 539.8713)
+position = Vector2(2314, 551)
 rotation = 4.7472954
-scale = Vector2(32.58543, 3.125)
+scale = Vector2(69.21134, -25.009806)
 texture = SubResource("GradientTexture2D_rupst")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Right Wall" unique_id=1324529324]
 rotation = 4.7472954
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Right Wall/StaticBody2D" unique_id=713762504]
-position = Vector2(0.07661438, 0.35253906)
-rotation = -1.6441002
-scale = Vector2(0.9999999, 0.99999994)
+position = Vector2(0.06833649, -0.15231133)
+rotation = 3.1006062
+scale = Vector2(0.9999995, 0.9999997)
 shape = SubResource("RectangleShape2D_4bqqs")
 
 [node name="Bump" type="Sprite2D" parent="." unique_id=781791580]
@@ -151,11 +153,16 @@ scale = Vector2(0.99999994, 0.9999999)
 shape = SubResource("RectangleShape2D_v7dth")
 
 [node name="Player" parent="." unique_id=1570350992 instance=ExtResource("1_rupst")]
-position = Vector2(769, 761)
+position = Vector2(983, 552)
 collision_layer = 0
 collision_mask = 3
 move_speed = 350.0
 jump_velocity = 600.0
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=242835039]
+position = Vector2(-897, -599)
+offset = Vector2(900, 450)
+editor_draw_limits = true
 
 [node name="OneWayPlatform" type="Sprite2D" parent="." unique_id=1423118521]
 position = Vector2(1545.0001, 750.99994)
@@ -244,9 +251,9 @@ scale = Vector2(0.99999994, 0.9999999)
 shape = SubResource("RectangleShape2D_yjl7g")
 
 [node name="Platform 4" type="Sprite2D" parent="." unique_id=828282780]
-position = Vector2(98.79528, 883)
+position = Vector2(93.53787, 919.9187)
 rotation = -1.570796
-scale = Vector2(3.782491, 5.418923)
+scale = Vector2(6.08991, 5.74751)
 texture = SubResource("GradientTexture2D_rupst")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Platform 4" unique_id=94741029]
@@ -257,9 +264,9 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_f7pug")
 
 [node name="Platform 3" type="Sprite2D" parent="." unique_id=799527496]
-position = Vector2(169.61516, 972.3362)
+position = Vector2(165.32048, 950.8627)
 rotation = -3.1415925
-scale = Vector2(9.829946, 2.4565082)
+scale = Vector2(8.420751, 3.798602)
 texture = SubResource("GradientTexture2D_rupst")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Platform 3" unique_id=685597705]
