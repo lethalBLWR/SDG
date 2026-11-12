@@ -1,7 +1,7 @@
 class_name PlayerStateJump extends PlayerState
 
 
-@export var jump_velocity : float = 450.0
+@export var jump_velocity : float = 1000
 #what happens when the state is initialized?
 func init() -> void:
 	pass
@@ -12,7 +12,7 @@ func enter() -> void:
 	player.animation_player.play( "Jump" )
 	player.animation_player.pause()
 
-	player.velocity.y = -player.jump_velocity
+	player.velocity.y = -player.jump_velocity * 1.1
 	
 	if player.previous_state && !(Input.is_action_pressed("jump")): 
 		

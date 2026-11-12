@@ -93,6 +93,7 @@ size = Vector2(67, 5)
 floor_snap_length = 4.0
 script = ExtResource("1_oul6g")
 move_speed = 200.0
+jump_velocity = 1.0
 
 [node name="States" type="Node" parent="." unique_id=902293031]
 

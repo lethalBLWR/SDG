@@ -34,8 +34,8 @@ class_name Player extends CharacterBody2D
 
 #region / export variables
 # @export exposes these as editable fields in the Godot Inspector
-@export var move_speed : float = 800
-@export var jump_velocity : float = 550
+@export var move_speed : float = 900
+@export var jump_velocity : float = 1000
 @export var max_fall_velocity : float = 600.0
 @onready var drop_timer : Timer = $Timer
 #endregion
@@ -145,6 +145,7 @@ func initialize_states() -> void:
 # Returns a PlayerState
 func change_state( new_state : PlayerState) -> void:
 	if new_state == null:
+		await get_tree().create_timer(60.0).timeout
 		print("Null state")
 		return
 	elif new_state == current_state:

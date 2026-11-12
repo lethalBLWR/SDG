@@ -30,7 +30,6 @@ func enter() -> void:
 	
 #what happens when we exit this state?
 func exit() -> void:
-
 	player.gravity_multiplier = 1.0
 	buffer_timer = 0
 	# Printing the fall speed of Silas, in order to determine how the range of where the animation
