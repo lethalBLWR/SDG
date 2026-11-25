@@ -39,7 +39,6 @@ class_name Player extends CharacterBody2D
 @export var max_fall_velocity : float = 600.0
 @onready var drop_timer : Timer = $Timer
 #endregion
-
 #region / state machine variables
 # Hold each player state in an arrray
 var states : Array[PlayerState]
@@ -92,6 +91,7 @@ func _ready() -> void:
 	drop_timer.timeout.connect(_on_timer_timeout)
 	# Creates the player's states
 	initialize_states()
+
 	pass
 # Changes the state based on 
 func _unhandled_input(event: InputEvent) -> void:

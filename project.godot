@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="SDG(This is literally just it) Like this is the file"
-run/main_scene="uid://d1vb0vkhjthgo"
+run/main_scene="uid://llia643ud580"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]

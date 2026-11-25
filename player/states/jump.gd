@@ -14,8 +14,8 @@ func enter() -> void:
 
 	player.velocity.y = -player.jump_velocity * 1.1
 	
-	if player.previous_state && !(Input.is_action_pressed("jump")): 
-		
+	if player.previous_state == fall && !(Input.is_action_pressed("jump")): 
+		await get_tree().physics_frame
 		player.velocity.y *= 0.5
 		player.change_state(fall) 
 		pass
