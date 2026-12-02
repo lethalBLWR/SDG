@@ -1,7 +1,7 @@
 class_name PlayerStateJump extends PlayerState
 
 
-@export var jump_velocity : float = 450.0
+@export var jump_velocity : float = 1000
 #what happens when the state is initialized?
 func init() -> void:
 	pass
@@ -11,12 +11,21 @@ func enter() -> void:
 	#Play animation
 	player.animation_player.play( "Jump" )
 	player.animation_player.pause()
-	player.velocity.y = -player.jump_velocity
-	pass
+
+	player.velocity.y = -player.jump_velocity * 1.1
+	
+	if player.previous_state == fall && !(Input.is_action_pressed("jump")): 
+		await get_tree().physics_frame
+		player.velocity.y *= 0.5
+		player.change_state(fall) 
+		pass
+	
+	
 	
 #what happens when we exit this state?
 func exit() -> void:
 	pass
+	
 	
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
@@ -43,3 +52,5 @@ func set_jump_frame() -> void:
 	var frame : float = remap(player.velocity.y,-jump_velocity,0.0, 0.0, 1.0)
 	player.animation_player.seek(frame, true)
 	pass
+	
+	
