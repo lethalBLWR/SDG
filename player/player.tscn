@@ -90,6 +90,7 @@ _data = {
 size = Vector2(67, 5)
 
 [node name="Player" type="CharacterBody2D" unique_id=1570350992]
+collision_layer = 16
 floor_snap_length = 4.0
 script = ExtResource("1_oul6g")
 move_speed = 200.0
@@ -150,5 +151,5 @@ wait_time = 0.2
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2143814231]
-position = Vector2(316, -2)
+position = Vector2(-2, 0)
 zoom = Vector2(1.705, 1.705)
