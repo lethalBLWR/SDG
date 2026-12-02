@@ -5,13 +5,13 @@ class_name LevelBounds extends Node2D
 # 480 represents miniumum level size/camera size, 2048 represnts the largrest value that the canera 
 # can be used for a level.  32, is used to match grid size and the suffix shows that we are 
 # measuring in pixels
-@export_range(480, 3000, 64, "suffix:pixels" ) var width : int = 1920 : set = _on_width_changed
-@export_range(20, 3000, 4, "suffix:pixels" ) var height : int = 1080 : set = _on_height_changed
+@export_range(480, 7000, 64, "suffix:pixels" ) var width : int = 1920 : set = _on_width_changed
+@export_range(20, 5000, 4, "suffix:pixels" ) var height : int = 1080 : set = _on_height_changed
 
 func _ready() -> void:
 	#Deal with the Z index
 	z_index = 256
-	# Checking if whether we are in the editor 
+	# Checking if whether we are in the editor  
 	if(Engine.is_editor_hint()): 
 		return 
 	
