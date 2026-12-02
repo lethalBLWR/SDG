@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vr2dna8t2cvb"
-path="res://.godot/imported/player_spawn.svg-dccc33878c63d3906bf834cf4691f5cb.ctex"
+path="res://.godot/imported/player_spawn.svg-c9f3184c47e16432710f9851a1e88141.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/player_spawn.svg"
-dest_files=["res://.godot/imported/player_spawn.svg-dccc33878c63d3906bf834cf4691f5cb.ctex"]
+source_file="res://General/Icons/player_spawn.svg"
+dest_files=["res://.godot/imported/player_spawn.svg-c9f3184c47e16432710f9851a1e88141.ctex"]
 
 [params]
 

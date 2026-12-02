@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy65x6ixbpkt2"
-path="res://.godot/imported/level_transition.svg-ed4415f8a4ea2efa9c4e2a22a8b8e58e.ctex"
+uid="uid://cxpq8rdhpruf7"
+path="res://.godot/imported/texture_atlas.png-11ad4f680e7b4e52d76bb6dbafe0ea97.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/level_transition.svg"
-dest_files=["res://.godot/imported/level_transition.svg-ed4415f8a4ea2efa9c4e2a22a8b8e58e.ctex"]
+source_file="res://Assets/Tilesets/Sprites/texture_atlas.png"
+dest_files=["res://.godot/imported/texture_atlas.png-11ad4f680e7b4e52d76bb6dbafe0ea97.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

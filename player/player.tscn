@@ -93,7 +93,6 @@ size = Vector2(67, 5)
 floor_snap_length = 4.0
 script = ExtResource("1_oul6g")
 move_speed = 200.0
-jump_velocity = 1.0
 
 [node name="States" type="Node" parent="." unique_id=902293031]
 
@@ -149,3 +148,7 @@ collision_mask = 2
 process_callback = 0
 wait_time = 0.2
 one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2143814231]
+position = Vector2(273, -132)
+zoom = Vector2(1.705, 1.705)

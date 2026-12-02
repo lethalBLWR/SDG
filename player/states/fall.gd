@@ -69,8 +69,7 @@ func physics_process(_delta: float) -> PlayerState:
 	peak_fall_speed = maxf(peak_fall_speed, player.velocity.y)
 
 	return next_state
-# Creating a boolean variable to check that a player cannot press the fall animation if they
-# are on the ground
+
 
 		
 func set_jump_frame() -> void:

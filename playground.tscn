@@ -308,11 +308,6 @@ collision_mask = 3
 move_speed = 350.0
 jump_velocity = 600.0
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=242835039]
-position = Vector2(-897, -596)
-offset = Vector2(900, 450)
-editor_draw_limits = true
-
 [node name="Left Wall" type="Sprite2D" parent="." unique_id=1437911524]
 position = Vector2(-1520.9999, 909.32886)
 rotation = 1.5707964
