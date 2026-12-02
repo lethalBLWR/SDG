@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5q4oa548kelo"
-path="res://.godot/imported/MC_Sprites_V3.png-f65225f39ef2c0424d255456b5b28c1c.ctex"
+uid="uid://br32no2om6lff"
+path="res://.godot/imported/forgotten_forest_example_tileset.png-c6cfe2e0674b228ce2c5537b8aacd0b5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/MC_Sprites_V3.png"
-dest_files=["res://.godot/imported/MC_Sprites_V3.png-f65225f39ef2c0424d255456b5b28c1c.ctex"]
+source_file="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/forgotten_forest_example_tileset.png"
+dest_files=["res://.godot/imported/forgotten_forest_example_tileset.png-c6cfe2e0674b228ce2c5537b8aacd0b5.ctex"]
 
 [params]
 

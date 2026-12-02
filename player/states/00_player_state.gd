@@ -11,7 +11,6 @@ var next_state : PlayerState
 @onready var run: PlayerStateRun = %Run
 @onready var jump: PlayerStateJump = %Jump
 @onready var fall: PlayerStateFall = %Fall
-@onready var crouch: PlayerStateCrouch = %Crouch
 #endregion
 
 #what happens when the state is initialized?
