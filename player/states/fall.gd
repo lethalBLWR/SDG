@@ -73,8 +73,7 @@ func physics_process(_delta: float) -> PlayerState:
 
 		
 func set_jump_frame() -> void:
-	var frame : float = remap(player.velocity.y, 0.0, 
-	player.max_fall_velocity, 1.0, 2.0)
+	var frame : float = remap(player.velocity.y, 0.0, player.max_fall_velocity, 1.0, 2.0)
 	
 	player.animation_player.seek(frame, true)
 	pass
