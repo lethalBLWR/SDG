@@ -42,7 +42,7 @@ size = Vector2(32, 32)
 
 [node name="Player" parent="." unique_id=1570350992 instance=ExtResource("2_o671o")]
 z_index = 1
-position = Vector2(282, 885)
+position = Vector2(296, 880)
 collision_mask = 3
 move_speed = 400.0
 jump_velocity = 550.0
@@ -99,11 +99,11 @@ shape = SubResource("RectangleShape2D_66s6m")
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=2011726161]
 z_index = 256
-position = Vector2(176, 24)
-scale = Vector2(1.405, 1.405)
+position = Vector2(160, 416)
+scale = Vector2(2, 2)
 script = ExtResource("3_dj08v")
 width = 2048
-height = 910
+height = 400
 metadata/_custom_type_script = "uid://b0wd5862hult6"
 
 [node name="Reward Platform" type="Sprite2D" parent="." unique_id=1269425839]

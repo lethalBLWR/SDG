@@ -150,5 +150,5 @@ wait_time = 0.2
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2143814231]
-position = Vector2(273, -132)
+position = Vector2(316, -2)
 zoom = Vector2(1.705, 1.705)

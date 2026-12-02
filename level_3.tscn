@@ -98,11 +98,10 @@ shape = SubResource("RectangleShape2D_liaj6")
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=260332992]
 z_index = 256
-position = Vector2(215.99998, -112)
-scale = Vector2(1.405, 1.405)
+position = Vector2(200, 592)
+scale = Vector2(2.855, 2.855)
 script = ExtResource("3_1jdk1")
 width = 2048
-height = 910
 metadata/_custom_type_script = "uid://b0wd5862hult6"
 
 [node name="Reward Platform" type="Sprite2D" parent="." unique_id=1971438512]

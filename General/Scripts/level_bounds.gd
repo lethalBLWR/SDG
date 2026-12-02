@@ -5,8 +5,8 @@ class_name LevelBounds extends Node2D
 # 480 represents miniumum level size/camera size, 2048 represnts the largrest value that the canera 
 # can be used for a level.  32, is used to match grid size and the suffix shows that we are 
 # measuring in pixels
-@export_range(480, 2048, 32, "suffix:pixels" ) var width : int = 480 : set = _on_width_changed
-@export_range(270, 2048, 32, "suffix:pixels" ) var height : int = 270 : set = _on_height_changed
+@export_range(480, 3000, 64, "suffix:pixels" ) var width : int = 1920 : set = _on_width_changed
+@export_range(20, 3000, 4, "suffix:pixels" ) var height : int = 1080 : set = _on_height_changed
 
 func _ready() -> void:
 	#Deal with the Z index
@@ -29,11 +29,12 @@ func _ready() -> void:
 	pass
 		
 		
-
+# A function called by Godot whenever, queue redraw is called, which allows 
+# for a sqaure that shows the level bounds to be visible 
 func _draw() -> void: 
 	if(Engine.is_editor_hint()):
 		var r : Rect2 = Rect2(Vector2.ZERO, Vector2(width, height) )
-		draw_rect(r,Color(0.377, 0.39, 0.0, 0.6), false, 3)
+		draw_rect(r,Color(0.494, 0.334, 0.0, 0.6), false, 3)
 		draw_rect(r,Color(0.923, 0.961, 0.0, 1.0), false, 1)
 
 	

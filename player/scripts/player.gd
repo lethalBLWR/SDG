@@ -7,6 +7,17 @@ class_name Player extends CharacterBody2D
 # process_function
 # phyiscs_process_function
 
+#Notable Things to Remeber: 
+# Character is 15 tiles tall/ 118 pixels
+# 70 pixels wide
+#Roughly 9 tiles
+# Tile per pixel is 9 
+
+
+# Hit box is 41 pixels 
+
+# Tiles are roughly 28 pixels
+
 #region / on-ready variables
 # $Sprite is the relative path of the character's sprite 2D
 
