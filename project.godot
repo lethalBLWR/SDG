@@ -14,6 +14,10 @@ config/name="SDG(This is literally just it) Like this is the file"
 run/main_scene="uid://llia643ud580"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
+[autoload]
+
+SceneManager="*uid://sk6n3cu1rbj"
+
 [display]
 
 window/size/viewport_width=1920
@@ -21,6 +25,10 @@ window/size/viewport_height=1080
 window/size/window_width_override=1920
 window/size/window_height_override=1080
 window/stretch/mode="viewport"
+
+[global_group]
+
+Player=""
 
 [input]
 

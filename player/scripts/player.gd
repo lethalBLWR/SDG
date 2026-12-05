@@ -13,8 +13,9 @@ class_name Player extends CharacterBody2D
 #Roughly 9 tiles
 # Tile per pixel is 9 
 
-
-# Hit box is 41 pixels 
+# Hit box: 
+# Radius of hit box: 21 pixels
+# Height 118 pixels
 
 # Tiles are roughly 28 pixels
 
@@ -97,12 +98,14 @@ func _on_timer_timeout() -> void:
 	
 	
 func _ready() -> void:
+	if(get_tree().get_first_node_in_group("Player") != self): 
+		self.queue_free()
 	# This connects the timer for the one way plat collision and the 
 	# function that allows for the one way platform to collide with players
 	drop_timer.timeout.connect(_on_timer_timeout)
 	# Creates the player's states
 	initialize_states()
-
+	self.call_deferred("reparent", get_tree().root)
 	pass
 # Changes the state based on 
 func _unhandled_input(event: InputEvent) -> void:
