@@ -2,19 +2,34 @@
 
 [ext_resource type="Script" uid="uid://csqlbytlsnkjy" path="res://General/SceneManager/scene_manager.gd" id="1_ng68a"]
 
+[sub_resource type="Gradient" id="Gradient_ng68a"]
+offsets = PackedFloat32Array(0.333, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_y7xip"]
+gradient = SubResource("Gradient_ng68a")
+width = 5760
+height = 3240
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="SceneManager" type="CanvasLayer" unique_id=410920254]
+process_mode = 3
 script = ExtResource("1_ng68a")
 
-[node name="Control" type="Control" parent="." unique_id=2019244708]
+[node name="FadeAnimation" type="Control" parent="." unique_id=2019244708]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Label" type="Label" parent="Control" unique_id=15101853]
+[node name="TextureRect" type="TextureRect" parent="FadeAnimation" unique_id=989756682]
 layout_mode = 0
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 88.0
-offset_bottom = -9.0
-text = "Test Something"
+offset_left = -1776.0
+offset_top = -1080.0
+offset_right = 3984.0
+offset_bottom = 2160.0
+texture = SubResource("GradientTexture2D_y7xip")

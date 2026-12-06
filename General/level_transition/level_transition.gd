@@ -40,7 +40,13 @@ func _on_new_scene_ready(target_name : String, offset : Vector2) -> void:
 
 
 func _on_load_scene_finished() -> void: 
+	area_2d.monitoring = false 
 	area_2d.body_entered.connect(_on_player_entered)
+	# Wait two frames in order to deal with the transition being behind some 
+	# frames
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	area_2d.monitoring = true 
 	pass
 
 func _on_player_entered(player: Node2D) -> void: 
@@ -48,9 +54,11 @@ func _on_player_entered(player: Node2D) -> void:
 	# and acts as the offeset for the x value of the player
 	
 	SceneManager.transition_scene(target_level, target_area_name, 
-		get_offset(player), "left")
+		get_offset(player), get_level_transition())
 	
 	pass
+
+
 
 
 func apply_area_settings() -> void: 
@@ -96,4 +104,17 @@ func get_offset(player : Node2D) -> Vector2:
 			offset.y = 122
 	
 	
-	return Vector2.ZERO
+	return offset
+	
+	
+func get_level_transition() -> String: 
+	match location: 
+		SIDE.LEFT:
+			return "left"
+		SIDE.RIGHT:
+			return "right"
+		SIDE.TOP:
+			return "up"
+		#Default case 
+		_:
+			return "down"
