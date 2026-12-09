@@ -4,14 +4,6 @@
 [ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/Scripts/level_bounds.gd" id="3_n7ypv"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="4_dw2sn"]
 
-[sub_resource type="Gradient" id="Gradient_p10lm"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_6tg4l"]
-gradient = SubResource("Gradient_p10lm")
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7xip"]
-size = Vector2(57, 58)
-
 [node name="Level2" type="Node2D" unique_id=1758618893]
 
 [node name="Backround" type="TileMapLayer" parent="." unique_id=1025231424]
@@ -54,13 +46,3 @@ size = 5
 location = 1
 target_level = "uid://b3x03ibo40dja"
 target_area_name = "TransitionL3Left"
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=256122039]
-position = Vector2(2912, -32)
-texture = SubResource("GradientTexture2D_6tg4l")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1288279295]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=336179297]
-position = Vector2(-8, 0)
-shape = SubResource("RectangleShape2D_y7xip")

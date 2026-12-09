@@ -41,7 +41,6 @@ func _on_new_scene_ready(target_name : String, offset : Vector2) -> void:
 
 func _on_load_scene_finished() -> void: 
 	area_2d.monitoring = false 
-	area_2d.body_entered.connect(_on_player_entered)
 	# Wait two frames in order to deal with the transition being behind some 
 	# frames
 	await get_tree().physics_frame
@@ -52,9 +51,10 @@ func _on_load_scene_finished() -> void:
 func _on_player_entered(player: Node2D) -> void: 
 	# Vector 2 value is based on radius of the player's hitbox multiplied by 2
 	# and acts as the offeset for the x value of the player
-	
+	print(name, " triggered by player before transition ", player.global_position)
 	SceneManager.transition_scene(target_level, target_area_name, 
 		get_offset(player), get_level_transition())
+	print(name, " triggered by player after transition ", player.global_position)	
 	
 	pass
 
@@ -91,11 +91,11 @@ func get_offset(player : Node2D) -> Vector2:
 	var player_pos : =  player.global_position
 	
 	if(location == SIDE.LEFT || location == SIDE.RIGHT): 
-		offset.x = player_pos.y - self.global_position.y
+		offset.y = player_pos.y - self.global_position.y
 		if(location == SIDE.LEFT): 
-			offset.x = -12
+			offset.x = -48
 		else:
-			offset.x = 12
+			offset.x = 48
 	else: 
 		offset.y = player_pos.x - self.global_position.x
 		if(location == SIDE.TOP):
