@@ -1,0 +1,86 @@
+extends CanvasLayer
+# Returns a signal to the program that a new scene was loaded into
+signal load_scene_started
+# Loads in the singal that the player has entered and returns where the player came from and 
+# the positioning that the player needs to be at for the next scene 
+signal new_scene_ready(target_name : String, player_offset : Vector2)
+signal load_scene_finished
+@onready var fade_animation: Control = $FadeAnimation
+
+func _ready() -> void:
+	
+	fade_animation.visible = false
+	await get_tree().process_frame
+	load_scene_finished.emit()
+	pass
+
+
+
+func transition_scene(new_scene : String, target_area : String, 
+	player_offest : Vector2, direction : String) -> void: 
+	
+	get_tree().paused = true
+	var fade_position : Vector2  = get_fade_pos(direction)
+	fade_animation.visible = true
+	
+
+	#Load into level, fade scene out 
+	load_scene_started.emit()
+	await fade_screen(fade_position, Vector2.ZERO)
+	
+	
+	# Wait for transition 
+	get_tree().change_scene_to_file(new_scene)
+	await get_tree().scene_changed
+	
+	# Level is ready and load level
+	new_scene_ready.emit(target_area, player_offest)
+	
+	# Fade new scene in
+	await fade_screen(Vector2.ZERO, -fade_position)
+
+	load_scene_finished.emit()
+	get_tree().paused = false
+
+	pass
+	
+	
+	
+	
+	
+func fade_screen(previous_position : Vector2, next_position : Vector2) -> Signal: 
+	fade_animation.position = previous_position
+	# Creating a tween varaible in order to deal with the fade animation, tween variables are 
+	# a alternative to the animation player and can be used in order to make animations for things
+	# where the final value of the thing you are animating isn't known 
+	var fade_duration : float = 0.2
+	var tween : Tween = create_tween()
+	tween.tween_property(fade_animation, "position", next_position, fade_duration)
+	return tween.finished 
+	
+	
+	
+	
+	
+func get_fade_pos(direction : String) -> Vector2:
+	
+	var viewport_width := 1920 
+	var viewport_height := 1080
+	var position : Vector2 = Vector2(viewport_width * 2, viewport_height * 2)
+
+	match direction: 
+		"left":
+			position *= Vector2(-1,0)
+
+	match position: 
+		"right":
+			position *= Vector2(1,0)
+
+	match position: 
+		"up":
+			position *= Vector2(0,-1)
+
+	match position: 
+		"down":
+			position *= Vector2(0,1)
+	return position

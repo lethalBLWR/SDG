@@ -89,7 +89,7 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6k8r"]
 size = Vector2(67, 5)
 
-[node name="Player" type="CharacterBody2D" unique_id=1570350992]
+[node name="Player" type="CharacterBody2D" unique_id=1570350992 groups=["Player"]]
 collision_layer = 16
 floor_snap_length = 4.0
 script = ExtResource("1_oul6g")

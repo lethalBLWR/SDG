@@ -7,6 +7,7 @@ size = Vector2(32, 64)
 
 [node name="LevelTransition" type="Node2D" unique_id=880911805]
 script = ExtResource("1_ur54b")
+target_area_name = null
 
 [node name="Area2D" type="Area2D" parent="." unique_id=51836299]
 collision_layer = 0

@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/forgotten_forest_example_tileset.png" id="1_tuhfm"]
 [ext_resource type="Texture2D" uid="uid://cxpq8rdhpruf7" path="res://Assets/Tilesets/Sprites/texture_atlas.png" id="2_vik1a"]
 
+[sub_resource type="TileMapPattern" id="TileMapPattern_vik1a"]
+tile_data = PackedInt32Array(196608, 1507328, 10, 262144, 1507328, 11, 327680, 1507328, 12, 131073, 1507328, 10, 196609, 1572864, 10, 262145, 1572864, 11, 327681, 1572864, 12, 393217, 1638400, 7, 65538, 1507328, 10, 131074, 1572864, 11, 196610, 1572864, 11, 262146, 1572864, 11, 327682, 1572864, 12, 393218, 1703936, 7, 1900546, 1703936, 15, 3, 1572864, 9, 65539, 1572864, 11, 131075, 1572864, 11, 196611, 1572864, 11, 262147, 1572864, 11, 327683, 1572864, 11, 393219, 1769472, 7, 458755, 1769472, 8, 524291, 1769472, 10, 589827, 1769472, 10, 655363, 1769472, 10, 720899, 1769472, 11, 786435, 1769472, 12, 851971, 1769472, 13, 917507, 1769472, 10, 983043, 1769472, 11, 1048579, 1769472, 12, 1114115, 1769472, 13, 1179651, 1769472, 10, 1245187, 1769472, 11, 1310723, 1769472, 12, 1376259, 1769472, 13, 1441795, 1769472, 11, 1507331, 1769472, 9, 1572867, 1769472, 10, 1638403, 1769472, 11, 1703939, 1769472, 12, 1769475, 1769472, 13, 1835011, 1769472, 14, 1900547, 1769472, 15, 4, 1572864, 268435465, 65540, 1572864, 11, 131076, 1572864, 11, 196612, 1572864, 11, 262148, 1572864, 11, 327684, 1835008, 6, 393220, 1835008, 7, 1900548, 1835008, 15, 65541, 1638400, 10, 131077, 1638400, 11, 196613, 1638400, 12, 262149, 1638400, 12, 327685, 1900544, 6)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vik1a"]
 texture = ExtResource("1_tuhfm")
 texture_region_size = Vector2i(32, 32)
@@ -1072,7 +1075,9 @@ texture_region_size = Vector2i(32, 32)
 19:9/0 = 0
 20:9/0 = 0
 23:9/0 = 0
+23:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(11, 11, 16, 13, 16, 16, 9, 16)
 24:9/0 = 0
+24:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-13, 2, 4, 4, 13, 16, -16, 16)
 26:9/0 = 0
 27:9/0 = 0
 29:9/0 = 0
@@ -1123,8 +1128,11 @@ texture_region_size = Vector2i(32, 32)
 14:10/0/terrains_peering_bit/left_side = 0
 14:10/0/terrains_peering_bit/top_side = 0
 23:10/0 = 0
+23:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(2, -9, 16, -16, 16, 16, -12, 16)
 24:10/0 = 0
+24:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 25:10/0 = 0
+25:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, -11, -16, -16, -16, 16, 6, 16)
 27:10/0 = 0
 29:10/0 = 0
 30:10/0 = 0
@@ -1173,8 +1181,11 @@ texture_region_size = Vector2i(32, 32)
 19:11/0 = 0
 19:11/0/physics_layer_1/polygon_0/points = PackedVector2Array(-16, -16, -7, -16, -7, 6, -16, 6)
 23:11/0 = 0
+23:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, -16, -16, -16, 16, 6, 16, 16, 10)
 24:11/0 = 0
+24:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, -16, -16, -16, 16, 16, 16)
 25:11/0 = 0
+25:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(2, -16, -16, -16, -16, 16, 11, 16, 6, -6)
 27:11/0 = 0
 29:11/0 = 0
 30:11/0 = 0
@@ -1219,7 +1230,9 @@ texture_region_size = Vector2i(32, 32)
 18:12/0 = 0
 23:12/0 = 0
 24:12/0 = 0
+24:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, -16, -16, -16, 16, 16, 16)
 25:12/0 = 0
+25:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(10, -16, -16, -16, -16, 16, 11, 16, 10, -5)
 27:12/0 = 0
 28:12/0 = 0
 29:12/0 = 0
@@ -1244,6 +1257,7 @@ texture_region_size = Vector2i(32, 32)
 22:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -3, -16, 16, 12, 16, 14, -3)
 23:13/0 = 0
 24:13/0 = 0
+24:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, -16, -16, -16, 16, 16, 16)
 25:13/0 = 0
 27:13/0 = 0
 29:13/0 = 0
@@ -1542,3 +1556,4 @@ terrain_set_2/terrain_0/name = "Walls"
 terrain_set_2/terrain_0/color = Color(0.8, 0.76, 0, 1)
 sources/0 = SubResource("TileSetAtlasSource_vik1a")
 sources/2 = SubResource("TileSetAtlasSource_myudb")
+pattern_0 = SubResource("TileMapPattern_vik1a")
