@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dnb2nu1wxj03f" path="res://player/states/run.gd" id="3_g1dw6"]
 [ext_resource type="Script" uid="uid://b5rlnwgjeruir" path="res://player/states/jump.gd" id="4_qjkh3"]
 [ext_resource type="Script" uid="uid://byxj7udnbsf2f" path="res://player/states/fall.gd" id="5_g6k8r"]
-[ext_resource type="Script" uid="uid://c3ghecwtva1v3" path="res://player/post_fall.gd" id="6_boad6"]
+[ext_resource type="Script" uid="uid://c3ghecwtva1v3" path="res://player/states/post_fall.gd" id="6_boad6"]
 [ext_resource type="Texture2D" uid="uid://chmjfhsp1gyt0" path="res://Assets/Sprites/(v2)MC Sprites  .png" id="6_g6k8r"]
 [ext_resource type="Script" uid="uid://s3n4bmoyig6y" path="res://player/ground.gd" id="7_rgyib"]
 
@@ -102,7 +102,6 @@ _data = {
 size = Vector2(67, 5)
 
 [node name="Player" type="CharacterBody2D" unique_id=1570350992 groups=["Player"]]
-position = Vector2(0, 8)
 collision_layer = 16
 floor_snap_length = 4.0
 script = ExtResource("1_oul6g")
