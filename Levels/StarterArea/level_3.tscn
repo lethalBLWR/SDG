@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://b3x03ibo40dja"]
 
+[ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://Assets/Props/torch.tscn" id="2_5i0jp"]
 [ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="2_qarj8"]
 [ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/Scripts/level_bounds.gd" id="3_mxnym"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="4_7fqa1"]
@@ -15,10 +16,26 @@ tile_set = ExtResource("2_qarj8")
 collision_enabled = false
 collision_visibility_mode = 1
 
-[node name="Props" type="TileMapLayer" parent="." unique_id=1842112571]
+[node name="Props" type="Node2D" parent="." unique_id=298881479]
 position = Vector2(-5448, -256)
-tile_map_data = PackedByteArray("AACxAAcAAAARAAgAAACxAAgAAAARAAkAAAC1AAQAAAARAAgAAAC1AAUAAAARAAkAAADQAAEAAAARAAgAAADQAAIAAAARAAkAAADhAAEAAAAQAAgAAADhAAIAAAAQAAkAAADqAAEAAAAQAAgAAADqAAIAAAAQAAkAAADHAAUAAAARAAgAAADHAAYAAAARAAkAAAA=")
-tile_set = ExtResource("2_qarj8")
+
+[node name="Torch" parent="Props" unique_id=292353515 instance=ExtResource("2_5i0jp")]
+position = Vector2(5680, 288)
+
+[node name="Torch2" parent="Props" unique_id=1266958845 instance=ExtResource("2_5i0jp")]
+position = Vector2(5808, 192)
+
+[node name="Torch3" parent="Props" unique_id=2076826043 instance=ExtResource("2_5i0jp")]
+position = Vector2(6384, 224)
+
+[node name="Torch4" parent="Props" unique_id=35120550 instance=ExtResource("2_5i0jp")]
+position = Vector2(6672, 104)
+
+[node name="Torch5" parent="Props" unique_id=1135899881 instance=ExtResource("2_5i0jp")]
+position = Vector2(7216, 96)
+
+[node name="Torch6" parent="Props" unique_id=321760813 instance=ExtResource("2_5i0jp")]
+position = Vector2(7504, 96)
 
 [node name="Platforms" type="TileMapLayer" parent="." unique_id=829163683]
 modulate = Color(1, 0.90999997, 0.90999997, 1)

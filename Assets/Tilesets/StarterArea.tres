@@ -28,6 +28,9 @@ tile_data = PackedInt32Array(0, 1507328, 9, 65536, 1507328, 10, 131072, 1638400,
 [sub_resource type="TileMapPattern" id="TileMapPattern_7s2ml"]
 tile_data = PackedInt32Array(0, 1769472, 8, 65536, 1769472, 11, 131072, 1769472, 9, 196608, 1769472, 10, 262144, 1769472, 11, 327680, 1769472, 12, 393216, 1769472, 13, 458752, 1769472, 14)
 
+[sub_resource type="TileMapPattern" id="TileMapPattern_vhu25"]
+tile_data = PackedInt32Array(0, 1048576, 268435463, 1, 1114112, 268435463, 2, 1179648, 268435463, 3, 1245184, 268435463)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vik1a"]
 texture = ExtResource("1_tuhfm")
 texture_region_size = Vector2i(32, 32)
@@ -1591,3 +1594,4 @@ pattern_4 = SubResource("TileMapPattern_hlpfu")
 pattern_5 = SubResource("TileMapPattern_2qf1i")
 pattern_6 = SubResource("TileMapPattern_1nlqs")
 pattern_7 = SubResource("TileMapPattern_7s2ml")
+pattern_8 = SubResource("TileMapPattern_vhu25")
