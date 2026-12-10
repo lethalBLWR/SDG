@@ -4,7 +4,7 @@ class_name PlayerStateFall extends PlayerState
 @export var coyote_time : float = 0.125
 @export var jump_buffer_time : float = 0.125
 @export var peak_fall_speed : float = 0.0
-
+@export_range(0.5, 0.99, 0.01) var post_fall_threshold : float = 0.9
 
 var coyote_timer : float = 0
 var buffer_timer : float = 0
@@ -35,6 +35,7 @@ func exit() -> void:
 	# Printing the fall speed of Silas, in order to determine how the range of where the animation
 	# should be playing
 	print("Peak fall speed this fall: ", peak_fall_speed)
+	
 	pass
 
 	
@@ -67,7 +68,9 @@ func physics_process(_delta: float) -> PlayerState:
 	# This checks a range between the peak_fall_speed and the player's velocity and returns 
 	# whichever of the two is higher
 	peak_fall_speed = maxf(peak_fall_speed, player.velocity.y)
-
+	
+	if player.velocity.y >= player.max_fall_velocity * post_fall_threshold:
+		return post_fall
 	return next_state
 
 
