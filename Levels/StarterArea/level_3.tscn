@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="2_qarj8"]
 [ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/Scripts/level_bounds.gd" id="3_mxnym"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="4_7fqa1"]
+[ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://player/player.tscn" id="4_qarj8"]
 
 [node name="Level3" type="Node2D" unique_id=916880772]
 position = Vector2(40, 0)
@@ -51,17 +52,24 @@ collision_visibility_mode = 1
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=260332992]
 z_index = 256
-position = Vector2(-136, -408)
+position = Vector2(-136, -424)
 script = ExtResource("3_mxnym")
 width = 2464
 height = 464
 metadata/_custom_type_script = "uid://b0wd5862hult6"
 
+[node name="Player" parent="." unique_id=1570350992 instance=ExtResource("4_qarj8")]
+position = Vector2(45.505005, 0)
+max_fall_velocity = 550.0
+
 [node name="TransitionL3Left" parent="." unique_id=880911805 instance=ExtResource("4_7fqa1")]
 position = Vector2(-136, 32)
+size = 10
 target_level = "uid://c0mn2iv6qw8jh"
 target_area_name = "TransitionL2Right"
 
 [node name="TransitionL3Right" parent="." unique_id=1628846621 instance=ExtResource("4_7fqa1")]
 position = Vector2(2264, -152)
+size = 7
+location = 1
 target_area_name = "LevelTransition"

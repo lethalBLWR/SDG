@@ -18,7 +18,7 @@ func process(_delta: float) -> PlayerState:
 	return next_state
 
 func physics_process(_delta: float) -> PlayerState:
-	if player.is_on_floor() and buffer_timer <= 0:
+	if player.is_on_floor() && buffer_timer <= 0:
 		return ground
 	return super(_delta)
 		
