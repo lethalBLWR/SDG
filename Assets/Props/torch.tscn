@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bfm1i35ecoeio"]
+
+[ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/forgotten_forest_example_tileset.png" id="1_26hay"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkoni"]
+atlas = ExtResource("1_26hay")
+region = Rect2(512, 256, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhgei"]
+atlas = ExtResource("1_26hay")
+region = Rect2(544, 256, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmxwv"]
+atlas = ExtResource("1_26hay")
+region = Rect2(576, 256, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7y7e"]
+atlas = ExtResource("1_26hay")
+region = Rect2(608, 256, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j665o"]
+atlas = ExtResource("1_26hay")
+region = Rect2(640, 256, 32, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y7xip"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkoni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhgei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmxwv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7y7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j665o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Torch" type="AnimatedSprite2D" unique_id=292353515]
+sprite_frames = SubResource("SpriteFrames_y7xip")
+autoplay = "default"
+frame_progress = 0.9345913
+offset = Vector2(0, -32)
