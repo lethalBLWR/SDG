@@ -45,8 +45,13 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_076n7"]
+
 [node name="Torch" type="AnimatedSprite2D" unique_id=292353515]
 sprite_frames = SubResource("SpriteFrames_y7xip")
 autoplay = "default"
 frame_progress = 0.9345913
 offset = Vector2(0, -32)
+
+[node name="Fire" type="AnimatedSprite2D" parent="." unique_id=1572000322]
+sprite_frames = SubResource("SpriteFrames_076n7")

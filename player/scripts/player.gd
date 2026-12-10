@@ -47,7 +47,7 @@ class_name Player extends CharacterBody2D
 #region / export variables
 # @export exposes these as editable fields in the Godot Inspector
 @export var move_speed : float = 900
-@export var jump_velocity : float = 1000
+@export var jump_velocity : float = 550
 @export var max_fall_velocity : float = 450.0
 @onready var drop_timer : Timer = $Timer
 @onready var debug_timer: Timer = %DebugTimer
@@ -136,7 +136,7 @@ func _physics_process(_delta: float) -> void:
 	# Safety net, so the speed can never go above the cap
 	velocity.y = clampf(velocity.y, -10000.0, max_fall_velocity)
 	move_and_slide()
-	change_state( current_state.physics_process( _delta ))
+	change_state(current_state.physics_process(_delta))
 	pass
 # 
 func initialize_states() -> void:

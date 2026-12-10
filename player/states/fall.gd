@@ -69,7 +69,7 @@ func physics_process(_delta: float) -> PlayerState:
 	# whichever of the two is higher
 	peak_fall_speed = maxf(peak_fall_speed, player.velocity.y)
 	
-	if player.velocity.y >= player.max_fall_velocity * post_fall_threshold:
+	if (player.velocity.y >= player.max_fall_velocity * post_fall_threshold):
 		return post_fall
 	return next_state
 

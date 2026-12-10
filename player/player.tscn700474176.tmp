@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://bjfv3trqh8c55"]
+
+[ext_resource type="Script" uid="uid://dfrba7yr1fe6i" path="res://player/scripts/player.gd" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://dffwut0yfa04o" path="res://player/states/idle.gd" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://dnb2nu1wxj03f" path="res://player/states/run.gd" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://b5rlnwgjeruir" path="res://player/states/jump.gd" id="4_qjkh3"]
+[ext_resource type="Script" uid="uid://byxj7udnbsf2f" path="res://player/states/fall.gd" id="5_g6k8r"]
+[ext_resource type="Script" uid="uid://c3ghecwtva1v3" path="res://player/post_fall.gd" id="6_boad6"]
+[ext_resource type="Texture2D" uid="uid://chmjfhsp1gyt0" path="res://Assets/Sprites/(v2)MC Sprites  .png" id="6_g6k8r"]
+[ext_resource type="Script" uid="uid://s3n4bmoyig6y" path="res://player/ground.gd" id="7_rgyib"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
+radius = 21.0
+height = 118.0
+
+[sub_resource type="Animation" id="Animation_g6k8r"]
+resource_name = "Idle"
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.002163515, 0.16666667, 0.2916667, 0.4583333, 0.625, 0.7916667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_hg6s5"]
+resource_name = "Jump"
+length = 2.000004226271436
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.25, 0.45833334, 0.5416667, 0.6666667, 0.9583333, 1.2916666, 1.4583334, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+}
+
+[sub_resource type="Animation" id="Animation_2ieo8"]
+resource_name = "Landing"
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_rgyib"]
+resource_name = "PostFall"
+loop_mode = 1
+
+[sub_resource type="Animation" id="Animation_boad6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8t03j"]
+resource_name = "Run"
+length = 0.6666708532016724
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.041666668, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.41666666, 0.5, 0.5833333, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15, 16, 17, 10, 11, 12]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_boad6"]
+_data = {
+&"Idle": SubResource("Animation_g6k8r"),
+&"Jump": SubResource("Animation_hg6s5"),
+&"Landing": SubResource("Animation_2ieo8"),
+&"PostFall": SubResource("Animation_rgyib"),
+&"RESET": SubResource("Animation_boad6"),
+&"Run": SubResource("Animation_8t03j")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6k8r"]
+size = Vector2(67, 5)
+
+[node name="Player" type="CharacterBody2D" unique_id=1570350992 groups=["Player"]]
+position = Vector2(0, 8)
+collision_layer = 16
+floor_snap_length = 4.0
+script = ExtResource("1_oul6g")
+move_speed = 300.0
+max_fall_velocity = 600.0
+
+[node name="States" type="Node" parent="." unique_id=902293031]
+
+[node name="Idle" type="Node" parent="States" unique_id=625161638]
+unique_name_in_owner = true
+script = ExtResource("2_rkbax")
+
+[node name="Run" type="Node" parent="States" unique_id=1418304025]
+unique_name_in_owner = true
+script = ExtResource("3_g1dw6")
+
+[node name="Jump" type="Node" parent="States" unique_id=2103758921]
+unique_name_in_owner = true
+script = ExtResource("4_qjkh3")
+
+[node name="Fall" type="Node" parent="States" unique_id=1592713599]
+unique_name_in_owner = true
+script = ExtResource("5_g6k8r")
+
+[node name="PostFall" type="Node" parent="States" unique_id=207981145]
+unique_name_in_owner = true
+script = ExtResource("6_boad6")
+
+[node name="Ground" type="Node" parent="States" unique_id=238960713]
+unique_name_in_owner = true
+script = ExtResource("7_rgyib")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=607454010]
+position = Vector2(3.000002, -62.000004)
+scale = Vector2(0.4401036, 0.4401036)
+texture = ExtResource("6_g6k8r")
+hframes = 10
+vframes = 4
+
+[node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1475996237]
+unique_name_in_owner = true
+position = Vector2(-1, -59)
+shape = SubResource("CapsuleShape2D_g6k8r")
+
+[node name="Label" type="Label" parent="." unique_id=160047926]
+offset_left = -49.0
+offset_top = -209.0
+offset_right = 54.0
+offset_bottom = -186.0
+text = "label"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=644978214]
+libraries/ = SubResource("AnimationLibrary_boad6")
+autoplay = &"Idle"
+
+[node name="OneWayPlatformShapeCast" type="ShapeCast2D" parent="." unique_id=364304182]
+position = Vector2(-1, -1)
+enabled = false
+shape = SubResource("RectangleShape2D_g6k8r")
+target_position = Vector2(0, 5)
+max_results = 12
+collision_mask = 2
+
+[node name="Timer" type="Timer" parent="." unique_id=1083983936]
+process_callback = 0
+wait_time = 0.2
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2143814231]
+position = Vector2(-2, 0)
+zoom = Vector2(1.705, 1.705)
+position_smoothing_speed = 0.0
+
+[node name="DebugTimer" type="Timer" parent="." unique_id=266277771]
+unique_name_in_owner = true
+wait_time = 60.0
