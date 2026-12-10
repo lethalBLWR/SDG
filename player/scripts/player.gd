@@ -48,8 +48,13 @@ class_name Player extends CharacterBody2D
 # @export exposes these as editable fields in the Godot Inspector
 @export var move_speed : float = 900
 @export var jump_velocity : float = 1000
-@export var max_fall_velocity : float = 600.0
+@export var max_fall_velocity : float = 450.0
 @onready var drop_timer : Timer = $Timer
+@onready var debug_timer: Timer = %DebugTimer
+
+@export_range(1.0, 5.0, 0.1) var fall_ease_power : float = 2.0
+
+
 #endregion
 #region / state machine variables
 # Hold each player state in an arrray
@@ -103,6 +108,7 @@ func _ready() -> void:
 	# This connects the timer for the one way plat collision and the 
 	# function that allows for the one way platform to collide with players
 	drop_timer.timeout.connect(_on_timer_timeout)
+	debug_timer.timeout.connect(_on_debug_timer_timeout)
 	# Creates the player's states
 	initialize_states()
 	self.call_deferred("reparent", get_tree().root)
@@ -118,7 +124,16 @@ func _process(_delta: float) -> void:
 	pass
 
 func _physics_process(_delta: float) -> void:
-	velocity.y += gravity * _delta * gravity_multiplier
+	# Gravity gets weaker as the player nears max fall speed, so the fall
+	# curves into terminal velocity instead of stopping at it abruptly
+	var fall_ease : float = 1.0
+	if velocity.y > 0:
+		# 0 = not falling yet, 1 = at max fall speed
+		var ratio : float = clampf(velocity.y / max_fall_velocity, 0.0, 1.0)
+		fall_ease = 1.0 - pow(ratio, fall_ease_power)
+
+	velocity.y += gravity * _delta * gravity_multiplier * fall_ease
+	# Safety net, so the speed can never go above the cap
 	velocity.y = clampf(velocity.y, -10000.0, max_fall_velocity)
 	move_and_slide()
 	change_state( current_state.physics_process( _delta ))
@@ -159,8 +174,7 @@ func initialize_states() -> void:
 # Returns a PlayerState
 func change_state( new_state : PlayerState) -> void:
 	if new_state == null:
-		await get_tree().create_timer(60.0).timeout
-		print("Null state")
+		
 		return
 	elif new_state == current_state:
 		return
@@ -202,3 +216,6 @@ func update_direction() -> void:
 			sprite.flip_h = false
 		
 	pass
+
+func _on_debug_timer_timeout() -> void:
+	print("Current state: ", current_state.name)

@@ -5,7 +5,9 @@
 [ext_resource type="Script" uid="uid://dnb2nu1wxj03f" path="res://player/states/run.gd" id="3_g1dw6"]
 [ext_resource type="Script" uid="uid://b5rlnwgjeruir" path="res://player/states/jump.gd" id="4_qjkh3"]
 [ext_resource type="Script" uid="uid://byxj7udnbsf2f" path="res://player/states/fall.gd" id="5_g6k8r"]
+[ext_resource type="Script" uid="uid://c3ghecwtva1v3" path="res://player/post_fall.gd" id="6_boad6"]
 [ext_resource type="Texture2D" uid="uid://chmjfhsp1gyt0" path="res://Assets/Sprites/(v2)MC Sprites  .png" id="6_g6k8r"]
+[ext_resource type="Script" uid="uid://s3n4bmoyig6y" path="res://player/ground.gd" id="7_rgyib"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -45,6 +47,14 @@ tracks/0/keys = {
 "values": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
 }
 
+[sub_resource type="Animation" id="Animation_2ieo8"]
+resource_name = "Landing"
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_rgyib"]
+resource_name = "PostFall"
+loop_mode = 1
+
 [sub_resource type="Animation" id="Animation_boad6"]
 length = 0.001
 tracks/0/type = "value"
@@ -82,6 +92,8 @@ tracks/0/keys = {
 _data = {
 &"Idle": SubResource("Animation_g6k8r"),
 &"Jump": SubResource("Animation_hg6s5"),
+&"Landing": SubResource("Animation_2ieo8"),
+&"PostFall": SubResource("Animation_rgyib"),
 &"RESET": SubResource("Animation_boad6"),
 &"Run": SubResource("Animation_8t03j")
 }
@@ -112,6 +124,14 @@ script = ExtResource("4_qjkh3")
 [node name="Fall" type="Node" parent="States" unique_id=1592713599]
 unique_name_in_owner = true
 script = ExtResource("5_g6k8r")
+
+[node name="PostFall" type="Node" parent="States" unique_id=207981145]
+unique_name_in_owner = true
+script = ExtResource("6_boad6")
+
+[node name="Ground" type="Node" parent="States" unique_id=238960713]
+unique_name_in_owner = true
+script = ExtResource("7_rgyib")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=607454010]
 position = Vector2(3.000002, -62.000004)
@@ -153,3 +173,8 @@ one_shot = true
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2143814231]
 position = Vector2(-2, 0)
 zoom = Vector2(1.705, 1.705)
+position_smoothing_speed = 0.0
+
+[node name="DebugTimer" type="Timer" parent="." unique_id=266277771]
+unique_name_in_owner = true
+wait_time = 60.0

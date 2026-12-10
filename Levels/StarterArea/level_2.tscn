@@ -18356,17 +18356,24 @@ collision_visibility_mode = 1
 [node name="Props" type="Node2D" parent="GroundLayer" unique_id=1187752864]
 position = Vector2(1, 4)
 
+[node name="Rocks2" type="TileMapLayer" parent="GroundLayer/Props" unique_id=594413755]
+modulate = Color(1, 0.90999997, 0.90999997, 1)
+position = Vector2(-19, 24)
+tile_map_data = PackedByteArray("AACkAPv/AAAWAAYAAAAFAAEAAAAWAAYAAAA=")
+tile_set = ExtResource("2_1y8me")
+collision_visibility_mode = 1
+
 [node name="Rocks" type="TileMapLayer" parent="GroundLayer/Props" unique_id=1697289608]
 modulate = Color(1, 0.90999997, 0.90999997, 1)
 position = Vector2(-6, 9)
-tile_map_data = PackedByteArray("AAABAAIAAAAWAAYAAAAFAAIAAAAVAAYAAAAEAAIAAAAUAAYAAAALAAIAAAAVAAcAAAALAAMAAAAVAAgAAAAoAP//AAAVAAcAAAAoAAAAAAAVAAgAAAAmAP//AAAVAAcAAAAmAAAAAAAVAAgAAAA=")
+tile_map_data = PackedByteArray("AAABAAIAAAAWAAYAAAAFAAIAAAAVAAYAAAAEAAIAAAAUAAYAAAALAAIAAAAVAAcAAAALAAMAAAAVAAgAAAAoAP//AAAVAAcAAAAoAAAAAAAVAAgAAAAmAP//AAAVAAcAAAAmAAAAAAAVAAgAAACjAPz/AAAUAAYAAACkAPz/AAAVAAYAAAA=")
 tile_set = ExtResource("2_1y8me")
 collision_visibility_mode = 1
 
 [node name="Bush" type="TileMapLayer" parent="GroundLayer/Props" unique_id=457658870]
 self_modulate = Color(0.03421023, 0.08445031, 0.05735379, 1)
-position = Vector2(0, 15)
-tile_map_data = PackedByteArray("AAApAP//AAAXAAkAAAApAAAAAAAXAAoAAAAqAP//AAAYAAkAAAAqAAAAAAAYAAoAAAArAAAAAAAZAAoAAAA=")
+position = Vector2(-4, 5)
+tile_map_data = PackedByteArray("AAApAP//AAAXAAkAAAApAAAAAAAXAAoAAAAqAP//AAAYAAkAAAAqAAAAAAAYAAoAAAArAAAAAAAZAAoAAAA5AP3/AAAXAAkAAAA5AP7/AAAXAAoAAAA6AP3/AAAYAAkAAAA6AP7/AAAYAAoAAAA7AP7/AAAZAAoAAABMAAAAAAAcAAYAAABNAAAAAAAdAAYAAABMAP//AAAXAAoAAABNAP//AAAZAAoAAAA=")
 tile_set = ExtResource("2_1y8me")
 collision_enabled = false
 collision_visibility_mode = 1
@@ -18375,7 +18382,7 @@ collision_visibility_mode = 1
 modulate = Color(0.1254902, 0.23529412, 0.1764706, 0.09803922)
 self_modulate = Color(0.20541959, 0.20541959, 0.20541959, 1)
 position = Vector2(1344, 20)
-frame_progress = 0.5216589
+frame_progress = 0.66440064
 
 [node name="GrassAnimation" parent="GroundLayer/Props/Bush" unique_id=1302233236 instance=ExtResource("2_1b2ti")]
 modulate = Color(0.1254902, 0.23529412, 0.1764706, 0.14117648)
