@@ -51,11 +51,23 @@ class_name Player extends CharacterBody2D
 @export var max_fall_velocity : float = 450.0
 @onready var drop_timer : Timer = $Timer
 @onready var debug_timer: Timer = %DebugTimer
-
 @export_range(1.0, 5.0, 0.1) var fall_ease_power : float = 2.0
+#endregion
 
+
+#region / player stats
+@export var hp : float = 20
+@export var max_hp : float = 40
+@export var dash : bool = false 
+@export var rewind : bool = false 
+@export var weapon_swap : bool = false 
+@export var wall_jump : bool = false  
+@export var pocket_anchor : bool = false
+@export var double_jump : bool = false
 
 #endregion
+
+
 #region / state machine variables
 # Hold each player state in an arrray
 var states : Array[PlayerState]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://sk6n3cu1rbj"]
 
-[ext_resource type="Script" uid="uid://csqlbytlsnkjy" path="res://General/SceneManager/scene_manager.gd" id="1_ng68a"]
+[ext_resource type="Script" uid="uid://csqlbytlsnkjy" path="res://General/GlobalScripts/SceneManager/scene_manager.gd" id="1_ng68a"]
 
 [sub_resource type="Gradient" id="Gradient_ng68a"]
 offsets = PackedFloat32Array(0.333, 1)
