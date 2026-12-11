@@ -114,106 +114,106 @@ location = 1
 target_area_name = "LevelTransition"
 
 [node name="Fire19" parent="." unique_id=1098287033 instance=ExtResource("3_7fqa1")]
-position = Vector2(1311.9457, 174.5)
+position = Vector2(1312, 138.75)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire20" parent="." unique_id=1909485806 instance=ExtResource("3_7fqa1")]
-position = Vector2(1335.9458, 174.5)
+position = Vector2(1336.0001, 138.75)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.45724955
 
 [node name="Fire21" parent="." unique_id=2038850692 instance=ExtResource("3_7fqa1")]
-position = Vector2(1359.9458, 174.5)
+position = Vector2(1360.0001, 138.75)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire22" parent="." unique_id=1428826086 instance=ExtResource("3_7fqa1")]
-position = Vector2(1328, 160.00002)
+position = Vector2(1328.0543, 124.250015)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire23" parent="." unique_id=1538616689 instance=ExtResource("3_7fqa1")]
-position = Vector2(1384, 168)
+position = Vector2(1384.0543, 132.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire24" parent="." unique_id=660871870 instance=ExtResource("3_7fqa1")]
-position = Vector2(1360, 160)
+position = Vector2(1360.0543, 124.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire25" parent="." unique_id=1013735923 instance=ExtResource("3_7fqa1")]
-position = Vector2(1416.0001, 176)
+position = Vector2(1416.0544, 140.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire26" parent="." unique_id=1005770640 instance=ExtResource("3_7fqa1")]
-position = Vector2(1400.0001, 176)
+position = Vector2(1400.0544, 140.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire27" parent="." unique_id=2033600348 instance=ExtResource("3_7fqa1")]
-position = Vector2(1384, 168)
+position = Vector2(1384.0543, 132.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire28" parent="." unique_id=1030493694 instance=ExtResource("3_7fqa1")]
-position = Vector2(1456.0001, 176)
+position = Vector2(1456.0544, 140.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire29" parent="." unique_id=1439888471 instance=ExtResource("3_7fqa1")]
-position = Vector2(1440, 168)
+position = Vector2(1440.0543, 132.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire30" parent="." unique_id=1837132209 instance=ExtResource("3_7fqa1")]
-position = Vector2(1496, 176)
+position = Vector2(1496.0543, 140.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire31" parent="." unique_id=696161214 instance=ExtResource("3_7fqa1")]
-position = Vector2(1480.0001, 176)
+position = Vector2(1480.0544, 140.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire32" parent="." unique_id=793757442 instance=ExtResource("3_7fqa1")]
-position = Vector2(1520, 176)
+position = Vector2(1520.0543, 140.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.020449921
 
 [node name="Fire33" parent="." unique_id=1214919681 instance=ExtResource("3_7fqa1")]
-position = Vector2(1512.0001, 176)
+position = Vector2(1512.0544, 140.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.0844152
 
 [node name="Fire34" parent="." unique_id=653806444 instance=ExtResource("3_7fqa1")]
-position = Vector2(1536, 176)
+position = Vector2(1536.0543, 140.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.0844152
 
 [node name="Fire35" parent="." unique_id=1983664054 instance=ExtResource("3_7fqa1")]
-position = Vector2(1552, 176)
+position = Vector2(1552.0543, 140.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.0844152
 
 [node name="Fire36" parent="." unique_id=1204728377 instance=ExtResource("3_7fqa1")]
-position = Vector2(1576.0001, 168)
+position = Vector2(1576.0544, 132.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.0844152
 
 [node name="Fire37" parent="." unique_id=940368015 instance=ExtResource("3_7fqa1")]
-position = Vector2(1592.0001, 176)
+position = Vector2(1592.0544, 140.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.0844152
 
 [node name="Fire38" parent="." unique_id=1246850261 instance=ExtResource("3_7fqa1")]
-position = Vector2(1616, 168)
+position = Vector2(1616.0543, 132.25)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.0844152
 
 [node name="Fire39" parent="." unique_id=499073734 instance=ExtResource("3_7fqa1")]
-position = Vector2(1600, 176.00002)
+position = Vector2(1600.0543, 140.25002)
 scale = Vector2(2.5, 2.5)
 frame_progress = 0.0844152

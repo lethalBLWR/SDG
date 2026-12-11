@@ -5,8 +5,11 @@ signal load_scene_started
 # the positioning that the player needs to be at for the next scene 
 signal new_scene_ready(target_name : String, player_offset : Vector2)
 signal load_scene_finished
-@onready var fade_animation: Control = $FadeAnimation
+signal scene_entered(uid : String)
 
+
+@onready var fade_animation: Control = $FadeAnimation
+var current_scene_uid : String
 func _ready() -> void:
 	
 	fade_animation.visible = false
@@ -31,6 +34,9 @@ func transition_scene(new_scene : String, target_area : String,
 	
 	# Wait for transition 
 	get_tree().change_scene_to_file(new_scene)
+	current_scene_uid = ResourceUID.path_to_uid(new_scene)
+	scene_entered.emit(current_scene_uid)
+	print("new scene name: ", current_scene_uid )
 	await get_tree().scene_changed
 	
 	# Level is ready and load level
