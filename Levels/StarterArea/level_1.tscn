@@ -9233,7 +9233,6 @@ scale = Vector2(52.31836, 16.3125)
 texture = SubResource("GradientTexture2D_y7xip")
 
 [node name="Foreground" type="Parallax2D" parent="." unique_id=1210882430]
-visible = false
 modulate = Color(0, 0, 0, 1)
 z_index = 10
 
