@@ -14,6 +14,7 @@ func _ready() -> void:
 	
 	fade_animation.visible = false
 	await get_tree().process_frame
+	current_scene_uid = ResourceUID.path_to_uid(get_tree().current_scene.scene_file_path)
 	load_scene_finished.emit()
 	pass
 
@@ -33,7 +34,14 @@ func transition_scene(new_scene : String, target_area : String,
 	
 	
 	# Wait for transition 
-	get_tree().change_scene_to_file(new_scene)
+	var err := get_tree().change_scene_to_file(new_scene)
+	if err != OK:
+		push_error("Scene change failed for scene: '%s'" % new_scene)
+		print("Scene change failed for scene: '%s'" % new_scene)
+		await fade_screen(Vector2.ZERO, -fade_position)  # uncover the screen
+		get_tree().paused = false                        # let the game run again
+		return
+	
 	current_scene_uid = ResourceUID.path_to_uid(new_scene)
 	scene_entered.emit(current_scene_uid)
 	print("new scene name: ", current_scene_uid )
@@ -43,7 +51,9 @@ func transition_scene(new_scene : String, target_area : String,
 	new_scene_ready.emit(target_area, player_offest)
 	
 	# Fade new scene in
+	await get_tree().process_frame
 	await fade_screen(Vector2.ZERO, -fade_position)
+
 
 	load_scene_finished.emit()
 	get_tree().paused = false
@@ -78,15 +88,15 @@ func get_fade_pos(direction : String) -> Vector2:
 		"left":
 			position *= Vector2(-1,0)
 
-	match position: 
+	match direction: 
 		"right":
 			position *= Vector2(1,0)
 
-	match position: 
+	match direction: 
 		"up":
 			position *= Vector2(0,-1)
 
-	match position: 
+	match direction: 
 		"down":
 			position *= Vector2(0,1)
 	return position
