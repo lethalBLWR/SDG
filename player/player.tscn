@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://c3ghecwtva1v3" path="res://player/states/post_fall.gd" id="6_boad6"]
 [ext_resource type="Texture2D" uid="uid://chmjfhsp1gyt0" path="res://Assets/Sprites/(v2)MC Sprites  .png" id="6_g6k8r"]
 [ext_resource type="Script" uid="uid://s3n4bmoyig6y" path="res://player/states/ground.gd" id="7_rgyib"]
+[ext_resource type="Script" uid="uid://bylfy2x7753nr" path="res://player/scripts/input_hints.gd" id="9_8t03j"]
+[ext_resource type="Texture2D" uid="uid://bx8wv4r20m32f" path="res://Assets/icons/input_icons.png" id="9_hg6s5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -180,3 +182,12 @@ position_smoothing_speed = 0.0
 [node name="DebugTimer" type="Timer" parent="." unique_id=266277771]
 unique_name_in_owner = true
 wait_time = 60.0
+
+[node name="InputHints" type="Node2D" parent="." unique_id=696790733]
+script = ExtResource("9_8t03j")
+
+[node name="Sprite2D" type="Sprite2D" parent="InputHints" unique_id=2116130641]
+position = Vector2(0, -135)
+texture = ExtResource("9_hg6s5")
+hframes = 16
+frame = 12
