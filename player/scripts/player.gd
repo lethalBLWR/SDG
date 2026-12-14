@@ -124,10 +124,14 @@ func _ready() -> void:
 	# Creates the player's states
 	initialize_states()
 	self.call_deferred("reparent", get_tree().root)
+	Messages.player_healed.connect(_on_player_healed) 
 	pass
 # Changes the state based on 
 func _unhandled_input(event: InputEvent) -> void:
+	if(event.is_action_pressed("action")):
+		Messages.player_interacted.emit()
 	change_state( current_state.handle_input( event ))
+	
 	pass
 
 func _process(_delta: float) -> void:
@@ -231,3 +235,10 @@ func update_direction() -> void:
 
 func _on_debug_timer_timeout() -> void:
 	print("Current state: ", current_state.name)
+
+
+func _on_player_healed(heal_amount : float) -> void: 
+	hp += heal_amount 
+	print("Player healed")
+	pass
+	
