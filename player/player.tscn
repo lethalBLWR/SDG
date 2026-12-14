@@ -184,10 +184,12 @@ unique_name_in_owner = true
 wait_time = 60.0
 
 [node name="InputHints" type="Node2D" parent="." unique_id=696790733]
+position = Vector2(-1, 113)
+scale = Vector2(2, 2)
 script = ExtResource("9_8t03j")
 
 [node name="Sprite2D" type="Sprite2D" parent="InputHints" unique_id=2116130641]
-position = Vector2(0, -135)
+position = Vector2(0.5, -139)
 texture = ExtResource("9_hg6s5")
 hframes = 16
-frame = 12
+frame = 15
