@@ -5,19 +5,21 @@ class_name SavePoint extends Node2D
 
 func _ready() -> void: 
 	area_2d.body_entered.connect(_on_player_entered)
-	
-	
-	area_2d.body_entered.connect(_on_player_exited)
+	area_2d.body_exited.connect(_on_player_exited)
 
 	
 	
-func _on_player_entered(player: Node2D) -> void: 
+func _on_player_entered(node: Node2D) -> void: 
 	print("Player touched save point")
+	if(node != Player):
+		return
 	Messages.player_interacted.connect(_on_player_interacted)
 	Messages.input_hint_changed.emit("interact")
 	pass 
 
-func _on_player_exited(player : Node2D) -> void:
+func _on_player_exited(node : Node2D) -> void:
+	if(node != Player):
+		return
 	print("Player has exited the save point")
 	Messages.player_interacted.disconnect(_on_player_interacted)
 	Messages.input_hint_changed.emit("")
@@ -26,7 +28,7 @@ func _on_player_exited(player : Node2D) -> void:
 	
 func _on_player_interacted(player : Player) -> void: 
 	SaveManager.save_game()
-	Messages.player._on_player_healed.emit(999)
+	Messages.player_healed.emit(999)
 	animation_player.play("game_saved")
 	animation_player.seek(0)
 	print("Player has interacted with the object")
