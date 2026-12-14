@@ -129,7 +129,8 @@ func _ready() -> void:
 # Changes the state based on 
 func _unhandled_input(event: InputEvent) -> void:
 	if(event.is_action_pressed("action")):
-		Messages.player_interacted.emit()
+		print("A - F pressed, emitting")
+		Messages.player_interacted.emit(self)
 	change_state( current_state.handle_input( event ))
 	
 	pass

@@ -9271,4 +9271,4 @@ tile_set = ExtResource("2_20pah")
 collision_enabled = false
 
 [node name="SavePoint" parent="." unique_id=147672349 instance=ExtResource("9_20pah")]
-position = Vector2(695, -90)
+position = Vector2(701, -130)
