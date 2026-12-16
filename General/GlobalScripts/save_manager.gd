@@ -1,6 +1,6 @@
 extends Node
 
-var current__save_slot : int = 0
+var current_save_slot : int = 0
 var save_data : Dictionary
 var discovered_areas : Array = [] 
 var persistent_data : Dictionary = {}
@@ -20,7 +20,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			save_game()
 			print("Game Saved")
 		elif(event.keycode == KEY_F7):
-			load_game()
+			load_game(current_slot)
 			print("Game Loaded")
 		elif(event.keycode == KEY_1):
 			current_slot = 0
@@ -36,8 +36,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 
-func _create_new_game_save() -> void: 
+func _create_new_game_save(current_slot : int) -> void: 
 	var new_game_scene :String  =  "uid://llia643ud580"
+	current_save_slot = current_slot
 	discovered_areas.append(new_game_scene)
 	save_data = {
 		"scene_path" : new_game_scene,
@@ -56,8 +57,12 @@ func _create_new_game_save() -> void:
 	}
 		
 	# Saving game data
-	var save_file = FileAccess.open(get_file_name(), FileAccess.WRITE)
+	var save_file = FileAccess.open(get_file_name(current_slot), FileAccess.WRITE)
 	save_file.store_line(JSON.stringify(save_data))
+	
+	save_file.close()
+	load_game(current_save_slot)
+	
 	pass
 
 
@@ -78,16 +83,18 @@ func save_game() -> void:
 		"discovered_areas" : discovered_areas,
 		"persistent_data" : persistent_data,
 	}
-	var save_file = FileAccess.open(get_file_name(), FileAccess.WRITE)
+	var save_file = FileAccess.open(get_file_name(current_slot), FileAccess.WRITE)
 	save_file.store_line(JSON.stringify(save_data))
 	pass
 	
 	
-func load_game() -> void: 
-	if(!FileAccess.file_exists(get_file_name())): 
+func load_game(save : int) -> void: 
+	if(!FileAccess.file_exists(get_file_name(current_slot))): 
 		return
 	
-	var save_file = FileAccess.open(get_file_name(), FileAccess.READ)
+	current_save_slot = current_slot
+	
+	var save_file = FileAccess.open(get_file_name(current_slot), FileAccess.READ)
 	save_data = JSON.parse_string(save_file.get_line())
 	
 	persistent_data = save_data.get("persistent_data", {})
@@ -120,5 +127,14 @@ func set_up_player() -> void:
 	pass
 
 
-func get_file_name() -> String: 
+func get_file_name(current_slot : int) -> String: 
 	return "user://" + SAVE_SLOTS[current_slot] + ".sav"
+
+
+
+
+
+func save_file_exists(current_save : int) -> bool:
+	
+	 
+	return FileAccess.file_exists(get_file_name(current_slot)) 
