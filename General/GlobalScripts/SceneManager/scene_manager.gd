@@ -14,7 +14,10 @@ func _ready() -> void:
 	
 	fade_animation.visible = false
 	await get_tree().process_frame
-	current_scene_uid = ResourceUID.path_to_uid(get_tree().current_scene.scene_file_path)
+	var current_scene : String = get_tree().current_scene.scene_file_path
+	
+	current_scene_uid = ResourceUID.path_to_uid(current_scene)
+
 	load_scene_finished.emit()
 	pass
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy65x6ixbpkt2"
-path="res://.godot/imported/level_transition.svg-10c1e86447559876e902773fdd695eff.ctex"
+uid="uid://vr2dna8t2cvb"
+path="res://.godot/imported/player_spawn.svg-353c27910e60443835d4cb0a617c6831.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://General/Icons/level_transition.svg"
-dest_files=["res://.godot/imported/level_transition.svg-10c1e86447559876e902773fdd695eff.ctex"]
+source_file="res://Icons/player_spawn.svg"
+dest_files=["res://.godot/imported/player_spawn.svg-353c27910e60443835d4cb0a617c6831.ctex"]
 
 [params]
 

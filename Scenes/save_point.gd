@@ -29,11 +29,7 @@ func _on_player_exited(node : Node2D) -> void:
 	
 func _on_player_interacted(player : Player) -> void: 
 
-	print("1 - interact received")
-	SaveManager.save_game()
-	print("2 - game saved")
 	Messages.player_healed.emit(999)
-	print("3 - heal sent")
+	SaveManager.save_game()
 	animation_player.play("game_saved")
 	animation_player.seek(0, true)
-	print("4 - animation playing: ", animation_player.current_animation)

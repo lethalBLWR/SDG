@@ -37,8 +37,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _create_new_game_save(current_slot : int) -> void: 
-	var new_game_scene :String  =  "uid://llia643ud580"
+	
 	current_save_slot = current_slot
+	discovered_areas.clear()
+	persistent_data.clear()
+	var new_game_scene :String  =  "uid://llia643ud580"
 	discovered_areas.append(new_game_scene)
 	save_data = {
 		"scene_path" : new_game_scene,

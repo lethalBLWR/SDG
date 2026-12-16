@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dikjjhmtyyqhu"]
+
+[ext_resource type="Texture2D" uid="uid://brlouwgel7ygj" path="res://Assets/Sprites/health_bar_frame.png" id="1_kuyqn"]
+
+[sub_resource type="Gradient" id="Gradient_ujrf5"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_y7xip"]
+gradient = SubResource("Gradient_ujrf5")
+fill_from = Vector2(0, 0.021008404)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_ef7ai"]
+offsets = PackedFloat32Array(0, 0.6056338, 1)
+colors = PackedColorArray(0.65, 0.08449999, 0.08449999, 1, 0.97597647, 0.3930211, 0.3930211, 1, 1, 0.43, 0.43, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mh5l1"]
+gradient = SubResource("Gradient_ef7ai")
+
+[node name="PlayerHud" type="CanvasLayer" unique_id=107019414]
+
+[node name="Control" type="Control" parent="." unique_id=165794502]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HpBar" type="TextureProgressBar" parent="Control" unique_id=1013489435]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+value = 50.0
+rounded = true
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_y7xip")
+texture_progress = SubResource("GradientTexture2D_mh5l1")
+
+[node name="HpMargins" type="MarginContainer" parent="Control" unique_id=2015748245]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 20)
+propagate_maximum_size = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 20.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Control/HpMargins" unique_id=453115909]
+layout_mode = 2
+texture = ExtResource("1_kuyqn")
+region_rect = Rect2(0, 0, 40, 20)
+patch_margin_left = 27
+patch_margin_right = 4

@@ -24,6 +24,14 @@ const HINT_MAP : Dictionary = {
 		"jump" :  5,
 		"dash" : 6,
 		"up" : 4
+	},
+	"nintendo" : {
+		
+		"interact" : 7,
+		"attack" : 8,
+		"jump" :  6,
+		"dash" : 6,
+		"up" : 4
 	}		
 	
 	
@@ -48,16 +56,17 @@ func _input(event: InputEvent) -> void:
 
 func get_controller_type(device_id : int) -> void: 
 	var n : String = Input.get_joy_name(device_id).to_lower()
-	if ("xbox" in n): 
+	if ("xbox" in n || "x" in n): 
 		controller_type = "xbox"
-	elif("playstation" in n || "ps" in n || "dualsense" in n):
+		
+	if("playstation" in n || "ps" in n || "dualsense" in n):
 		controller_type = "playstation" 
 		
-#  	We don't have any ninetedo icons 
-#	elif("nintendo" in n || "switch" in n): 
-#		controller_type = "nintendo"
+	elif("nintendo" in n || "switch" in n || "gamecube"): 
+		controller_type = "nintendo"
+		
 	else: 
-		controller_type = "unknown"
+		controller_type = "xbox"
 	
 	print(controller_type)
 	set_process_input(false)
