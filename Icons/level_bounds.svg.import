@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vr2dna8t2cvb"
-path="res://.godot/imported/player_spawn.svg-c9f3184c47e16432710f9851a1e88141.ctex"
+uid="uid://bm0vh8txdxbfd"
+path="res://.godot/imported/level_bounds.svg-bb994cfc71f842bf3b33fc5dfd0bce8f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://General/Icons/player_spawn.svg"
-dest_files=["res://.godot/imported/player_spawn.svg-c9f3184c47e16432710f9851a1e88141.ctex"]
+source_file="res://Icons/level_bounds.svg"
+dest_files=["res://.godot/imported/level_bounds.svg-bb994cfc71f842bf3b33fc5dfd0bce8f.ctex"]
 
 [params]
 
