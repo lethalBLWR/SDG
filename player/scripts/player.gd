@@ -133,10 +133,22 @@ func _ready() -> void:
 	self.call_deferred("reparent", get_tree().root)
 	Messages.player_healed.connect(_on_player_healed) 
 	pass
+	
+	
 # Changes the state based on 
 func _unhandled_input(event: InputEvent) -> void:
 	if(event.is_action_pressed("action")):
 		Messages.player_interacted.emit(self)
+	elif(event.is_action_pressed("pause")):
+		
+		get_tree().paused = true
+		var pause_menu : PauseMenu = load("res://General/Pause Menu/PauseMenu.tscn").instantiate()
+		add_child(pause_menu)
+		return
+	
+	
+	
+	
 	
 	# Debug code: 
 	if(event is InputEventKey && event.pressed):
@@ -152,10 +164,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				hp += 3
 	
 	change_state( current_state.handle_input( event ))
-	
-	
-	
+
 	pass
+
+
+
 
 func _process(_delta: float) -> void:
 	update_direction()

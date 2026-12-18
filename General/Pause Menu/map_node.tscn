@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://b6jgabj6d04fe"]
+
+[ext_resource type="Script" uid="uid://c4fwb3rxp7hlr" path="res://General/Scripts/map_node.gd" id="1_hqv0x"]
+
+[node name="MapNode" type="Control" unique_id=783594806]
+custom_minimum_size = Vector2(27, 48)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 159.0
+offset_bottom = 48.0
+script = ExtResource("1_hqv0x")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=851920878]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1807755707]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=557394199]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 4.0
+grow_vertical = 2
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=1567704486]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="LevelNameLabel" type="Label" parent="." unique_id=566035033]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 0
+offset_left = 48.0
+offset_top = 18.000002
+offset_right = 131.0
+offset_bottom = 33.0
+scale = Vector2(0.77, 0.77)
+text = "Level Name"
+
+[node name="TransitionBlocks" type="Control" parent="." unique_id=1502921705]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

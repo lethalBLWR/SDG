@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dredloeh6to4q"]
 
 [ext_resource type="Script" uid="uid://bn28u1uj2dtmu" path="res://General/Pause Menu/Scripts/pause_menu.gd" id="1_20opc"]
+[ext_resource type="PackedScene" uid="uid://b6jgabj6d04fe" path="res://General/Pause Menu/map_node.tscn" id="2_2x7yg"]
 
 [sub_resource type="FontVariation" id="FontVariation_y7xip"]
 spacing_glyph = 3
@@ -10,6 +11,7 @@ process_mode = 3
 script = ExtResource("1_20opc")
 
 [node name="Control" type="Control" parent="." unique_id=957721200]
+unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="Control" unique_id=1614700578]
-modulate = Color(1, 1, 1, 0.2901961)
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,14 +30,17 @@ grow_vertical = 2
 color = Color(0.06, 0.06, 0.06, 1)
 
 [node name="ColorRect2" type="ColorRect" parent="Control" unique_id=1840011736]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
+offset_bottom = 36.0
 grow_horizontal = 2
 color = Color(0.06, 0.06, 0.06, 1)
 
 [node name="PauseLabel" type="Label" parent="Control/ColorRect2" unique_id=1086979060]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -53,7 +58,8 @@ theme_override_colors/font_color = Color(0.46554747, 0, 0.08672326, 1)
 theme_override_fonts/font = SubResource("FontVariation_y7xip")
 text = "Paused"
 
-[node name="Map" type="Control" parent="Control" unique_id=581621582]
+[node name="PauseScreen" type="Control" parent="Control" unique_id=581621582]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -65,9 +71,8 @@ offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="AbilityLabel" type="Label" parent="Control/Map" unique_id=1436026338]
+[node name="AbilityLabel" type="Label" parent="Control/PauseScreen" unique_id=1436026338]
 unique_name_in_owner = true
-visible = false
 layout_mode = 0
 offset_left = 13.0
 offset_top = 130.0
@@ -76,9 +81,8 @@ offset_bottom = 145.0
 scale = Vector2(4, 4)
 text = "Abilties"
 
-[node name="MapLabel" type="Label" parent="Control/Map" unique_id=318094988]
+[node name="MapLabel" type="Label" parent="Control/PauseScreen" unique_id=318094988]
 unique_name_in_owner = true
-visible = false
 layout_mode = 0
 offset_left = 387.0
 offset_top = 130.0
@@ -87,16 +91,42 @@ offset_bottom = 145.0
 scale = Vector2(4, 4)
 text = "Map"
 
-[node name="Map" type="Control" parent="Control/Map" unique_id=978043252]
+[node name="Map" type="Control" parent="Control/PauseScreen" unique_id=978043252]
 unique_name_in_owner = true
-visible = false
 anchors_preset = 0
 offset_left = 384.0
 offset_top = 130.0
 offset_right = 1855.0
 offset_bottom = 994.0
 
-[node name="SystemMenuButton" type="Button" parent="Control/Map" unique_id=439334546]
+[node name="Level1Node" parent="Control/PauseScreen/Map" unique_id=783594806 instance=ExtResource("2_2x7yg")]
+modulate = Color(0.45030004, 0.57, 0.22799999, 1)
+layout_mode = 0
+offset_left = -198.0
+offset_top = 453.0
+offset_right = -39.0
+offset_bottom = 501.0
+linked_scene = "uid://llia643ud580"
+
+[node name="Level2Node" parent="Control/PauseScreen/Map" unique_id=1294538144 instance=ExtResource("2_2x7yg")]
+modulate = Color(0.2976, 0.42655998, 0.62, 1)
+layout_mode = 0
+offset_left = -33.0
+offset_top = 453.0
+offset_right = 126.0
+offset_bottom = 501.0
+linked_scene = "uid://c0mn2iv6qw8jh"
+
+[node name="Level3Node" parent="Control/PauseScreen/Map" unique_id=46085439 instance=ExtResource("2_2x7yg")]
+modulate = Color(0.4627451, 0.54901963, 0.50980395, 1)
+layout_mode = 0
+offset_left = 135.0
+offset_top = 453.0
+offset_right = 294.0
+offset_bottom = 501.0
+linked_scene = "uid://b3x03ibo40dja"
+
+[node name="SystemMenuButton" type="Button" parent="Control/PauseScreen" unique_id=439334546]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 1481.0
@@ -106,88 +136,111 @@ offset_bottom = 976.0
 scale = Vector2(4, 4)
 text = "System"
 
-[node name="System" type="Control" parent="." unique_id=373125886]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-offset_transform_enabled = true
-
-[node name="MainMenuHContainer" type="VBoxContainer" parent="System" unique_id=1762045320]
+[node name="System" type="Control" parent="Control" unique_id=2110362388]
 unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 36.0
+offset_right = 2.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenuHContainer" type="VBoxContainer" parent="Control/System" unique_id=1762045320]
+unique_name_in_owner = true
+visible = false
 layout_mode = 0
-offset_left = 579.0
-offset_top = 79.0
-offset_right = 1483.0
-offset_bottom = 1080.0
+offset_left = 44.0
+offset_top = 130.0
+offset_right = 706.963
+offset_bottom = 1037.7441
+scale = Vector2(2.76, 2.76)
 offset_transform_enabled = true
 theme_override_constants/separation = 20
 
-[node name="MapAndTitleVContainer" type="HBoxContainer" parent="System/MainMenuHContainer" unique_id=515500224]
+[node name="MapAndTitleVContainer" type="HBoxContainer" parent="Control/System/MainMenuHContainer" unique_id=515500224]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
-[node name="BackToMapButton" type="Button" parent="System/MainMenuHContainer/MapAndTitleVContainer" unique_id=1640700982]
+[node name="BackToMapButton" type="Button" parent="Control/System/MainMenuHContainer/MapAndTitleVContainer" unique_id=1640700982]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Back to Map"
 
-[node name="BackToTitleButton" type="Button" parent="System/MainMenuHContainer/MapAndTitleVContainer" unique_id=133034604]
+[node name="BackToTitleButton" type="Button" parent="Control/System/MainMenuHContainer/MapAndTitleVContainer" unique_id=133034604]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Back to Title"
 
-[node name="AudioLabel" type="Label" parent="System/MainMenuHContainer" unique_id=979208355]
+[node name="AudioLabel" type="Label" parent="Control/System/MainMenuHContainer" unique_id=979208355]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 text = "Audio Levels"
 
-[node name="MusicVContainer" type="HBoxContainer" parent="System/MainMenuHContainer" unique_id=13599957]
+[node name="MusicVContainer" type="HBoxContainer" parent="Control/System/MainMenuHContainer" unique_id=13599957]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
-[node name="MusicLabel" type="Label" parent="System/MainMenuHContainer/MusicVContainer" unique_id=482944334]
+[node name="MusicLabel" type="Label" parent="Control/System/MainMenuHContainer/MusicVContainer" unique_id=482944334]
+unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 text = "Music"
 
-[node name="MusicSlider" type="HSlider" parent="System/MainMenuHContainer/MusicVContainer" unique_id=1998455205]
+[node name="MusicSlider" type="HSlider" parent="Control/System/MainMenuHContainer/MusicVContainer" unique_id=1998455205]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
 step = 0.01
 value = 0.5
 
-[node name="SFXVContainer" type="HBoxContainer" parent="System/MainMenuHContainer" unique_id=109081230]
+[node name="SFXVContainer" type="HBoxContainer" parent="Control/System/MainMenuHContainer" unique_id=109081230]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
-[node name="SFXLabel" type="Label" parent="System/MainMenuHContainer/SFXVContainer" unique_id=1145900565]
+[node name="SFXLabel" type="Label" parent="Control/System/MainMenuHContainer/SFXVContainer" unique_id=1145900565]
+unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 text = "SFX"
 
-[node name="SFXSlider" type="HSlider" parent="System/MainMenuHContainer/SFXVContainer" unique_id=1030624783]
+[node name="SFXSlider" type="HSlider" parent="Control/System/MainMenuHContainer/SFXVContainer" unique_id=1030624783]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
 step = 0.01
 value = 0.5
 
-[node name="UIVContainer" type="HBoxContainer" parent="System/MainMenuHContainer" unique_id=861960959]
+[node name="UIVContainer" type="HBoxContainer" parent="Control/System/MainMenuHContainer" unique_id=861960959]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="UILabel" type="Label" parent="System/MainMenuHContainer/UIVContainer" unique_id=352770431]
+[node name="UILabel" type="Label" parent="Control/System/MainMenuHContainer/UIVContainer" unique_id=352770431]
+unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 text = "UI
 "
 
-[node name="UISlider" type="HSlider" parent="System/MainMenuHContainer/UIVContainer" unique_id=1841041790]
+[node name="UISlider" type="HSlider" parent="Control/System/MainMenuHContainer/UIVContainer" unique_id=1841041790]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
