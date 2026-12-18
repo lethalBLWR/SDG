@@ -56,8 +56,15 @@ class_name Player extends CharacterBody2D
 
 
 #region / player stats
-@export var hp : float = 20
-@export var max_hp : float = 40
+@export var hp : float = 20 : 
+	set(value):
+		hp = clampf(value, 0, max_hp)
+		Messages.player_health_changed.emit(hp,max_hp)
+@export var max_hp : float = 40 : 
+	set(value):
+		max_hp = value 
+		Messages.player_health_changed.emit(hp,max_hp)
+
 @export var dash : bool = false 
 @export var rewind : bool = false 
 @export var weapon_swap : bool = false 
@@ -129,9 +136,24 @@ func _ready() -> void:
 # Changes the state based on 
 func _unhandled_input(event: InputEvent) -> void:
 	if(event.is_action_pressed("action")):
-		print("A - F pressed, emitting")
 		Messages.player_interacted.emit(self)
+	
+	# Debug code: 
+	if(event is InputEventKey && event.pressed):
+		if(event.keycode == KEY_MINUS): 
+			if(Input.is_key_pressed(KEY_SHIFT)):
+				hp -= 3
+			else: 
+				hp -= 10
+		elif(event.keycode == KEY_EQUAL): 
+			if(Input.is_key_pressed(KEY_SHIFT)):
+				hp += 10
+			else: 
+				hp += 3
+	
 	change_state( current_state.handle_input( event ))
+	
+	
 	
 	pass
 
