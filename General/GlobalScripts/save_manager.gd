@@ -11,6 +11,7 @@ var current_slot : int = 0
 
 
 func _ready() -> void: 
+	SceneManager.scene_entered.connect(_on_scene_entered)
 	pass
 
 
@@ -141,3 +142,17 @@ func save_file_exists(current_save : int) -> bool:
 	
 	 
 	return FileAccess.file_exists(get_file_name(current_slot)) 
+
+
+
+func is_area_discovered(scene_uid : String) -> bool: 
+	return discovered_areas.has(scene_uid)
+
+
+func _on_scene_entered(scene_uid : String) -> void: 
+	if(discovered_areas.has(scene_uid)): 
+		return 
+	else: 
+		discovered_areas.append(scene_uid)
+	
+	pass

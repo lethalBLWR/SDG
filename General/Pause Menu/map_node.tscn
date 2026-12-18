@@ -10,6 +10,7 @@ offset_bottom = 48.0
 script = ExtResource("1_hqv0x")
 
 [node name="TopRect" type="ColorRect" parent="." unique_id=851920878]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 3)
 layout_mode = 1
 anchors_preset = 10
@@ -18,6 +19,7 @@ offset_bottom = 1.0
 grow_horizontal = 2
 
 [node name="BottomRect" type="ColorRect" parent="." unique_id=1807755707]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 3)
 layout_mode = 1
 anchors_preset = 12
@@ -29,6 +31,7 @@ grow_horizontal = 2
 grow_vertical = 0
 
 [node name="LeftRect" type="ColorRect" parent="." unique_id=557394199]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(3, 0)
 layout_mode = 1
 anchors_preset = 9
@@ -37,6 +40,7 @@ offset_right = 4.0
 grow_vertical = 2
 
 [node name="RightRect" type="ColorRect" parent="." unique_id=1567704486]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(3, 0)
 layout_mode = 1
 anchors_preset = 11
@@ -48,6 +52,7 @@ grow_horizontal = 0
 grow_vertical = 2
 
 [node name="LevelNameLabel" type="Label" parent="." unique_id=566035033]
+unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.5019608)
 layout_mode = 1
 anchors_preset = 15
@@ -61,6 +66,7 @@ vertical_alignment = 1
 
 [node name="TransitionBlocks" type="Control" parent="." unique_id=1502921705]
 unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -25,7 +25,10 @@ func _ready() -> void:
 		pass
 	else: 
 		level_name_label.queue_free()
-
+		create_transition_blocks()
+		if !(SaveManager.is_area_discovered(linked_scene)): 
+			visible = false
+		
 	
 	
 func _on_scene_set(value : String) -> void: 
@@ -33,7 +36,8 @@ func _on_scene_set(value : String) -> void:
 		linked_scene = value
 		if(Engine.is_editor_hint()):
 			update_node()	
-
+		elif(SceneManager.current_scene_uid == linked_scene):
+			display_player_location
 
 
 func update_node() -> void: 
@@ -78,31 +82,91 @@ func update_node_label(scene : Node) -> void:
 	
 	
 func create_entrance_data(transitions : Array[LevelTransition]) -> void: 
+	
+	entrances_left.clear()
+	entrances_right.clear()
+	entrances_top.clear()
+	entrances_bottom.clear()
+
 	for t in transitions:
+		
+		
+		var pos : Vector2 = (t.position - indicator_offset) / SCALE_FACTOR
+
 		if(t.location == LevelTransition.SIDE.LEFT):
-			var offset : float = clampf(
-				self.size.y + (t.position.y - indicator_offset.y) / SCALE_FACTOR, 2.0, self.size.y - 2)
+			var offset : float = clampf(pos.y - 3, 2.0, self.size.y - 5)
 			entrances_left.append(offset)
+
 			
 		elif(t.location == LevelTransition.SIDE.RIGHT):
-			var offset : float = clampf(
-				self.size.y + (t.position.y - indicator_offset.y) / SCALE_FACTOR, 2.0, self.size.y - 2
-			)
+			var offset : float = clampf(pos.y - 3, 2.0, self.size.y - 5)
 			entrances_right.append(offset)
 		
+		
 		elif(t.location == LevelTransition.SIDE.TOP):
-			var offset : float = clampf((t.position.x - indicator_offset.x) 
-				/ SCALE_FACTOR, 2.0, self.size.y - 2)
+			var offset : float = clampf(pos.x, 2.0, self.size.x - 5)
 			entrances_top.append(offset)
 		
 		elif(t.location == LevelTransition.SIDE.BOTTOM):
-			var offset : float = clampf((t.position.x - indicator_offset.x)
-			   / SCALE_FACTOR, 2.0, self.size.y - 2)
+			var offset : float = clampf(pos.x, 2.0, self.size.x - 5)
 			entrances_bottom.append(offset)
 
 	pass
 	
 	
 func create_transition_blocks() -> void:
+	if(!transition_blocks): 
+		transition_blocks = $TransitionBlocks
+	
+	for c in transition_blocks.get_children():
+		c.queue_free()
+	
+	
+	for t in entrances_left: 
+		var block : ColorRect = add_block()
+		block.size.y = 3
+		block.position.x = 0
+		block.position.y = t - 4
+	
+	
+	for t in entrances_right: 
+		var block : ColorRect = add_block()
+		block.size.y = 3
+		block.position.x = self.size.x - 1
+		block.position.y = t - 4 
+	
+	
+	for t in entrances_top: 
+		var block : ColorRect = add_block()
+		block.size.x = 3
+		block.position.y = 0
+		block.position.y = t - 4
+	
+	for t in entrances_bottom: 
+		var block : ColorRect = add_block()
+		block.size.x = 3
+		block.position.y = self.size.x -1
+		block.position.y = t - 4
+		
+	pass
+
+func add_block() -> ColorRect: 
+	var block : ColorRect = ColorRect.new()
+	transition_blocks.add_child(block)
+	block.custom_minimum_size.x = 1
+	block.custom_minimum_size.y = 1
+	return block
+	
+func display_player_location() -> void: 
+	# Get player location
+	var player : Player = get_tree().get_first_node_in_group("Player")
+	var i : Control = %PlayerIndicator
+	var pos : Vector2 = position
+	pos += (player.global_position - indicator_offset) / SCALE_FACTOR
+	var clamper : Vector2 = Vector2(3,3)
+	pos = pos.clamp(position + clamper, position + size - clamper)
+	i.position = pos
 	
 	pass
+	
+	
