@@ -9,3 +9,7 @@ signal player_healed(healing_amount : float)
 
 @warning_ignore("unused_signal")
 signal input_hint_changed(hint : String)
+
+
+@warning_ignore("unused_signal")
+signal player_health_changed(hp : float, max_hp : float) 
