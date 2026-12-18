@@ -128,10 +128,15 @@ func _ready() -> void:
 	# function that allows for the one way platform to collide with players
 	drop_timer.timeout.connect(_on_timer_timeout)
 	debug_timer.timeout.connect(_on_debug_timer_timeout)
+	
+	
 	# Creates the player's states
 	initialize_states()
+	
+	
 	self.call_deferred("reparent", get_tree().root)
 	Messages.player_healed.connect(_on_player_healed) 
+	Messages.back_to_title_screen.connect(queue_free)
 	pass
 	
 	
