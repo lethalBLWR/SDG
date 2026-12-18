@@ -102,28 +102,28 @@ offset_bottom = 994.0
 [node name="Level1Node" parent="Control/PauseScreen/Map" unique_id=783594806 instance=ExtResource("2_2x7yg")]
 modulate = Color(0.45030004, 0.57, 0.22799999, 1)
 layout_mode = 0
-offset_left = -198.0
-offset_top = 453.0
-offset_right = -39.0
-offset_bottom = 501.0
+offset_left = -256.0
+offset_top = 497.0
+offset_right = -45.0
+offset_bottom = 563.0
 linked_scene = "uid://llia643ud580"
 
 [node name="Level2Node" parent="Control/PauseScreen/Map" unique_id=1294538144 instance=ExtResource("2_2x7yg")]
 modulate = Color(0.2976, 0.42655998, 0.62, 1)
 layout_mode = 0
-offset_left = -33.0
-offset_top = 453.0
-offset_right = 126.0
-offset_bottom = 501.0
+offset_left = -41.0
+offset_top = 514.0
+offset_right = 313.0
+offset_bottom = 558.0
 linked_scene = "uid://c0mn2iv6qw8jh"
 
 [node name="Level3Node" parent="Control/PauseScreen/Map" unique_id=46085439 instance=ExtResource("2_2x7yg")]
 modulate = Color(0.4627451, 0.54901963, 0.50980395, 1)
 layout_mode = 0
-offset_left = 135.0
-offset_top = 453.0
-offset_right = 294.0
-offset_bottom = 501.0
+offset_left = 317.0
+offset_top = 524.0
+offset_right = 471.0
+offset_bottom = 550.0
 linked_scene = "uid://b3x03ibo40dja"
 
 [node name="SystemMenuButton" type="Button" parent="Control/PauseScreen" unique_id=439334546]
@@ -150,7 +150,6 @@ grow_vertical = 2
 
 [node name="MainMenuHContainer" type="VBoxContainer" parent="Control/System" unique_id=1762045320]
 unique_name_in_owner = true
-visible = false
 layout_mode = 0
 offset_left = 44.0
 offset_top = 130.0
@@ -162,44 +161,37 @@ theme_override_constants/separation = 20
 
 [node name="MapAndTitleVContainer" type="HBoxContainer" parent="Control/System/MainMenuHContainer" unique_id=515500224]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 
 [node name="BackToMapButton" type="Button" parent="Control/System/MainMenuHContainer/MapAndTitleVContainer" unique_id=1640700982]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Back to Map"
 
 [node name="BackToTitleButton" type="Button" parent="Control/System/MainMenuHContainer/MapAndTitleVContainer" unique_id=133034604]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Back to Title"
 
 [node name="AudioLabel" type="Label" parent="Control/System/MainMenuHContainer" unique_id=979208355]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 text = "Audio Levels"
 
 [node name="MusicVContainer" type="HBoxContainer" parent="Control/System/MainMenuHContainer" unique_id=13599957]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 
 [node name="MusicLabel" type="Label" parent="Control/System/MainMenuHContainer/MusicVContainer" unique_id=482944334]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 text = "Music"
 
 [node name="MusicSlider" type="HSlider" parent="Control/System/MainMenuHContainer/MusicVContainer" unique_id=1998455205]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
@@ -208,12 +200,10 @@ value = 0.5
 
 [node name="SFXVContainer" type="HBoxContainer" parent="Control/System/MainMenuHContainer" unique_id=109081230]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 
 [node name="SFXLabel" type="Label" parent="Control/System/MainMenuHContainer/SFXVContainer" unique_id=1145900565]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 text = "SFX"
@@ -232,7 +222,6 @@ layout_mode = 2
 
 [node name="UILabel" type="Label" parent="Control/System/MainMenuHContainer/UIVContainer" unique_id=352770431]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 text = "UI
@@ -240,7 +229,6 @@ text = "UI
 
 [node name="UISlider" type="HSlider" parent="Control/System/MainMenuHContainer/UIVContainer" unique_id=1841041790]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
