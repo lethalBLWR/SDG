@@ -147,18 +147,19 @@ text = "Map"
 [node name="Map" type="Control" parent="Control/PauseScreen" unique_id=978043252]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 384.0
-offset_top = 130.0
-offset_right = 1855.0
-offset_bottom = 994.0
+offset_left = 192.0
+offset_top = 65.0
+offset_right = 767.5
+offset_bottom = 566.5
+scale = Vector2(2, 2)
 
 [node name="Level1Node" parent="Control/PauseScreen/Map" unique_id=783594806 instance=ExtResource("2_2x7yg")]
 modulate = Color(0.45030004, 0.57, 0.22799999, 1)
 layout_mode = 0
-offset_left = -256.0
-offset_top = 492.0
-offset_right = -45.0
-offset_bottom = 558.0
+offset_left = -41.0
+offset_top = 246.5
+offset_right = 170.0
+offset_bottom = 312.5
 linked_scene = "uid://llia643ud580"
 entrances_right = Array[float]([61.0])
 indicator_offset = Vector2(-409, -1055)
@@ -166,10 +167,10 @@ indicator_offset = Vector2(-409, -1055)
 [node name="Level2Node" parent="Control/PauseScreen/Map" unique_id=1294538144 instance=ExtResource("2_2x7yg")]
 modulate = Color(0.2976, 0.42655998, 0.62, 1)
 layout_mode = 0
-offset_left = -45.0
-offset_top = 520.0
-offset_right = 309.0
-offset_bottom = 564.0
+offset_left = 170.0
+offset_top = 274.5
+offset_right = 524.0
+offset_bottom = 318.5
 linked_scene = "uid://c0mn2iv6qw8jh"
 entrances_right = Array[float]([20.5])
 entrances_left = Array[float]([33.0])
@@ -178,10 +179,10 @@ indicator_offset = Vector2(-96, -472)
 [node name="Level3Node" parent="Control/PauseScreen/Map" unique_id=46085439 instance=ExtResource("2_2x7yg")]
 modulate = Color(0.4627451, 0.54901963, 0.50980395, 1)
 layout_mode = 0
-offset_left = 309.0
-offset_top = 520.0
-offset_right = 463.0
-offset_bottom = 546.0
+offset_left = 524.0
+offset_top = 274.5
+offset_right = 678.0
+offset_bottom = 300.5
 linked_scene = "uid://b3x03ibo40dja"
 entrances_right = Array[float]([11.5])
 entrances_left = Array[float]([21.0])
@@ -194,7 +195,7 @@ offset_left = -256.0
 offset_top = 543.0
 offset_right = -256.0
 offset_bottom = 543.0
-scale = Vector2(4, 4)
+scale = Vector2(3, 3)
 
 [node name="TextureRect" type="TextureRect" parent="Control/PauseScreen/Map/PlayerIndicator" unique_id=769695435]
 layout_mode = 1
@@ -222,6 +223,7 @@ text = "System"
 
 [node name="System" type="Control" parent="Control" unique_id=2110362388]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
