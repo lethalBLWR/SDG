@@ -27,7 +27,7 @@ const HINT_MAP : Dictionary = {
 		"interact" : 7,
 		"attack" : 8,
 		"jump" :  6,
-		"dash" : 6,
+		"dash" : 5,
 		"up" : 4
 	}
 }
@@ -65,7 +65,7 @@ func _input(event: InputEvent) -> void:
 			controller_type = "keyboard"
 			controller_checked = false
 			refresh_hint()
-	elif (event is InputEventJoypadButton && !controller_checked):
+	elif ((event is InputEventJoypadButton || (event is InputEventJoypadMotion && absf(event.axis_value) > 0.5)) && !controller_checked):
 		controller_checked = true
 		controller_type = type_from_device(event.device)
 		refresh_hint()

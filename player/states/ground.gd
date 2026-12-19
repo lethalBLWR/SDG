@@ -41,7 +41,9 @@ func process(_delta: float) -> PlayerState:
 
 #what happens each physics_process tick of this state?
 func physics_process(_delta: float) -> PlayerState:
+	# Stop sliding while the landing plays
+	player.velocity.x = 0
 	# Walked or pushed off a ledge mid-landing
 	if !(player.is_on_floor()):
-		return idle
+		return fall
 	return next_state

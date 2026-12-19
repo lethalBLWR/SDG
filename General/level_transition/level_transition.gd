@@ -98,7 +98,8 @@ func get_offset(player : Node2D) -> Vector2:
 		else:
 			offset.x = 48
 	else: 
-		offset.y = player_pos.x - self.global_position.x
+		# Keep the player's horizontal position relative to the transition
+		offset.x = player_pos.x - self.global_position.x
 		if(location == SIDE.TOP):
 			offset.y = -2
 		else: 

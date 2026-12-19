@@ -59,6 +59,9 @@ class_name Player extends CharacterBody2D
 @export var max_hp : float = 40 :
 	set(value):
 		max_hp = value
+		# Lowering max hp should also lower hp if it's now too high
+		if hp > max_hp:
+			hp = max_hp
 		Messages.player_health_changed.emit(hp, max_hp)
 @export var hp : float = 40 :
 	set(value):

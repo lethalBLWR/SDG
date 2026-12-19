@@ -59,9 +59,18 @@ func setup_system_menu() -> void:
 	back_to_map_button.pressed.connect(show_pause_screen)
 
 func _on_back_to_title_pressed() -> void: 
+	# Hide the menu and stop it from handling "pause" during the fade
+	visible = false
+	set_process_unhandled_input(false)
+	# Free the player only once the fade has covered the screen.
+	# scene_entered fires right after the fade-in, before the scene swaps.
+	SceneManager.scene_entered.connect(_on_title_scene_entered, CONNECT_ONE_SHOT)
 	SceneManager.transition_scene("res://TitleScreen/TitleScreen.tscn", "", Vector2.ZERO, "up")
+
+
+func _on_title_scene_entered(_uid : String) -> void:
+	# This frees the player, and this menu along with it (it's the player's child)
 	Messages.back_to_title_screen.emit()
-	queue_free()
 	pass
 	
 	
