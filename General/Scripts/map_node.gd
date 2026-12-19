@@ -17,17 +17,23 @@ const SCALE_FACTOR : float = 16
 @onready var level_name_label: Label = %LevelNameLabel
 @onready var transition_blocks: Control = %TransitionBlocks
 
-var indicator_offset : Vector2 = Vector2.ZERO
+
+
+@export_storage var indicator_offset : Vector2 = Vector2.ZERO
+const PLAYER_CENTER_OFFSET : Vector2 = Vector2(0, -107)  # about 3 px higher on the map
+# Moves the dot on the map, in map pixels (negative y = up)
+const INDICATOR_NUDGE : Vector2 = Vector2(0, -3)
 
 
 func _ready() -> void:
 	if(Engine.is_editor_hint()):
-		pass
-	else: 
-		level_name_label.queue_free()
-		create_transition_blocks()
-		if !(SaveManager.is_area_discovered(linked_scene)): 
-			visible = false
+		return
+	level_name_label.queue_free()
+	create_transition_blocks()
+	if !(SaveManager.is_area_discovered(linked_scene)):
+		visible = false
+	if(SceneManager.current_scene_uid == linked_scene):
+		display_player_location()
 		
 	
 	
@@ -36,8 +42,7 @@ func _on_scene_set(value : String) -> void:
 		linked_scene = value
 		if(Engine.is_editor_hint()):
 			update_node()	
-		elif(SceneManager.current_scene_uid == linked_scene):
-			display_player_location
+
 
 
 func update_node() -> void: 
@@ -156,17 +161,17 @@ func add_block() -> ColorRect:
 	block.custom_minimum_size.x = 1
 	block.custom_minimum_size.y = 1
 	return block
-	
-func display_player_location() -> void: 
-	# Get player location
+
+func display_player_location() -> void:
 	var player : Player = get_tree().get_first_node_in_group("Player")
+	if(player == null):
+		return
 	var i : Control = %PlayerIndicator
 	var pos : Vector2 = position
-	pos += (player.global_position - indicator_offset) / SCALE_FACTOR
-	var clamper : Vector2 = Vector2(3,3)
+	pos += (player.global_position + PLAYER_CENTER_OFFSET - indicator_offset) / SCALE_FACTOR
+	var clamper : Vector2 = Vector2(3, 3)
 	pos = pos.clamp(position + clamper, position + size - clamper)
-	i.position = pos
-	
-	pass
+	print("box top: ", position.y, "  box bottom: ", position.y + size.y, "  dot y: ", pos.y)
+	i.position = pos + INDICATOR_NUDGE
 	
 	
