@@ -31,9 +31,9 @@ func _ready() -> void:
 	save_button_2.pressed.connect(_on_new_game_pressed.bind(1))
 	save_button_3.pressed.connect(_on_new_game_pressed.bind(2))
 	
-	load_button.pressed.connect(_on_new_game_pressed.bind(0))
-	load_button_2.pressed.connect(_on_new_game_pressed.bind(1))
-	load_button_3.pressed.connect(_on_new_game_pressed.bind(2))
+	load_button.pressed.connect(_on_load_game_pressed.bind(0))
+	load_button_2.pressed.connect(_on_load_game_pressed.bind(1))
+	load_button_3.pressed.connect(_on_load_game_pressed.bind(2))
 
 
 	_show_main_menu()
@@ -72,6 +72,12 @@ func _show_load_game_menu() -> void:
 	save_button_1.disabled = !SaveManager.save_file_exists(0)
 	save_button_2.disabled = !SaveManager.save_file_exists(1)
 	save_button_3.disabled = !SaveManager.save_file_exists(2)
+	
+	# Focus the first slot that can actually be loaded
+	for b in [load_button, load_button_2, load_button_3]:
+		if !b.disabled:
+			b.grab_focus()
+			return
 
 	pass
 
@@ -91,10 +97,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_new_game_pressed(current_save_slot : int) -> void: 
+	# _create_new_game_save() -> load_game() already starts the scene transition
 	SaveManager._create_new_game_save(current_save_slot)
-	SceneManager.transition_scene(
-		"uid://llia643ud580","", Vector2.ZERO, "up"
-	)
 	
 	
 func _on_load_game_pressed(current_save_slot : int) -> void:

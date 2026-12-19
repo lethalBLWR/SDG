@@ -10,6 +10,9 @@ signal scene_entered(uid : String)
 
 @onready var fade_animation: Control = $FadeAnimation
 var current_scene_uid : String
+var is_transitioning : bool = false     # NEW
+
+
 func _ready() -> void:
 	
 	fade_animation.visible = false
@@ -22,47 +25,40 @@ func _ready() -> void:
 	pass
 
 
-
 func transition_scene(new_scene : String, target_area : String, 
 	player_offest : Vector2, direction : String) -> void: 
 	
-	get_tree().paused = true
-	var fade_position : Vector2  = get_fade_pos(direction)
-	fade_animation.visible = true
+	if (is_transitioning):
+		return
 	
+	is_transitioning = true
+	get_tree().paused = true
+	var fade_position : Vector2 = get_fade_pos(direction)
+	fade_animation.visible = true
 
-	#Load into level, fade scene out 
 	load_scene_started.emit()
 	await fade_screen(fade_position, Vector2.ZERO)
 	
-	
-	# Wait for transition 
 	var err := get_tree().change_scene_to_file(new_scene)
 	if err != OK:
 		push_error("Scene change failed for scene: '%s'" % new_scene)
-		print("Scene change failed for scene: '%s'" % new_scene)
-		await fade_screen(Vector2.ZERO, -fade_position)  # uncover the screen
-		get_tree().paused = false                        # let the game run again
+		await fade_screen(Vector2.ZERO, -fade_position)
+		get_tree().paused = false
+		is_transitioning = false        # NEW: must reset before this early return
 		return
 	
 	current_scene_uid = ResourceUID.path_to_uid(new_scene)
 	scene_entered.emit(current_scene_uid)
-	print("new scene name: ", current_scene_uid )
 	await get_tree().scene_changed
 	
-	# Level is ready and load level
 	new_scene_ready.emit(target_area, player_offest)
 	
-	# Fade new scene in
 	await get_tree().process_frame
 	await fade_screen(Vector2.ZERO, -fade_position)
 
-
 	load_scene_finished.emit()
 	get_tree().paused = false
-
-	pass
-	
+	is_transitioning = false
 	
 	
 	
