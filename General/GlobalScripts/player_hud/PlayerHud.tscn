@@ -53,12 +53,13 @@ axis_stretch_horizontal = 1
 
 [node name="HpBar" type="TextureProgressBar" parent="Control/HpMargins/NinePatchRect" unique_id=1013489435]
 unique_name_in_owner = true
-visible = false
 show_behind_parent = true
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
 offset_left = 19.0
 offset_top = 6.0
-offset_right = 87.61408
+offset_right = -3.0
 offset_bottom = 12.0
 value = 50.0
 rounded = true
