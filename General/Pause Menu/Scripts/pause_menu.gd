@@ -58,11 +58,8 @@ func setup_system_menu() -> void:
 	back_to_title_button.pressed.connect(_on_back_to_title_pressed)
 	back_to_map_button.pressed.connect(show_pause_screen)
 
-
 func _on_back_to_title_pressed() -> void: 
-	
 	SceneManager.transition_scene("res://TitleScreen/TitleScreen.tscn", "", Vector2.ZERO, "up")
-	get_tree().paused = false
 	Messages.back_to_title_screen.emit()
 	queue_free()
 	pass

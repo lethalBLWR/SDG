@@ -39,6 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _create_new_game_save(current_slot : int) -> void: 
 	
+	self.current_slot = current_slot      # member = the slot that was picked
 	current_save_slot = current_slot
 	discovered_areas.clear()
 	persistent_data.clear()
@@ -63,15 +64,18 @@ func _create_new_game_save(current_slot : int) -> void:
 	# Saving game data
 	var save_file = FileAccess.open(get_file_name(current_slot), FileAccess.WRITE)
 	save_file.store_line(JSON.stringify(save_data))
-	
 	save_file.close()
-	load_game(current_save_slot)
+	load_game(current_slot)
 	
 	pass
 
 
 func save_game() -> void: 
+	
 	var player : Player = get_tree().get_first_node_in_group("Player")
+	if (player == null):
+		push_warning("save_game() called with no Player in the scene")
+		return
 	save_data = {
 		"scene_path" : SceneManager.current_scene_uid,
 		"x" : player.global_position.x,
@@ -93,16 +97,22 @@ func save_game() -> void:
 	
 	
 func load_game(save : int) -> void: 
-	if(!FileAccess.file_exists(get_file_name(current_slot))): 
+	if SceneManager.is_transitioning:
 		return
-	
-	current_save_slot = current_slot
-	
-	var save_file = FileAccess.open(get_file_name(current_slot), FileAccess.READ)
-	save_data = JSON.parse_string(save_file.get_line())
-	
+	current_slot = save                  
+	current_save_slot = save
+	if !FileAccess.file_exists(get_file_name(save)):
+		return
+
+	var save_file = FileAccess.open(get_file_name(save), FileAccess.READ)
+	var parsed_data = JSON.parse_string(save_file.get_line())
+	if parsed_data == null:
+		push_error("Save file %d is corrupt" % save)   # was `slot`, which doesn't exist
+		return
+	save_data = parsed_data                             # missing: without this, the file you just read is ignored
+
 	persistent_data = save_data.get("persistent_data", {})
-	discovered_areas = save_data.get("discovered_areas" , [])
+	discovered_areas = save_data.get("discovered_areas", [])
 	
 	var scene_path : String = save_data.get("scene_path",
 	"uid://llia643ud580")
@@ -120,6 +130,7 @@ func set_up_player() -> void:
 	player.hp = save_data.get("hp", 20)
 	player.dash = save_data.get("dash", false)
 	player.rewind = save_data.get("rewind", false)
+	player.weapon_swap = save_data.get("weapon_swap", false)    
 	player.wall_jump = save_data.get("wall_jump", false)
 	player.pocket_anchor = save_data.get("pocket_anchor", false)
 	player.double_jump = save_data.get("double_jump",false)
@@ -140,9 +151,7 @@ func get_file_name(current_slot : int) -> String:
 
 func save_file_exists(current_save : int) -> bool:
 	
-	 
-	return FileAccess.file_exists(get_file_name(current_slot)) 
-
+	return FileAccess.file_exists(get_file_name(current_save))   
 
 
 func is_area_discovered(scene_uid : String) -> bool: 

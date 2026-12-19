@@ -124,6 +124,7 @@ func _on_timer_timeout() -> void:
 func _ready() -> void:
 	if(get_tree().get_first_node_in_group("Player") != self): 
 		self.queue_free()
+		return
 	# This connects the timer for the one way plat collision and the 
 	# function that allows for the one way platform to collide with players
 	drop_timer.timeout.connect(_on_timer_timeout)

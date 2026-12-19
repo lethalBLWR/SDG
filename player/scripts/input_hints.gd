@@ -10,7 +10,6 @@ const HINT_MAP : Dictionary = {
 		"up" : 13
 	},
 	"playstation" : {
-		
 		"interact" : 0,
 		"attack" : 2,
 		"jump" :  1,
@@ -18,7 +17,6 @@ const HINT_MAP : Dictionary = {
 		"up" : 4
 	},
 	"xbox" : {
-		
 		"interact" : 8,
 		"attack" : 7,
 		"jump" :  5,
@@ -26,61 +24,74 @@ const HINT_MAP : Dictionary = {
 		"up" : 4
 	},
 	"nintendo" : {
-		
 		"interact" : 7,
 		"attack" : 8,
 		"jump" :  6,
 		"dash" : 6,
 		"up" : 4
-	}		
-	
-	
+	}
 }
 
 var controller_type : String = "keyboard"
+var current_hint : String = ""
+var controller_checked : bool = false
+
 @onready var sprite_2d: Sprite2D = $Sprite2D
+
+
 func _ready() -> void: 
 	visible = false 
 	Messages.input_hint_changed.connect(_on_hint_changed)
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 	pass
-	
+
+
+func _on_joy_connection_changed(device_id : int, connected : bool) -> void:
+	if (connected):
+		# New controller is a different kind: check again on its next button press
+		if (type_from_device(device_id) != controller_type):
+			controller_checked = false
+	else:
+		# Controller unplugged: back to keyboard icons, check again next time
+		controller_type = "keyboard"
+		controller_checked = false
+		refresh_hint()
+	pass
+
 
 func _input(event: InputEvent) -> void:
-	if(event is InputEventMouse || event is InputEventKey): 
-		controller_type = "keyboard"
-	elif(event is InputEventJoypadButton):
-		get_controller_type(event.device) 
+	if (event is InputEventKey || event is InputEventMouseButton):
+		if (controller_type != "keyboard"):
+			controller_type = "keyboard"
+			controller_checked = false
+			refresh_hint()
+	elif (event is InputEventJoypadButton && !controller_checked):
+		controller_checked = true
+		controller_type = type_from_device(event.device)
+		refresh_hint()
 	pass
 
 
-
-func get_controller_type(device_id : int) -> void: 
-	var n : String = Input.get_joy_name(device_id).to_lower()
-	if ("xbox" in n || "x" in n): 
-		controller_type = "xbox"
-		
-	if("playstation" in n || "ps" in n || "dualsense" in n):
-		controller_type = "playstation" 
-		
-	elif("nintendo" in n || "switch" in n || "gamecube"): 
-		controller_type = "nintendo"
-		
-	else: 
-		controller_type = "xbox"
-	
-	print(controller_type)
-	set_process_input(false)
-	# Need to add in something to reenable set_process if a new controller is added that isn't the 
-	# same type of the previous controller
-	
-	
-	pass
-	
-	
 func _on_hint_changed(hint : String) -> void: 
-	if(hint == ""):
-		visible = false
-	else: 
-		visible = true 
-		sprite_2d.frame = HINT_MAP[controller_type].get(hint, "0")
+	current_hint = hint
+	refresh_hint()
 	pass
+
+
+func refresh_hint() -> void:
+	if (current_hint == ""):
+		visible = false
+	else:
+		visible = true
+		sprite_2d.frame = HINT_MAP[controller_type].get(current_hint, 0)
+	pass
+
+
+# Returns "xbox", "playstation" or "nintendo" for a controller, without changing anything
+func type_from_device(device_id : int) -> String:
+	var n : String = Input.get_joy_name(device_id).to_lower()
+	if ("playstation" in n || "ps4" in n || "ps5" in n || "dualsense" in n || "dualshock" in n):
+		return "playstation"
+	elif ("nintendo" in n || "switch" in n || "gamecube" in n):
+		return "nintendo"
+	return "xbox"
