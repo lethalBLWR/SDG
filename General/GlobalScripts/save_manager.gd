@@ -38,10 +38,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 
-func _create_new_game_save(current_slot : int) -> void: 
+func _create_new_game_save(slot  : int) -> void: 
 	
-	self.current_slot = current_slot      # member = the slot that was picked
-	current_save_slot = current_slot
+	self.current_slot = slot       # member = the slot that was picked
+	current_save_slot = slot 
 	discovered_areas.clear()
 	persistent_data.clear()
 	var new_game_scene :String  =  "uid://llia643ud580"
@@ -66,7 +66,7 @@ func _create_new_game_save(current_slot : int) -> void:
 	var save_file = FileAccess.open(get_file_name(current_slot), FileAccess.WRITE)
 	save_file.store_line(JSON.stringify(save_data))
 	save_file.close()
-	load_game(current_slot)
+	load_game(slot)
 	
 	pass
 
@@ -151,8 +151,8 @@ func set_up_player() -> void:
 	pass
 
 
-func get_file_name(current_slot : int) -> String: 
-	return "user://" + SAVE_SLOTS[current_slot] + ".sav"
+func get_file_name(slot : int) -> String: 
+	return "user://" + SAVE_SLOTS[slot ] + ".sav"
 
 
 
