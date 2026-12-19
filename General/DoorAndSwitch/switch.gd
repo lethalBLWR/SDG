@@ -1,0 +1,59 @@
+@icon("res://Assets/icons/switch.svg")
+class_name Switch extends Node2D
+
+const DOOR_CRASH_AUDIO = preload("uid://ck8vs7npe77s6")
+
+signal activated
+@onready var switch_node: Sprite2D = $SwitchNode
+@onready var area_2d: Area2D = $SwitchNode/Area2D
+	
+var is_open : bool = false
+
+	
+func _ready() -> void:
+	if(SaveManager.persistent_data.get_or_add(unique_name(), "closed") == "open"):
+		set_open()
+		pass
+	
+	else:
+		area_2d.body_entered.connect(_on_player_entered)
+		area_2d.body_exited.connect(_on_player_exited)
+		pass
+		
+
+func _on_player_entered(_n : Node2D) -> void: 
+	
+	Messages.input_hint_changed.emit("interact")
+	Messages.player_interacted.connect(_on_player_interacted)
+	pass
+
+func _on_player_exited(_n : Node2D) -> void: 
+	Messages.input_hint_changed.emit("")
+	Messages.player_interacted.disconnect(_on_player_interacted)
+	
+	pass
+
+
+
+func _on_player_interacted(_player : Player) -> void: 
+	
+	SaveManager.persistent_data[unique_name()] = "open"
+	activated.emit()
+	set_open()
+	pass
+	
+	
+	
+func set_open() -> void: 
+	is_open = true
+	switch_node.flip_h = true
+	switch_node.modulate = Color.GRAY
+	switch_node.queue_free()
+	pass
+
+
+func unique_name() -> String:
+	var u_name : String = ResourceUID.path_to_uid(owner.scene_file_path)
+	u_name += "/" + get_parent().name + "/" + name
+	return u_name
+	
