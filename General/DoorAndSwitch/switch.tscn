@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://df6b2enmjxbht"]
+
+[ext_resource type="Texture2D" uid="uid://b7fr1tvs2i5tc" path="res://Assets/Sprites/door_and_switch.png" id="1_e0frg"]
+[ext_resource type="Script" uid="uid://qv5o3d6t36fs" path="res://General/DoorAndSwitch/switch.gd" id="1_lulk3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lulk3"]
+size = Vector2(30, 25)
+
+[node name="Switch" type="Node2D" unique_id=1129147670]
+script = ExtResource("1_lulk3")
+
+[node name="SwitchNode" type="Sprite2D" parent="." unique_id=885902355]
+position = Vector2(0, -16)
+texture = ExtResource("1_e0frg")
+vframes = 3
+frame = 2
+region_rect = Rect2(0, 32, 32, 21)
+
+[node name="Area2D" type="Area2D" parent="SwitchNode" unique_id=1143820021]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwitchNode/Area2D" unique_id=1106945337]
+position = Vector2(1, 3.5)
+shape = SubResource("RectangleShape2D_lulk3")
