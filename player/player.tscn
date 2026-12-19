@@ -108,7 +108,8 @@ collision_layer = 16
 floor_snap_length = 4.0
 script = ExtResource("1_oul6g")
 move_speed = 300.0
-max_fall_velocity = 600.0
+max_fall_velocity = 500.0
+fall_ease_power = 1.0
 
 [node name="States" type="Node" parent="." unique_id=902293031]
 

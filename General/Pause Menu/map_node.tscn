@@ -11,7 +11,7 @@ script = ExtResource("1_hqv0x")
 
 [node name="TopRect" type="ColorRect" parent="." unique_id=851920878]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 3)
+custom_minimum_size = Vector2(0, 4)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -20,7 +20,7 @@ grow_horizontal = 2
 
 [node name="BottomRect" type="ColorRect" parent="." unique_id=1807755707]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 3)
+custom_minimum_size = Vector2(0, 4)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -32,7 +32,7 @@ grow_vertical = 0
 
 [node name="LeftRect" type="ColorRect" parent="." unique_id=557394199]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(3, 0)
+custom_minimum_size = Vector2(4, 0)
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -41,7 +41,7 @@ grow_vertical = 2
 
 [node name="RightRect" type="ColorRect" parent="." unique_id=1567704486]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(3, 0)
+custom_minimum_size = Vector2(4, 0)
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0

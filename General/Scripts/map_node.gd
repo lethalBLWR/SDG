@@ -24,6 +24,8 @@ const PLAYER_CENTER_OFFSET : Vector2 = Vector2(0, -107)  # about 3 px higher on 
 # Moves the dot on the map, in map pixels (negative y = up)
 const INDICATOR_NUDGE : Vector2 = Vector2(0, -3)
 
+const BLOCK_LENGTH : float = 6      # how long each exit gap is (map pixels)
+const BLOCK_THICKNESS : float = 4  # must match the border thickness
 
 func _ready() -> void:
 	if(Engine.is_editor_hint()):
@@ -119,41 +121,35 @@ func create_entrance_data(transitions : Array[LevelTransition]) -> void:
 	pass
 	
 	
+
 func create_transition_blocks() -> void:
-	if(!transition_blocks): 
+	if(!transition_blocks):
 		transition_blocks = $TransitionBlocks
-	
 	for c in transition_blocks.get_children():
 		c.queue_free()
-	
-	
-	for t in entrances_left: 
+
+	# Keeps a longer block centered where the old 3-px block was
+	var shift : float = 4 + (BLOCK_LENGTH - 3) / 2.0
+
+	for t in entrances_left:
 		var block : ColorRect = add_block()
-		block.size.y = 3
-		block.position.x = 0
-		block.position.y = t - 4
-	
-	
-	for t in entrances_right: 
+		block.size = Vector2(BLOCK_THICKNESS, BLOCK_LENGTH)
+		block.position = Vector2(0, t - shift)
+
+	for t in entrances_right:
 		var block : ColorRect = add_block()
-		block.size.y = 3
-		block.position.x = self.size.x - 1
-		block.position.y = t - 4 
-	
-	
-	for t in entrances_top: 
+		block.size = Vector2(BLOCK_THICKNESS, BLOCK_LENGTH)
+		block.position = Vector2(size.x - BLOCK_THICKNESS, t - shift)
+
+	for t in entrances_top:
 		var block : ColorRect = add_block()
-		block.size.x = 3
-		block.position.y = 0
-		block.position.y = t - 4
-	
-	for t in entrances_bottom: 
+		block.size = Vector2(BLOCK_LENGTH, BLOCK_THICKNESS)
+		block.position = Vector2(t - shift, 0)
+
+	for t in entrances_bottom:
 		var block : ColorRect = add_block()
-		block.size.x = 3
-		block.position.y = self.size.x -1
-		block.position.y = t - 4
-		
-	pass
+		block.size = Vector2(BLOCK_LENGTH, BLOCK_THICKNESS)
+		block.position = Vector2(t - shift, size.y - BLOCK_THICKNESS)
 
 func add_block() -> ColorRect: 
 	var block : ColorRect = ColorRect.new()

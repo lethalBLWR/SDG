@@ -56,14 +56,14 @@ class_name Player extends CharacterBody2D
 
 
 #region / player stats
-@export var hp : float = 20 : 
+@export var max_hp : float = 40 :
+	set(value):
+		max_hp = value
+		Messages.player_health_changed.emit(hp, max_hp)
+@export var hp : float = 40 :
 	set(value):
 		hp = clampf(value, 0, max_hp)
-		Messages.player_health_changed.emit(hp,max_hp)
-@export var max_hp : float = 40 : 
-	set(value):
-		max_hp = value 
-		Messages.player_health_changed.emit(hp,max_hp)
+		Messages.player_health_changed.emit(hp, max_hp)
 
 @export var dash : bool = false 
 @export var rewind : bool = false 
@@ -137,6 +137,7 @@ func _ready() -> void:
 	self.call_deferred("reparent", get_tree().root)
 	Messages.player_healed.connect(_on_player_healed) 
 	Messages.back_to_title_screen.connect(queue_free)
+	hp = max_hp  
 	pass
 	
 	
