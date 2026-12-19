@@ -9,6 +9,10 @@ func enter() -> void:
 	super()
 	player.animation_player.play("PostFall", -1, loop_speed)
 	coyote_timer = 0
+	# Fall and PostFall are separate nodes with their own buffer_timer,
+	# so keep a jump that was buffered during Fall
+	if player.previous_state == fall:
+		buffer_timer = fall.buffer_timer
 
 
 ## Overrides Fall.process(): counts down the buffer but skips set_jump_frame()

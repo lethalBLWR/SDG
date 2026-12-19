@@ -26,10 +26,10 @@ func _ready() -> void:
 
 
 func transition_scene(new_scene : String, target_area : String, 
-	player_offest : Vector2, direction : String) -> void: 
-	
+	player_offest : Vector2, direction : String) -> bool: 
+	# Returns true if the scene changed, false if it didn't
 	if (is_transitioning):
-		return
+		return false
 	
 	is_transitioning = true
 	get_tree().paused = true
@@ -45,7 +45,7 @@ func transition_scene(new_scene : String, target_area : String,
 		await fade_screen(Vector2.ZERO, -fade_position)
 		get_tree().paused = false
 		is_transitioning = false        # NEW: must reset before this early return
-		return
+		return false
 	
 	current_scene_uid = ResourceUID.path_to_uid(new_scene)
 	scene_entered.emit(current_scene_uid)
@@ -59,6 +59,7 @@ func transition_scene(new_scene : String, target_area : String,
 	load_scene_finished.emit()
 	get_tree().paused = false
 	is_transitioning = false
+	return true
 	
 	
 	

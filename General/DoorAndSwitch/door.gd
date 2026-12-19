@@ -37,7 +37,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 func _check_for_switch() -> bool: 
 	for c in get_children():
 		if(c is Switch): 
-			return false
+			return true
 	return false
 	
 	

@@ -69,9 +69,10 @@ func _show_load_game_menu() -> void:
 	new_game_menu.visible = false
 	load_game_menu.visible = true 
 	
-	save_button_1.disabled = !SaveManager.save_file_exists(0)
-	save_button_2.disabled = !SaveManager.save_file_exists(1)
-	save_button_3.disabled = !SaveManager.save_file_exists(2)
+	# Disable the LOAD buttons for empty slots (not the new game buttons)
+	load_button.disabled = !SaveManager.save_file_exists(0)
+	load_button_2.disabled = !SaveManager.save_file_exists(1)
+	load_button_3.disabled = !SaveManager.save_file_exists(2)
 	
 	# Focus the first slot that can actually be loaded
 	for b in [load_button, load_button_2, load_button_3]:

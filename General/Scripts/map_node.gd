@@ -48,7 +48,7 @@ func _on_scene_set(value : String) -> void:
 
 
 func update_node() -> void: 
-	var new_size : Vector2 = Vector2(1080,1920)
+	var new_size : Vector2 = Vector2(1920,1080)
 	var transitions : Array [LevelTransition] = []
 	
 	if(ResourceLoader.exists(linked_scene)):
@@ -58,19 +58,19 @@ func update_node() -> void:
 			var instance = packed_scene.instantiate()
 			if(instance): 
 				update_node_label(instance)
-			for c in instance.get_children(): 
-				print("checking child: ", c.name)
-				if(c is LevelBounds): 
-					print("has level bounds")
-					new_size = Vector2(c.width, c.height)
-					indicator_offset = c.position
-					pass
-				elif(c is LevelTransition): 
-					print("has level transition")
-					transitions.append(c)
-					
-					pass
-			instance.queue_free()
+				for c in instance.get_children(): 
+					print("checking child: ", c.name)
+					if(c is LevelBounds): 
+						print("has level bounds")
+						new_size = Vector2(c.width, c.height)
+						indicator_offset = c.position
+						pass
+					elif(c is LevelTransition): 
+						print("has level transition")
+						transitions.append(c)
+						
+						pass
+				instance.queue_free()
 	
 	# DO SOMETHING
 	size = (new_size / SCALE_FACTOR).round()
@@ -82,8 +82,9 @@ func update_node() -> void:
 func update_node_label(scene : Node) -> void: 
 	if (!level_name_label):
 		level_name_label = $LevelNameLabel
-		var level_name : String = scene.scene_file_path.get_file().get_basename()
-		level_name_label.text = level_name
+	# These run every time, not only when the label was missing
+	var level_name : String = scene.scene_file_path.get_file().get_basename()
+	level_name_label.text = level_name
 	
 	pass
 	

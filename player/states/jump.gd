@@ -1,7 +1,6 @@
 class_name PlayerStateJump extends PlayerState
 
 
-@export var jump_velocity : float = 1000
 #what happens when the state is initialized?
 func init() -> void:
 	pass
@@ -49,7 +48,11 @@ func physics_process(_delta: float) -> PlayerState:
 	
 	
 func set_jump_frame() -> void:
-	var frame : float = remap(player.velocity.y,-jump_velocity,0.0, -1.0, 1.0)
+	# The "Jump" animation is 0-1 seconds for rising and 1-2 for falling (see fall.gd),
+	# so map takeoff speed -> 0.0 and the peak of the jump (velocity 0) -> 1.0
+	var takeoff_velocity : float = -player.jump_velocity * 1.1
+	var frame : float = remap(player.velocity.y, takeoff_velocity, 0.0, 0.0, 1.0)
+	frame = clampf(frame, 0.0, 1.0)
 	player.animation_player.seek(frame, true)
 	pass
 	

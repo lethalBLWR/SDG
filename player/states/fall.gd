@@ -19,6 +19,8 @@ func enter() -> void:
 	#Play animation
 	# Making sure that the fall speed isn't set to any value
 	peak_fall_speed = 0.0
+	# Reset the buffer here instead of in exit(), so PostFall can carry it over
+	buffer_timer = 0
 	player.animation_player.play( "Jump" )
 	player.animation_player.pause()
 	player.gravity_multiplier = fall_gravity_multiplier
@@ -31,7 +33,6 @@ func enter() -> void:
 #what happens when we exit this state?
 func exit() -> void:
 	player.gravity_multiplier = 1.0
-	buffer_timer = 0
 	# Printing the fall speed of Silas, in order to determine how the range of where the animation
 	# should be playing
 	print("Peak fall speed this fall: ", peak_fall_speed)

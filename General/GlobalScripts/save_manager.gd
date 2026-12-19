@@ -4,6 +4,7 @@ var current_save_slot : int = 0
 var save_data : Dictionary
 var discovered_areas : Array = [] 
 var persistent_data : Dictionary = {}
+const TITLE_SCREEN_PATH : String = "res://TitleScreen/TitleScreen.tscn"
 const SAVE_SLOTS : Array [String] = [
 	"save_1", "save_2", "save_3"
 ]
@@ -37,10 +38,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 
-func _create_new_game_save(current_slot : int) -> void: 
+func _create_new_game_save(slot  : int) -> void: 
 	
-	self.current_slot = current_slot      # member = the slot that was picked
-	current_save_slot = current_slot
+	self.current_slot = slot       # member = the slot that was picked
+	current_save_slot = slot 
 	discovered_areas.clear()
 	persistent_data.clear()
 	var new_game_scene :String  =  "uid://llia643ud580"
@@ -65,7 +66,7 @@ func _create_new_game_save(current_slot : int) -> void:
 	var save_file = FileAccess.open(get_file_name(current_slot), FileAccess.WRITE)
 	save_file.store_line(JSON.stringify(save_data))
 	save_file.close()
-	load_game(current_slot)
+	load_game(slot)
 	
 	pass
 
@@ -116,10 +117,18 @@ func load_game(save : int) -> void:
 	
 	var scene_path : String = save_data.get("scene_path",
 	"uid://llia643ud580")
-	SceneManager.transition_scene(scene_path,"", Vector2.ZERO, "up")
-	await SceneManager.new_scene_ready
-	set_up_player()
+	# Set up the player when the new scene is ready (before the fade out).
+	# If the scene change fails, new_scene_ready never fires, so remove the
+	# connection instead of waiting on it forever.
+	SceneManager.new_scene_ready.connect(_on_load_scene_ready, CONNECT_ONE_SHOT)
+	var changed : bool = await SceneManager.transition_scene(scene_path, "", Vector2.ZERO, "up")
+	if (!changed && SceneManager.new_scene_ready.is_connected(_on_load_scene_ready)):
+		SceneManager.new_scene_ready.disconnect(_on_load_scene_ready)
 	pass
+
+
+func _on_load_scene_ready(_target_name : String, _offset : Vector2) -> void:
+	set_up_player()
 
 func set_up_player() -> void: 
 	var player : Player = null
@@ -142,8 +151,8 @@ func set_up_player() -> void:
 	pass
 
 
-func get_file_name(current_slot : int) -> String: 
-	return "user://" + SAVE_SLOTS[current_slot] + ".sav"
+func get_file_name(slot : int) -> String: 
+	return "user://" + SAVE_SLOTS[slot ] + ".sav"
 
 
 
@@ -159,6 +168,9 @@ func is_area_discovered(scene_uid : String) -> bool:
 
 
 func _on_scene_entered(scene_uid : String) -> void: 
+	# The title screen isn't a map area
+	if(scene_uid == ResourceUID.path_to_uid(TITLE_SCREEN_PATH)):
+		return
 	if(discovered_areas.has(scene_uid)): 
 		return 
 	else: 
