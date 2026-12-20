@@ -97,7 +97,7 @@ var direction : Vector2 = Vector2.ZERO
 # this determines how floaty a player is
 var gravity : float = 800
 # This is a multipler for how heavy the gravity will act on the player
-var gravity_multiplier : float = 1.5
+var gravity_multiplier : float = 1.0
 #endregion
 
 func drop_through() -> void:
@@ -128,6 +128,11 @@ func _on_timer_timeout() -> void:
 	
 func _ready() -> void:
 	if(get_tree().get_first_node_in_group("Player") != self): 
+		# queue_free() only deletes at the end of the frame, so stop this
+		# duplicate from processing (its states array is empty) until then
+		set_process(false)
+		set_physics_process(false)
+		set_process_unhandled_input(false)
 		self.queue_free()
 		return
 	# This connects the timer for the one way plat collision and the 

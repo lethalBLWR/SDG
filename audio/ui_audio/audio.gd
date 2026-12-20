@@ -109,10 +109,13 @@ func set_reverb(type : REVERB_TYPE) -> void:
 			AudioServer.set_bus_effect_enabled(1,0,false)
 		REVERB_TYPE.SMALL:
 			reverb_fx.room_size = 0.2
+			AudioServer.set_bus_effect_enabled(1, 0, true)
 		REVERB_TYPE.MEDIUM:
 			reverb_fx.room_size = 0.5
+			AudioServer.set_bus_effect_enabled(1, 0, true)
 		REVERB_TYPE.LARGE:
 			reverb_fx.room_size = 0.8
+			AudioServer.set_bus_effect_enabled(1, 0, true)
 	pass
 
 	
