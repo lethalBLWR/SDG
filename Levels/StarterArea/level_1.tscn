@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://audio/music/music_auto_trigger.gd" id="10_3x510"]
 [ext_resource type="AudioStream" uid="uid://dgvbjccf1s565" path="res://audio/music/forest_01.ogg" id="11_4vkce"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="12_4vkce"]
+[ext_resource type="AudioStream" uid="uid://o1o3ck6ll33b" path="res://audio/ui_audio/attack.wav" id="13_xsrem"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_am72d"]
 texture = ExtResource("7_7agn0")
@@ -9108,6 +9109,7 @@ colors = PackedColorArray(0.71462685, 0.84025884, 0.7879121, 0.5882353, 0.282352
 gradient = SubResource("Gradient_5i23j")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsrem"]
+size = Vector2(63, 90)
 
 [node name="StarterArea" type="Node2D" unique_id=213750386]
 
@@ -9287,9 +9289,10 @@ metadata/_custom_type_script = "uid://wxldknjwh7cl"
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("12_4vkce")
+audio = ExtResource("13_xsrem")
 metadata/_custom_type_script = "uid://eoeuaqth3pva"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=490561027]
-position = Vector2(-120, -84)
+position = Vector2(3.5, -70)
 shape = SubResource("RectangleShape2D_xsrem")
 debug_color = Color(0.10455588, 0, 0.9667674, 0.41960785)

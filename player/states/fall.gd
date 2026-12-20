@@ -35,7 +35,6 @@ func exit() -> void:
 	player.gravity_multiplier = 1.0
 	# Printing the fall speed of Silas, in order to determine how the range of where the animation
 	# should be playing
-	print("Peak fall speed this fall: ", peak_fall_speed)
 	
 	pass
 

@@ -52,10 +52,8 @@ func _on_load_scene_finished() -> void:
 func _on_player_entered(player: Node2D) -> void: 
 	# Vector 2 value is based on radius of the player's hitbox multiplied by 2
 	# and acts as the offeset for the x value of the player
-	print(name, " triggered by player before transition ", player.global_position)
 	SceneManager.transition_scene(target_level, target_area_name, 
 		get_offset(player), get_level_transition())
-	print(name, " triggered by player after transition ", player.global_position)	
 	
 	pass
 
