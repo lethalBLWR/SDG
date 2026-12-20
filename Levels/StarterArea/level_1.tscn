@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://b2ogpjseavg12" path="res://Assets/Tilesets/pixel-sky-backgrounds-byCaniaEast/allbackgroundstars.png" id="7_7agn0"]
 [ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/forgotten_forest_example_tileset.png" id="8_hld0o"]
 [ext_resource type="PackedScene" uid="uid://b5mxj5b2yccu6" path="res://Scenes/save_point.tscn" id="9_20pah"]
+[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://audio/music/music_auto_trigger.gd" id="10_3x510"]
+[ext_resource type="AudioStream" uid="uid://dgvbjccf1s565" path="res://audio/music/forest_01.ogg" id="11_4vkce"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_am72d"]
 texture = ExtResource("7_7agn0")
@@ -9272,3 +9274,8 @@ collision_enabled = false
 
 [node name="SavePoint" parent="." unique_id=147672349 instance=ExtResource("9_20pah")]
 position = Vector2(701, -130)
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1314277413]
+script = ExtResource("10_3x510")
+track = ExtResource("11_4vkce")
+metadata/_custom_type_script = "uid://wxldknjwh7cl"

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b7thrcojkb3y7"
-path="res://.godot/imported/ui_bloop_audio.wav-746d4b627f63133fb1a1027cb8c9dc17.sample"
+path="res://.godot/imported/ui_bloop_audio.wav-e08c44034fafc12da7301240455d8f6e.sample"
 
 [deps]
 
-source_file="res://audio/ui_bloop_audio.wav"
-dest_files=["res://.godot/imported/ui_bloop_audio.wav-746d4b627f63133fb1a1027cb8c9dc17.sample"]
+source_file="res://audio/ui_audio/ui_bloop_audio.wav"
+dest_files=["res://.godot/imported/ui_bloop_audio.wav-e08c44034fafc12da7301240455d8f6e.sample"]
 
 [params]
 

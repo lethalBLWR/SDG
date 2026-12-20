@@ -30,6 +30,11 @@ func _ready() -> void:
 
 
 func play_music(audio : AudioStream) -> void: 
+	
+	if(audio == null):
+		push_warning("play_music called with no track")
+		return
+	
 	var current_player : AudioStreamPlayer = get_music_player(current_track)
 	if(current_player.stream == audio):
 		return
@@ -38,13 +43,15 @@ func play_music(audio : AudioStream) -> void:
 	var next_player : AudioStreamPlayer = get_music_player(next_track)
 	
 	
+	
 	next_player.stream = audio
+	next_player.volume_linear = 0.0
 	next_player.play()
-	for t in music_tweens: 
+	for t in music_tweens:
 		t.kill()
 	music_tweens.clear()
-	fade_track_in(current_player)
-	fade_track_out(next_player)
+	fade_track_out(current_player)
+	fade_track_in(next_player)
 	
 	current_track = next_track
 	pass
@@ -138,7 +145,5 @@ func ui_error() -> void:
 func setup_button_audio(node : Node) -> void: 
 	
 	for c in node.find_children("*", "Button"):
-		c.pressed.connect(ui_select_audio)
+		c.pressed.connect(ui_select_change)
 		c.focus_entered.connect(ui_focus_change)
-	
-	pass

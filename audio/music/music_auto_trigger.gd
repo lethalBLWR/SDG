@@ -6,7 +6,7 @@ class_name MusicAutoTrigger extends Node
 @export var reverb : Audio.REVERB_TYPE = Audio.REVERB_TYPE.NONE
 
 func _ready() -> void:
-	Audio.play.music(track)
+	Audio.play_music(track)
 	Audio.set_reverb(reverb)
 	
 	
