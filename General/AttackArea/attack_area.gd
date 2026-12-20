@@ -3,6 +3,8 @@
 class_name AttackArea extends Area2D
 
 @export var damage : float = 1
+var _attack_id : int = 0
+
 
 func _ready() -> void:
 	
@@ -11,7 +13,7 @@ func _ready() -> void:
 	
 	visible = false
 	monitorable = false 
-	monitoring = true
+	monitoring = false
 	pass
 	
 
@@ -21,11 +23,14 @@ func _on_body_entered(body : Node2D) -> void:
 		pass
 
 func activate(duration : float = 0.1) -> void:
+	_attack_id += 1
 	set_active()
-	await get_tree().create_timer(duration).timeout
-	set_active(false)
-	pass
-	
+	get_tree().create_timer(duration).timeout.connect(_end_attack.bind(_attack_id))
+
+
+func _end_attack(id : int) -> void:
+	if (id == _attack_id):
+		set_active(false)
 	
 func set_active(value : bool = true) -> void: 
 	monitoring = value

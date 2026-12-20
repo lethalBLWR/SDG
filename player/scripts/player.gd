@@ -165,17 +165,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	
 	# Debug code: 
-	if(event is InputEventKey && event.pressed):
-		if(event.keycode == KEY_MINUS): 
-			if(Input.is_key_pressed(KEY_SHIFT)):
-				hp -= 3
-			else: 
-				hp -= 10
-		elif(event.keycode == KEY_EQUAL): 
-			if(Input.is_key_pressed(KEY_SHIFT)):
-				hp += 10
-			else: 
-				hp += 3
+	if(OS.is_debug_build() && event is InputEventKey && event.pressed):
+		if(event is InputEventKey && event.pressed):
+			if(event.keycode == KEY_MINUS): 
+				if(Input.is_key_pressed(KEY_SHIFT)):
+					hp -= 3
+				else: 
+					hp -= 10
+			elif(event.keycode == KEY_EQUAL): 
+				if(Input.is_key_pressed(KEY_SHIFT)):
+					hp += 10
+				else: 
+					hp += 3
 	
 	change_state( current_state.handle_input( event ))
 
@@ -290,6 +291,5 @@ func _on_debug_timer_timeout() -> void:
 
 func _on_player_healed(heal_amount : float) -> void: 
 	hp += heal_amount 
-	print("Player healed")
 	pass
 	

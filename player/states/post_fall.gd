@@ -18,7 +18,6 @@ func enter() -> void:
 ## Overrides Fall.process(): counts down the buffer but skips set_jump_frame()
 func process(_delta: float) -> PlayerState:
 	buffer_timer -= _delta
-	print("post fall velocity ", player.velocity.y)
 	return next_state
 
 func physics_process(_delta: float) -> PlayerState:

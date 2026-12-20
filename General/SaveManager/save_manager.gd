@@ -24,24 +24,13 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if !OS.is_debug_build():
+		return
 	if(event is InputEventKey && event.pressed && !event.is_echo()):
 		if(event.keycode == KEY_F5):
 			save_game()
-			print("Game Saved")
 		elif(event.keycode == KEY_F7):
 			load_game(current_slot)
-			print("Game Loaded")
-		elif(event.keycode == KEY_1):
-			current_slot = 0
-			print("Switched to save slot 1")
-		elif(event.keycode == KEY_2):
-			current_slot = 1
-			print("Switched to save slot 2")
-		elif(event.keycode == KEY_3):
-			current_slot = 2
-			print("Switched to save slot 3")
-
-	pass
 
 
 
@@ -185,17 +174,12 @@ func _on_scene_entered(scene_uid : String) -> void:
 	
 	pass
 	
-func save_configuration() -> void: 
-	
-	var config := ConfigFile.new()	
+func save_configuration() -> void:
+	var config := ConfigFile.new()
 	config.set_value("audio", "music", AudioServer.get_bus_volume_linear(2))
-	
-	
-	config.set_value("audio", "music", AudioServer.get_bus_volume_linear(2))
-	config.set_value("audio", "sfxx", AudioServer.get_bus_volume_linear(3))
+	config.set_value("audio", "sfx", AudioServer.get_bus_volume_linear(3))
 	config.set_value("audio", "ui", AudioServer.get_bus_volume_linear(4))
 	config.save(CONFIG_FILE_PATH)
-	pass
 	
 	
 func load_configuration() -> void:

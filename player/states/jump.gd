@@ -7,17 +7,15 @@ func init() -> void:
 	
 #what happens when we enter this state?
 func enter() -> void:
-	#Play animation
 	player.animation_player.play( "Jump" )
 	player.animation_player.pause()
 
 	player.velocity.y = -player.jump_velocity * 1.1
-	
-	if player.previous_state == fall && !(Input.is_action_pressed("jump")): 
-		await get_tree().physics_frame
+
+	# Buffered jump (pressed while falling) but the button was already
+	# released: short hop, same as letting go of jump early
+	if player.previous_state is PlayerStateFall && !Input.is_action_pressed("jump"):
 		player.velocity.y *= 0.5
-		player.change_state(fall) 
-		pass
 	
 	
 	

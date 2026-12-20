@@ -15,12 +15,10 @@ func _ready() -> void:
 	
 	
 func _on_player_entered(node: Node2D) -> void: 
-	print("Player touched save point")
 	if(node is not Player):
 		return
 	Messages.player_interacted.connect(_on_player_interacted)
 	Messages.input_hint_changed.emit("interact")
-	print("B - listeners: ", Messages.player_interacted.get_connections().size())
 	pass 
 
 func _on_player_exited(node : Node2D) -> void:

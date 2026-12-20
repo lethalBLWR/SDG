@@ -54,19 +54,15 @@ func update_node() -> void:
 	if(ResourceLoader.exists(linked_scene)):
 		var packed_scene : PackedScene = ResourceLoader.load(linked_scene) as PackedScene
 		if(packed_scene):
-			print("has packed scene")
 			var instance = packed_scene.instantiate()
 			if(instance): 
 				update_node_label(instance)
 				for c in instance.get_children(): 
-					print("checking child: ", c.name)
 					if(c is LevelBounds): 
-						print("has level bounds")
 						new_size = Vector2(c.width, c.height)
 						indicator_offset = c.position
 						pass
 					elif(c is LevelTransition): 
-						print("has level transition")
 						transitions.append(c)
 						
 						pass
@@ -74,7 +70,6 @@ func update_node() -> void:
 	
 	# DO SOMETHING
 	size = (new_size / SCALE_FACTOR).round()
-	print(name, " bounds: ", new_size, " -> map size: ", size)
 	create_entrance_data(transitions)
 	create_transition_blocks()
 	pass
@@ -168,7 +163,6 @@ func display_player_location() -> void:
 	pos += (player.global_position + PLAYER_CENTER_OFFSET - indicator_offset) / SCALE_FACTOR
 	var clamper : Vector2 = Vector2(3, 3)
 	pos = pos.clamp(position + clamper, position + size - clamper)
-	print("box top: ", position.y, "  box bottom: ", position.y + size.y, "  dot y: ", pos.y)
 	i.position = pos + INDICATOR_NUDGE
 	
 	
