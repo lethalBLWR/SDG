@@ -17,15 +17,16 @@ func _ready() -> void:
 func _on_player_entered(node: Node2D) -> void: 
 	if(node is not Player):
 		return
-	Messages.player_interacted.connect(_on_player_interacted)
+	if !Messages.player_interacted.is_connected(_on_player_interacted):
+		Messages.player_interacted.connect(_on_player_interacted)
 	Messages.input_hint_changed.emit("interact")
 	pass 
 
 func _on_player_exited(node : Node2D) -> void:
 	if(node is not Player):
 		return
-	print("Player has exited the save point")
-	Messages.player_interacted.disconnect(_on_player_interacted)
+	if Messages.player_interacted.is_connected(_on_player_interacted):
+		Messages.player_interacted.disconnect(_on_player_interacted)
 	Messages.input_hint_changed.emit("")
 	pass
 	
