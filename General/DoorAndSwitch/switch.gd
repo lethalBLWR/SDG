@@ -1,3 +1,4 @@
+@tool
 @icon("res://Assets/icons/switch.svg")
 class_name Switch extends Node2D
 
@@ -6,11 +7,22 @@ const DOOR_SWITCH_AUDIO = preload("uid://g588udh57jly")
 signal activated
 @onready var switch_node: Sprite2D = $SwitchNode
 @onready var area_2d: Area2D = $SwitchNode/Area2D
+@export var flip_horizontal : bool = false :
+	set(value):
+		flip_horizontal = value
+		_apply_flip()
+@export var flip_vertical : bool = false :
+	set(value):
+		flip_vertical = value
+		_apply_flip()	
+	
 	
 var is_open : bool = false
 
 	
 func _ready() -> void:
+	_apply_flip()
+
 	if(SaveManager.persistent_data.get_or_add(unique_name(), "closed") == "open"):
 		set_open()
 		pass
@@ -34,6 +46,13 @@ func _on_player_exited(_n : Node2D) -> void:
 	pass
 
 
+func _apply_flip() -> void:
+	# The setters can run while the scene is still loading, before
+	# $SwitchNode exists, so wait until the node is ready
+	if !is_node_ready():
+		return
+	switch_node.scale.x = absf(switch_node.scale.x) * (-1 if flip_horizontal else 1)
+	switch_node.scale.y = absf(switch_node.scale.y) * (-1 if flip_vertical else 1)
 
 func _on_player_interacted(_player : Player) -> void: 
 	
