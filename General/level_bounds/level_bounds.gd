@@ -1,5 +1,5 @@
 @tool
-@icon ("res://General/Icons/level_bounds.svg") 
+@icon ("res://Assets/icons/level_bounds.svg") 
 
 class_name LevelBounds extends Node2D
 # 480 represents miniumum level size/camera size, 2048 represnts the largrest value that the canera 

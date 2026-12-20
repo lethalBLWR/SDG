@@ -49,14 +49,12 @@ func _on_load_scene_finished() -> void:
 	area_2d.monitoring = true 
 	pass
 
-func _on_player_entered(player: Node2D) -> void: 
-	# Vector 2 value is based on radius of the player's hitbox multiplied by 2
-	# and acts as the offeset for the x value of the player
-	SceneManager.transition_scene(target_level, target_area_name, 
+func _on_player_entered(player: Node2D) -> void:
+	# Exits with no target level yet are just walls
+	if target_level == "":
+		return
+	SceneManager.transition_scene(target_level, target_area_name,
 		get_offset(player), get_level_transition())
-	
-	pass
-
 
 
 
