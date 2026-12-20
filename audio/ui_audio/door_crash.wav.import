@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://ck8vs7npe77s6"
-path="res://.godot/imported/door_crash.wav-7b59e0b2c056842af54119a20869b832.sample"
+path="res://.godot/imported/door_crash.wav-229ae83eb0e415fd153d00d029c30aab.sample"
 
 [deps]
 
-source_file="res://audio/door_crash.wav"
-dest_files=["res://.godot/imported/door_crash.wav-7b59e0b2c056842af54119a20869b832.sample"]
+source_file="res://audio/ui_audio/door_crash.wav"
+dest_files=["res://.godot/imported/door_crash.wav-229ae83eb0e415fd153d00d029c30aab.sample"]
 
 [params]
 
