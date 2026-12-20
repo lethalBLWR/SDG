@@ -58,6 +58,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_isrbs"]
+resource_local_to_scene = true
 size = Vector2(20, 101)
 
 [node name="Door" type="Node2D" unique_id=924890717]
