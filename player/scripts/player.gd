@@ -41,6 +41,8 @@ class_name Player extends CharacterBody2D
 # straight line versus this is a full body. 
 @onready var one_way_platform_shape_cast: ShapeCast2D = $OneWayPlatformShapeCast
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var attack_area: AttackArea = $AttackArea
+
 #endregion
 # Added random comment
 
@@ -158,7 +160,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	
 	
-	
+	if(event.is_action_pressed("attack")):
+		attack_area.activate()
+		return
 	
 	# Debug code: 
 	if(event is InputEventKey && event.pressed):
@@ -270,6 +274,7 @@ func update_direction() -> void:
 	var y_axis = Input.get_axis("up", "down")
 	direction = Vector2(x_axis, y_axis)
 	if prev_direction.x != direction.x:
+		attack_area.flip(direction.x)
 		if direction.x < 0:
 			# Allows for the sprite to be flipped
 			sprite.flip_h = true

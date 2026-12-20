@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://s3n4bmoyig6y" path="res://player/states/ground.gd" id="7_rgyib"]
 [ext_resource type="Script" uid="uid://bylfy2x7753nr" path="res://player/scripts/input_hints.gd" id="9_8t03j"]
 [ext_resource type="Texture2D" uid="uid://bx8wv4r20m32f" path="res://Assets/icons/input_icons.png" id="9_hg6s5"]
+[ext_resource type="Script" uid="uid://vu4k4yb0yeny" path="res://General/AttackArea/attack_area.gd" id="11_2ieo8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -103,6 +104,9 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6k8r"]
 size = Vector2(67, 5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebec5"]
+size = Vector2(127.75, 42.25)
+
 [node name="Player" type="CharacterBody2D" unique_id=1570350992 groups=["Player"]]
 collision_layer = 16
 floor_snap_length = 4.0
@@ -194,3 +198,14 @@ position = Vector2(0.5, -139)
 texture = ExtResource("9_hg6s5")
 hframes = 16
 frame = 15
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=165785295]
+collision_layer = 0
+collision_mask = 96
+script = ExtResource("11_2ieo8")
+metadata/_custom_type_script = "uid://vu4k4yb0yeny"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1949000524]
+position = Vector2(61.125, -58.125)
+shape = SubResource("RectangleShape2D_ebec5")
+debug_color = Color(1, 0, 0, 0.41960785)
