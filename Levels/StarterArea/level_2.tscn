@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bwx45khberj6a" path="res://Assets/Props/grass_animation.tscn" id="2_1b2ti"]
 [ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="2_1y8me"]
 [ext_resource type="Texture2D" uid="uid://cdsasesmct8mw" path="res://Assets/Tilesets/pixel-sky-backgrounds-byCaniaEast/nightbackgroundwithmoon.png" id="3_0wwjh"]
-[ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/Scripts/level_bounds.gd" id="3_n7ypv"]
+[ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="3_n7ypv"]
 [ext_resource type="PackedScene" uid="uid://g2xjqbqo42dv" path="res://Assets/Props/backward_grass.tscn" id="3_ssedc"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="4_dw2sn"]
 [ext_resource type="Texture2D" uid="uid://b2ogpjseavg12" path="res://Assets/Tilesets/pixel-sky-backgrounds-byCaniaEast/allbackgroundstars.png" id="4_ftvg4"]

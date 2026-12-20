@@ -4,7 +4,7 @@
 [ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="2_20pah"]
 [ext_resource type="PackedScene" uid="uid://bwx45khberj6a" path="res://Assets/Props/grass_animation.tscn" id="3_w2dic"]
 [ext_resource type="PackedScene" uid="uid://g2xjqbqo42dv" path="res://Assets/Props/backward_grass.tscn" id="4_3x510"]
-[ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/Scripts/level_bounds.gd" id="5_4vkce"]
+[ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="5_4vkce"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="6_xsrem"]
 [ext_resource type="Texture2D" uid="uid://b2ogpjseavg12" path="res://Assets/Tilesets/pixel-sky-backgrounds-byCaniaEast/allbackgroundstars.png" id="7_7agn0"]
 [ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/forgotten_forest_example_tileset.png" id="8_hld0o"]
