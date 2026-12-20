@@ -1,7 +1,7 @@
 @icon("res://Assets/icons/switch.svg")
 class_name Switch extends Node2D
 
-const DOOR_CRASH_AUDIO = preload("uid://ck8vs7npe77s6")
+const DOOR_SWITCH_AUDIO = preload("uid://g588udh57jly")
 
 signal activated
 @onready var switch_node: Sprite2D = $SwitchNode
@@ -37,6 +37,7 @@ func _on_player_exited(_n : Node2D) -> void:
 
 func _on_player_interacted(_player : Player) -> void: 
 	
+	Audio.play_spatial_sound(DOOR_SWITCH_AUDIO, global_position)
 	SaveManager.persistent_data[unique_name()] = "open"
 	activated.emit()
 	set_open()

@@ -3,6 +3,8 @@
 [ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="1_g0pfn"]
 [ext_resource type="Script" uid="uid://dt0jvg55s6lal" path="res://TitleScreen/title_screen.gd" id="1_ntd8f"]
 [ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://Assets/Props/torch.tscn" id="2_ntd8f"]
+[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://audio/music/music_auto_trigger.gd" id="4_ufa0f"]
+[ext_resource type="AudioStream" uid="uid://b4ib8qtg6ggrj" path="res://audio/music/title_01.ogg" id="5_lawj5"]
 
 [sub_resource type="Animation" id="Animation_uidrc"]
 resource_name = "start"
@@ -200,3 +202,8 @@ layout_mode = 2
 [node name="LoadButton3" type="Button" parent="LoadGameMenu" unique_id=676442426]
 layout_mode = 2
 text = "Load Save 3"
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=290755311]
+script = ExtResource("4_ufa0f")
+track = ExtResource("5_lawj5")
+metadata/_custom_type_script = "uid://wxldknjwh7cl"

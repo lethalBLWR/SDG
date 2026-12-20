@@ -2,7 +2,7 @@
 @icon("res://Assets/icons/door.svg")
 
 class_name Door extends Node2D
-const DOOR_SWITCH_AUDIO = preload("uid://g588udh57jly")
+const DOOR_CRASH_AUDIO = preload("uid://ck8vs7npe77s6")
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 
 
@@ -19,6 +19,7 @@ func _ready() -> void:
 	pass
 	
 func _on_switch_activated() -> void: 
+	Audio.play_spatial_sound(DOOR_CRASH_AUDIO, global_position)
 	animation_player.play("open")
 	pass
 	

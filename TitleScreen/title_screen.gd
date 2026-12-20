@@ -35,7 +35,7 @@ func _ready() -> void:
 	load_button_2.pressed.connect(_on_load_game_pressed.bind(1))
 	load_button_3.pressed.connect(_on_load_game_pressed.bind(2))
 
-
+	Audio.setup_button_audio(self)
 	_show_main_menu()
 	animation_player.animation_finished.connect(_on_animation_finished)
 	pass
@@ -73,6 +73,9 @@ func _show_load_game_menu() -> void:
 	load_button.disabled = !SaveManager.save_file_exists(0)
 	load_button_2.disabled = !SaveManager.save_file_exists(1)
 	load_button_3.disabled = !SaveManager.save_file_exists(2)
+	
+	
+	
 	
 	# Focus the first slot that can actually be loaded
 	for b in [load_button, load_button_2, load_button_3]:
