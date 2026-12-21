@@ -6,8 +6,23 @@ class_name AttackArea extends Area2D
 var _attack_id : int = 0
 
 
+@export_group("Hitbox")
+@export var hitbox_size : Vector2 = Vector2(127.75, 42.25) :
+	set(value):
+		hitbox_size = value
+		update_hitbox()
+@export var hitbox_offset : Vector2 = Vector2(61.125, -58.125) :
+	set(value):
+		hitbox_offset = value
+		update_hitbox()
+
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
+
+
 func _ready() -> void:
 	
+	collision_shape.shape = collision_shape.shape.duplicate()
+	update_hitbox()
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_body_entered)
 	
@@ -43,3 +58,10 @@ func flip(direction_x : float) -> void:
 		scale.x = 1
 	elif(direction_x < 0):
 		scale.x = -1 
+
+func update_hitbox() -> void:
+	# Inspector values load before the child nodes are ready
+	if !is_node_ready():
+		return
+	collision_shape.shape.size = hitbox_size
+	collision_shape.position = hitbox_offset

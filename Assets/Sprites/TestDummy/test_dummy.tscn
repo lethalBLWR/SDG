@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://bqe2iisgadwlg"]
+
+[ext_resource type="Script" uid="uid://bp5uce1ooi7gf" path="res://Assets/Sprites/TestDummy/test_dummy.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c1pkiteio3n8s" path="res://Assets/Sprites/TestDummy/OnHit/Hited1.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://d0sd11676sne8" path="res://Assets/Sprites/TestDummy/OnHit/Hited2.png" id="3_tex"]
+[ext_resource type="Texture2D" uid="uid://dpufvmg1c312l" path="res://Assets/Sprites/TestDummy/OnHit/Hited3.png" id="4_tex"]
+[ext_resource type="Texture2D" uid="uid://b5sypna7vhv42" path="res://Assets/Sprites/TestDummy/OnHit/Hited4.png" id="5_tex"]
+[ext_resource type="Texture2D" uid="uid://cfenx4mdau1q1" path="res://Assets/Sprites/TestDummy/OnHit/Hited5.png" id="6_tex"]
+[ext_resource type="Texture2D" uid="uid://cb18ralo8hyh4" path="res://Assets/Sprites/TestDummy/Idle/Idle.png" id="7_tex"]
+[ext_resource type="Texture2D" uid="uid://c7vfv2hk1k27b" path="res://Assets/Sprites/TestDummy/HitFX/2/HitFX2.png" id="8_tex"]
+[ext_resource type="Texture2D" uid="uid://dr7ha6u2pn8x0" path="res://Assets/Sprites/TestDummy/HitFX/2/HitFX3.png" id="9_tex"]
+[ext_resource type="Texture2D" uid="uid://bplrkf10g6wmu" path="res://Assets/Sprites/TestDummy/HitFX/2/HitFX4.png" id="10_tex"]
+[ext_resource type="Texture2D" uid="uid://b03ui87xnqpt2" path="res://Assets/Sprites/TestDummy/HitFX/2/HitFX5.png" id="11_tex"]
+[ext_resource type="Texture2D" uid="uid://b1g0k5skl4haf" path="res://Assets/Sprites/TestDummy/HitFX/2/HitFX6.png" id="12_tex"]
+[ext_resource type="Texture2D" uid="uid://b4ujctwokh3rc" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX1.png" id="13_tex"]
+[ext_resource type="Texture2D" uid="uid://ba3lke2su8h0i" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX2.png" id="14_tex"]
+[ext_resource type="Texture2D" uid="uid://d0qf3gmb7hjpe" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX3.png" id="15_tex"]
+[ext_resource type="Texture2D" uid="uid://cglmm1rl3twcm" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX4.png" id="16_tex"]
+[ext_resource type="Texture2D" uid="uid://cocqqv2td8ws1" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX5.png" id="17_tex"]
+[ext_resource type="Texture2D" uid="uid://cnpq78l13jv8w" path="res://Assets/Sprites/TestDummy/StunFX/Break/StunFXBreak1.png" id="18_tex"]
+[ext_resource type="Texture2D" uid="uid://bsvgnj8pqog4p" path="res://Assets/Sprites/TestDummy/StunFX/Break/StunFXBreak2.png" id="19_tex"]
+[ext_resource type="Texture2D" uid="uid://b36nw6kucsaki" path="res://Assets/Sprites/TestDummy/StunFX/Break/StunFXBreak3.png" id="20_tex"]
+[ext_resource type="Texture2D" uid="uid://cdt0f5qc4rs3g" path="res://Assets/Sprites/TestDummy/StunFX/StunFX1.png" id="21_tex"]
+[ext_resource type="Texture2D" uid="uid://bup3exuuw5alq" path="res://Assets/Sprites/TestDummy/StunFX/StunFX2.png" id="22_tex"]
+[ext_resource type="Texture2D" uid="uid://cpa3rdanf2viy" path="res://Assets/Sprites/TestDummy/StunFX/StunFX3.png" id="23_tex"]
+[ext_resource type="Texture2D" uid="uid://bslnv7bblpmik" path="res://Assets/Sprites/TestDummy/StunFX/StunFX4.png" id="24_tex"]
+[ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="90_damage"]
+[ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://audio/ui_audio/hit.wav" id="91_hit"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_body"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tex")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_tex")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hit"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_tex")
+}],
+"loop": false,
+"name": &"burst",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_tex")
+}],
+"loop": false,
+"name": &"spark",
+"speed": 18.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_stun"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_tex")
+}],
+"loop": false,
+"name": &"break",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_tex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_tex")
+}],
+"loop": true,
+"name": &"stun",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(48, 105)
+
+[node name="TestDummy" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="BodySprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(-5, -72)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_body")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="HitFX" type="AnimatedSprite2D" parent="."]
+position = Vector2(-5, -65)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_hit")
+animation = &"spark"
+
+[node name="StunFX" type="AnimatedSprite2D" parent="."]
+position = Vector2(-5, -130)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_stun")
+animation = &"stun"
+
+[node name="StunTimer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+
+[node name="DamageArea" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("90_damage")
+audio = ExtResource("91_hit")
+metadata/_custom_type_script = "uid://eoeuaqth3pva"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
+position = Vector2(-5, -52.5)
+shape = SubResource("RectangleShape2D_hurt")
+debug_color = Color(0.10455588, 0, 0.9667674, 0.41960785)
