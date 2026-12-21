@@ -9,16 +9,6 @@
 radius = 14.666667
 height = 86.66667
 
-[sub_resource type="Gradient" id="Gradient_uo8vs"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_y7xip"]
-gradient = SubResource("Gradient_uo8vs")
-width = 256
-height = 256
-fill = 3
-fill_from = Vector2(0, 1)
-fill_to = Vector2(1, 1)
-
 [sub_resource type="Animation" id="Animation_qilv1"]
 length = 0.001
 tracks/0/type = "value"
@@ -98,12 +88,6 @@ unique_name_in_owner = true
 position = Vector2(-2, -4.7683716e-07)
 shape = SubResource("CapsuleShape2D_6tg4l")
 debug_color = Color(1.0998521, 1.1747037, 1.0945055, 0.11372549)
-
-[node name="PointLight2D" type="PointLight2D" parent="Sprite2D" unique_id=1587377827]
-visible = false
-position = Vector2(0, -14)
-color = Color(0, 0.13375159, 0.19237012, 1)
-texture = SubResource("GradientTexture2D_y7xip")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1277930366]
 scale = Vector2(1.825, 1.825)

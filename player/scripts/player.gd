@@ -29,6 +29,7 @@ class_name Player extends CharacterBody2D
 # This is one of two collision shapes that deal with the 
 # player. In this case, it acts the collision box 
 # for when the player is standing/running
+@onready var attack_sprite: Sprite2D = %AttackSprite2D
 
 @onready var collision_stand: CollisionShape2D = $CollisionStand
 
@@ -281,13 +282,19 @@ func update_direction() -> void:
 	direction = Vector2(x_axis, y_axis)
 	if prev_direction.x != direction.x:
 		attack_area.flip(direction.x)
+		# Left Direction
 		if direction.x < 0:
 			# Allows for the sprite to be flipped
 			sprite.flip_h = true
-	
+			attack_sprite.flip_h = true
+			attack_sprite.position.x = -24 
+		
+		#Right Direction
 		elif direction.x > 0:
 			sprite.flip_h = false
-		
+			attack_sprite.flip_h = false
+			attack_sprite.position.x = 24
+
 	pass
 
 func _on_debug_timer_timeout() -> void:

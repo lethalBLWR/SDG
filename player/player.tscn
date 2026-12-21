@@ -8,7 +8,9 @@
 [ext_resource type="Script" uid="uid://c3ghecwtva1v3" path="res://player/states/post_fall.gd" id="6_boad6"]
 [ext_resource type="Texture2D" uid="uid://chmjfhsp1gyt0" path="res://Assets/Sprites/(v2)MC Sprites  .png" id="6_g6k8r"]
 [ext_resource type="Script" uid="uid://s3n4bmoyig6y" path="res://player/states/ground.gd" id="7_rgyib"]
+[ext_resource type="Script" uid="uid://dt1s5eh4n7thr" path="res://player/states/attack.gd" id="8_yllr7"]
 [ext_resource type="Script" uid="uid://bylfy2x7753nr" path="res://player/scripts/input_hints.gd" id="9_8t03j"]
+[ext_resource type="Texture2D" uid="uid://dibpo7ccpuelh" path="res://Assets/Sprites/hero_sword_attack.png" id="9_ebec5"]
 [ext_resource type="Texture2D" uid="uid://bx8wv4r20m32f" path="res://Assets/icons/input_icons.png" id="9_hg6s5"]
 [ext_resource type="Script" uid="uid://vu4k4yb0yeny" path="res://General/AttackArea/attack_area.gd" id="11_2ieo8"]
 
@@ -72,6 +74,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/AttackSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
 
 [sub_resource type="Animation" id="Animation_8t03j"]
 resource_name = "Run"
@@ -91,6 +105,36 @@ tracks/0/keys = {
 "values": [12, 13, 14, 15, 16, 17, 10, 11, 12]
 }
 
+[sub_resource type="Animation" id="Animation_yllr7"]
+resource_name = "attack"
+length = 1.2
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.002163515, 0.16666667, 0.2916667, 0.4583333, 0.625, 0.7916667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/AttackSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_boad6"]
 _data = {
 &"Idle": SubResource("Animation_g6k8r"),
@@ -98,7 +142,8 @@ _data = {
 &"Landing": SubResource("Animation_2ieo8"),
 &"PostFall": SubResource("Animation_rgyib"),
 &"RESET": SubResource("Animation_boad6"),
-&"Run": SubResource("Animation_8t03j")
+&"Run": SubResource("Animation_8t03j"),
+&"attack": SubResource("Animation_yllr7")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6k8r"]
@@ -141,12 +186,23 @@ script = ExtResource("6_boad6")
 unique_name_in_owner = true
 script = ExtResource("7_rgyib")
 
+[node name="Attack" type="Node" parent="States" unique_id=190301639]
+unique_name_in_owner = true
+script = ExtResource("8_yllr7")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=607454010]
 position = Vector2(3.000002, -62.000004)
 scale = Vector2(0.4401036, 0.4401036)
 texture = ExtResource("6_g6k8r")
 hframes = 10
 vframes = 4
+
+[node name="AttackSprite2D" type="Sprite2D" parent="Sprite2D" unique_id=1419121025]
+unique_name_in_owner = true
+position = Vector2(38.627254, 4.544393)
+scale = Vector2(4.26, 4.26)
+texture = ExtResource("9_ebec5")
+hframes = 9
 
 [node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1475996237]
 unique_name_in_owner = true
@@ -166,6 +222,7 @@ libraries/ = SubResource("AnimationLibrary_boad6")
 autoplay = &"Idle"
 
 [node name="OneWayPlatformShapeCast" type="ShapeCast2D" parent="." unique_id=364304182]
+visible = false
 position = Vector2(-1, -1)
 enabled = false
 shape = SubResource("RectangleShape2D_g6k8r")
@@ -180,6 +237,7 @@ one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2143814231]
 process_mode = 3
+visible = false
 position = Vector2(-2, 0)
 zoom = Vector2(1.705, 1.705)
 position_smoothing_speed = 0.0

@@ -150,7 +150,7 @@ func create_transition_blocks() -> void:
 func add_block() -> ColorRect: 
 	var block : ColorRect = ColorRect.new()
 	transition_blocks.add_child(block)
-	block.custom_minimum_size.x = 1
+	block.custom_minimum_size.x = 1               
 	block.custom_minimum_size.y = 1
 	return block
 
