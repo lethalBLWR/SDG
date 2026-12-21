@@ -94,6 +94,8 @@ var previous_state : PlayerState :
 #region / standard variables
 # This vector starts the direction at 0
 var direction : Vector2 = Vector2.ZERO
+# The last left/right button pressed: -1 = left, 1 = right
+var last_pressed_x : float = 1.0
 # This is a constant that describes the gravity that acts on the player,
 # this determines how floaty a player is
 var gravity : float = 800
@@ -168,9 +170,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	
 	
-	if(event.is_action_pressed("attack")):
-		attack_area.activate()
-		return
+	# Remember which way was pressed last (used by face_attack_direction)
+	if(event.is_action_pressed("left")):
+		last_pressed_x = -1.0
+	elif(event.is_action_pressed("right")):
+		last_pressed_x = 1.0
 	
 	# Debug code: 
 	if(OS.is_debug_build() && event is InputEventKey && event.pressed):
@@ -283,21 +287,32 @@ func update_direction() -> void:
 	var y_axis = Input.get_axis("up", "down")
 	direction = Vector2(x_axis, y_axis)
 	if prev_direction.x != direction.x:
-		attack_area.flip(direction.x)
-		# Left Direction
-		if direction.x < 0:
-			# Allows for the sprite to be flipped
-			sprite.flip_h = true
-			attack_sprite.flip_h = true
-			attack_sprite.position.x = -24 
-		
-		#Right Direction
-		elif direction.x > 0:
-			sprite.flip_h = false
-			attack_sprite.flip_h = false
-			attack_sprite.position.x = 24
-
+		face(direction.x)
 	pass
+
+# Turns the body, sword and attack area together. 0 keeps the current facing
+func face(direction_x : float) -> void:
+	attack_area.flip(direction_x)
+	# Left Direction
+	if direction_x < 0:
+		# Allows for the sprite to be flipped
+		sprite.flip_h = true
+		attack_sprite.flip_h = true
+		attack_sprite.position.x = -24 
+	
+	#Right Direction
+	elif direction_x > 0:
+		sprite.flip_h = false
+		attack_sprite.flip_h = false
+		attack_sprite.position.x = 24
+
+# Called at the start of every swing, so the attack goes the way the player is pressing
+func face_attack_direction() -> void:
+	# Read the input now instead of waiting for the next _process()
+	update_direction()
+	# Left and right held together cancel out to 0, so use whichever was pressed last
+	if Input.is_action_pressed("left") && Input.is_action_pressed("right"):
+		face(last_pressed_x)
 
 func _on_debug_timer_timeout() -> void:
 	print("Current state: ", current_state.name)

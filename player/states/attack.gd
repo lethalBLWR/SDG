@@ -42,8 +42,13 @@ func handle_input(_event : InputEvent) -> PlayerState:
 	if(_event.is_action_pressed("attack")):
 		timer = combo_time_window
 	
-	if _event.is_action_pressed("jump"):
+	# Only jump out of an attack from the ground, so an air attack can't give an extra jump
+	if _event.is_action_pressed("jump") && player.is_on_floor():
 		return jump
+	
+	# Same short hop rule as jump.gd, for when jump is released during an air attack
+	if _event.is_action_released("jump") && player.velocity.y < 0:
+		player.velocity.y *= 0.5
 	
 	
 	
@@ -63,9 +68,14 @@ func physics_process(_delta: float) -> PlayerState:
 
 
 func do_attack() -> void: 
+	# Turn around first, so the body, sword and attack area all face the right way
+	player.face_attack_direction()
+	
 	var anim_name : String = "attack"
-	if(combo > 0): 
+	# Use "attack_2" for the second swing once that animation exists
+	if(combo > 0 && player.animation_player.has_animation("attack_2")): 
 		anim_name = "attack_2"
+	attack_sprite_2d.visible = true
 	player.animation_player.play(anim_name)
 	
 	#Activate attack area + activate audio
@@ -78,8 +88,10 @@ func _end_attack() -> void:
 	if(timer > 0):
 		combo = wrapi(combo + 1, 0, 2)
 		do_attack()
-	else: 	
+	elif(player.is_on_floor()): 
 		next_state = idle
+	else:
+		next_state = fall
 
 func _on_animation_finished(_anim_name : String) -> void:
 	_end_attack()

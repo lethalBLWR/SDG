@@ -28,7 +28,9 @@ func exit() -> void:
 func handle_input(_event : InputEvent) -> PlayerState:
 	if(_event.is_action_pressed("attack")):
 		return attack
-	if(_event.is_action_pressed("jump")):
+	# Letting go of jump while still rising cuts the jump short.
+	# The longer the button is held, the higher the jump
+	if(_event.is_action_released("jump")):
 		player.velocity.y *= 0.5
 	return next_state
 	
