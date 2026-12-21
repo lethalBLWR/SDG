@@ -1,7 +1,7 @@
 class_name PlayerStateAttack extends PlayerState
 
 
-const AUDIO_ATTACK = preload("res://audio/ui_audio/attack.wav")
+const AUDIO_ATTACK = preload("res://audio/ui_audio/whoosh_sword.wav")
 
 @export var combo_time_window : float = 0.2
 @export var speed : float = 150
@@ -62,7 +62,7 @@ func process(delta: float) -> PlayerState:
 	
 #what happens each physics_process tick of this state?
 func physics_process(_delta: float) -> PlayerState:
-	player.velocity.x = player.direction.x * speed
+	player.velocity.x = player.direction.x * (player.move_speed - 50)
 	
 	return null
 
