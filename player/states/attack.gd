@@ -1,7 +1,7 @@
 class_name PlayerStateAttack extends PlayerState
 
 
-const ATTACK = preload("res://audio/ui_audio/attack.wav")
+const AUDIO_ATTACK = preload("res://audio/ui_audio/attack.wav")
 
 @export var combo_time_window : float = 0.2
 @export var speed : float = 150
@@ -38,29 +38,48 @@ func exit() -> void:
 	
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
+	
+	if(_event.is_action_pressed("attack")):
+		timer = combo_time_window
+	
 	if _event.is_action_pressed("jump"):
 		return jump
+	
+	
 	
 	return next_state
 	
 #what happens each process tick of this state?
-func process(_delta: float) -> PlayerState:
+func process(delta: float) -> PlayerState:
+	timer -= delta
 	return next_state
 	
 	
 #what happens each physics_process tick of this state?
 func physics_process(_delta: float) -> PlayerState:
+	player.velocity.x = player.direction.x * speed
 	
 	return null
 
 
 func do_attack() -> void: 
-	player.animation_player.play("attack")
+	var anim_name : String = "attack"
+	if(combo > 0): 
+		anim_name = "attack_2"
+	player.animation_player.play(anim_name)
+	
+	#Activate attack area + activate audio
+	player.attack_area.activate()
+	Audio.play_spatial_sound(AUDIO_ATTACK, player.global_position)
 	pass
 
 
 func _end_attack() -> void: 
-	next_state = idle
+	if(timer > 0):
+		combo = wrapi(combo + 1, 0, 2)
+		do_attack()
+	else: 	
+		next_state = idle
 
 func _on_animation_finished(_anim_name : String) -> void:
 	_end_attack()
