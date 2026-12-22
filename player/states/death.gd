@@ -12,9 +12,12 @@ func enter() -> void:
 	#Play animation
 	player.animation_player.play("death")
 	Audio.play_spatial_sound(DEATH_AUDIO, player.global_position)
-	Audio.play_music(null)
+	Audio.stop_music()
 	
 	await player.animation_player.animation_finished
+	# A save was loaded before the animation ended, so the player is alive again
+	if(player.current_state != self):
+		return
 	PlayerHud.show_game_over()
 	
 	

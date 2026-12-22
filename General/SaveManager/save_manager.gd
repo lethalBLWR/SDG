@@ -73,6 +73,9 @@ func save_game() -> void:
 	if (player == null):
 		push_warning("save_game() called with no Player in the scene")
 		return
+	# Loading a save with 0 hp would kill the player right away
+	if (player.hp <= 0):
+		return
 	save_data = {
 		"scene_path" : SceneManager.current_scene_uid,
 		"x" : player.global_position.x,
@@ -143,6 +146,7 @@ func set_up_player() -> void:
 		save_data.get("x", 0),
 		save_data.get("y",0)
 	)
+	player.revive()
 	
 	pass
 

@@ -11,22 +11,35 @@ class_name SpikedTestDummy extends Node2D
 @export_range(0.1, 3.0, 0.1, "suffix:s") var wobble_duration : float = 0.5
 # How far it tilts at the start
 @export_range(1.0, 45.0, 1.0, "suffix:°") var wobble_angle : float = 12.0
-
+# How much hp the spikes take from the player per hit
+@export_range(0.0, 100.0, 0.5, "or_greater") var hazard_damage : float = 5.0 :
+	set(value):
+		hazard_damage = value
+		update_hazard_damage()
 var wobble_tween : Tween
 @onready var body_sprite: Sprite2D = %BodySprite
 @onready var hit_fx: AnimatedSprite2D = $HitFX
 @onready var stun_timer: Timer = $StunTimer
 @onready var damage_area: DamageArea = $DamageArea
+@onready var hazard_area: HazardArea = %HazardArea
 # 1 = first swing goes right, -1 = first swing goes left
 var wobble_direction : float = 1.0
 
 func _ready() -> void:
 	# The effects only show up after a hit
 	hit_fx.visible = false
+	update_hazard_damage()
 	
 	damage_area.damage_taken.connect(_on_damage_taken)
 	hit_fx.animation_finished.connect(_on_hit_fx_animation_finished)
 	
+
+# Passes the Inspector value on to the spikes
+func update_hazard_damage() -> void:
+	# Inspector values load before the child nodes are ready
+	if !is_node_ready():
+		return
+	hazard_area.damage = hazard_damage
 
 # Runs once for every hit
 func _on_damage_taken(attack_area : AttackArea) -> void:

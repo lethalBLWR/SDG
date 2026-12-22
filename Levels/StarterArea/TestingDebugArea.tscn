@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://r4a8bt717uql" path="res://General/Breakables/breakable.gd" id="14_6kd6y"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="15_asp72"]
 [ext_resource type="PackedScene" uid="uid://ccmyx4fhpu28e" path="res://Assets/Sprites/TestDummy/spiked_test_dummy.tscn" id="16_36mus"]
+[ext_resource type="PackedScene" uid="uid://b5mxj5b2yccu6" path="res://Scenes/save_point.tscn" id="17_un8pd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5gqs2"]
 texture = ExtResource("3_pfyh6")
@@ -1558,7 +1559,7 @@ height = 708
 metadata/_custom_type_script = "uid://b0wd5862hult6"
 
 [node name="Player" parent="." unique_id=1570350992 instance=ExtResource("4_pfyh6")]
-position = Vector2(45.505005, 0)
+position = Vector2(36, 33)
 collision_mask = 3
 max_fall_velocity = 550.0
 
@@ -1846,3 +1847,8 @@ shape = SubResource("RectangleShape2D_36mus")
 [node name="SpikeDummy" parent="." unique_id=828691773 instance=ExtResource("16_36mus")]
 position = Vector2(1128, 89)
 scale = Vector2(2.505, 2.505)
+hazard_damage = 19.0
+
+[node name="SavePoint" parent="." unique_id=147672349 instance=ExtResource("17_un8pd")]
+position = Vector2(1914.9999, -236)
+scale = Vector2(0.705, 0.705)

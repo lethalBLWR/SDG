@@ -172,7 +172,9 @@ func _ready() -> void:
 	
 # Changes the state based on 
 func _unhandled_input(event: InputEvent) -> void:
-
+	# No pausing, interacting or healing once the player is dead
+	if(current_state is PlayerStateDeath):
+		return
 
 	if(event.is_action_pressed("action")):
 		Messages.player_interacted.emit(self)
@@ -231,7 +233,26 @@ func _physics_process(_delta: float) -> void:
 	velocity.y = clampf(velocity.y, -10000.0, max_fall_velocity)
 	move_and_slide()
 	change_state(current_state.physics_process(_delta))
+	check_death()
 	pass
+
+# Checked every physics frame, so anything that lowers hp to 0 can kill the player
+func check_death() -> void:
+	if(hp > 0):
+		return
+	# Let the knockback finish first, take_damage.gd goes to Death on its own
+	if(current_state is PlayerStateTakeDamage):
+		return
+	# change_state() does nothing if the player is already in Death
+	change_state(%Death)
+
+# Called after a save is loaded. The player survives scene changes, so without
+# this they would still be in the Death state
+func revive() -> void:
+	if(current_state is PlayerStateDeath):
+		velocity = Vector2.ZERO
+		change_state(%Idle)
+
 # 
 func initialize_states() -> void:
 	#Create an empty array to hold the states
@@ -341,7 +362,7 @@ func _on_player_healed(heal_amount : float) -> void:
 	pass
 	
 func _on_damage_taken(attack_area : AttackArea) -> void:
-	if(current_state == PlayerStateDeath):
+	if(current_state is PlayerStateDeath):
 		return
 	hp -= attack_area.damage
 	damage_taken.emit()

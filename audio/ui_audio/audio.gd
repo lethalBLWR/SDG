@@ -57,6 +57,21 @@ func play_music(audio : AudioStream) -> void:
 	pass
 	
 
+# Fades out the current track and leaves nothing playing
+func stop_music() -> void:
+	for t in music_tweens:
+		t.kill()
+	music_tweens.clear()
+	fade_track_out(get_music_player(current_track))
+	
+	# Switch to the other player and empty it, so play_music() can start the
+	# same track again after a reload
+	current_track = wrapi(current_track + 1, 0, 2)
+	var next_player : AudioStreamPlayer = get_music_player(current_track)
+	next_player.stop()
+	next_player.stream = null
+
+
 func get_music_player(i : int) -> AudioStreamPlayer: 
 	if(i == 0):
 		return music_1

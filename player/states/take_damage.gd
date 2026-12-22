@@ -47,7 +47,8 @@ func handle_input(_event : InputEvent) -> PlayerState:
 func process(_delta: float) -> PlayerState:
 	time -= _delta
 	if(time <= 0):
-		if(player.hp < 0):
+		# hp is clamped at 0 in player.gd, so it can never be less than 0
+		if(player.hp <= 0):
 			return death
 		return idle 
 	return null
