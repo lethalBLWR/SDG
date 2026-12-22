@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cfagbi2x7llk"]
+
+[ext_resource type="Script" uid="uid://r4a8bt717uql" path="res://General/Breakables/breakable.gd" id="1_break"]
+[ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="3_damage"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fm0o"]
+size = Vector2(63, 188)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xnk71"]
+size = Vector2(63, 188)
+
+[node name="BreakableWall" type="Node2D" unique_id=1683081683]
+script = ExtResource("1_break")
+hits_to_break = 2
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=97990563]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1815108785]
+shape = SubResource("RectangleShape2D_6fm0o")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1789882438]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("3_damage")
+metadata/_custom_type_script = "uid://eoeuaqth3pva"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=532427952]
+shape = SubResource("RectangleShape2D_xnk71")
+debug_color = Color(0.10455588, 0, 0.9667674, 0.41960785)

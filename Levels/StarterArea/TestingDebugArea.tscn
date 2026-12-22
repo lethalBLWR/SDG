@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://df6b2enmjxbht" path="res://General/DoorAndSwitch/switch.tscn" id="10_yn11i"]
 [ext_resource type="PackedScene" uid="uid://bqe2iisgadwlg" path="res://Assets/Sprites/TestDummy/test_dummy.tscn" id="11_gmi1s"]
 [ext_resource type="PackedScene" uid="uid://cm4lhqd0pdr1w" path="res://Assets/Props/MovingPlatform.tscn" id="13_pfyh6"]
+[ext_resource type="Script" uid="uid://r4a8bt717uql" path="res://General/Breakables/breakable.gd" id="14_6kd6y"]
+[ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="15_asp72"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5gqs2"]
 texture = ExtResource("3_pfyh6")
@@ -1488,6 +1490,16 @@ margins = Vector2i(0, 5)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_5gqs2")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_un8pd"]
+atlas = ExtResource("3_pfyh6")
+region = Rect2(0, 288, 192, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_asp72"]
+size = Vector2(192, 384)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36mus"]
+size = Vector2(192, 384)
+
 [node name="TestingDebugArea" type="Node2D" unique_id=939729174]
 
 [node name="Backround" type="TileMapLayer" parent="." unique_id=1920445501]
@@ -1503,9 +1515,6 @@ position = Vector2(-5448, -256)
 
 [node name="Torch" parent="Props" unique_id=292353515 instance=ExtResource("2_gmi1s")]
 position = Vector2(5680, 288)
-
-[node name="Torch2" parent="Props" unique_id=589758416 instance=ExtResource("2_gmi1s")]
-position = Vector2(6106, 288)
 
 [node name="Torch3" parent="Props" unique_id=1302174134 instance=ExtResource("2_gmi1s")]
 position = Vector2(6384, 258)
@@ -1809,3 +1818,26 @@ position = Vector2(1470, -422)
 direction = 1
 travel_distance = 1472.0
 speed = 201.0
+
+[node name="Breakable" type="Node2D" parent="." unique_id=1335054858]
+position = Vector2(738, 31)
+script = ExtResource("14_6kd6y")
+texture = SubResource("AtlasTexture_un8pd")
+tile_count = Vector2(0, 0)
+metadata/_custom_type_script = "uid://r4a8bt717uql"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Breakable" unique_id=1970152919]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Breakable/StaticBody2D" unique_id=1413033311]
+position = Vector2(0, -192)
+shape = SubResource("RectangleShape2D_asp72")
+
+[node name="DamageArea" type="Area2D" parent="Breakable" unique_id=539344180]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("15_asp72")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Breakable/DamageArea" unique_id=1414553725]
+position = Vector2(0, -192)
+shape = SubResource("RectangleShape2D_36mus")
