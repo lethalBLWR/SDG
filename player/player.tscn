@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://cfnosfk00gxk4" path="res://player/scripts/player_camera.gd" id="13_e7oew"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="14_kb6p2"]
 [ext_resource type="AudioStream" uid="uid://bmsu8og5ucjli" path="res://audio/ui_audio/aargh.wav" id="16_32hag"]
+[ext_resource type="Script" uid="uid://cskkrdgkavuh8" path="res://player/scripts/respawn_tracker.gd" id="17_respawn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -305,3 +306,7 @@ shape = SubResource("CapsuleShape2D_g6k8r")
 [node name="HurtAudio" type="AudioStreamPlayer2D" parent="." unique_id=1836026623]
 unique_name_in_owner = true
 stream = ExtResource("16_32hag")
+
+[node name="RespawnTracker" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("17_respawn")

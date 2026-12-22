@@ -91,6 +91,8 @@ signal damage_taken
 @export var pocket_anchor : bool = false
 @export var double_jump : bool = false
 @onready var damage_area: DamageArea = %DamageArea
+# Remembers safe ground and respawns the player there (see OutOfBounds)
+@onready var respawn_tracker: RespawnTracker = %RespawnTracker
 
 #endregion
 

@@ -1554,8 +1554,8 @@ tile_set = SubResource("TileSet_qhdw0")
 z_index = 256
 position = Vector2(-138, -650)
 script = ExtResource("3_c8lo6")
-width = 2464
-height = 708
+width = 2404
+height = 700
 metadata/_custom_type_script = "uid://b0wd5862hult6"
 
 [node name="Player" parent="." unique_id=1570350992 instance=ExtResource("4_pfyh6")]
@@ -1566,6 +1566,20 @@ max_fall_velocity = 550.0
 [node name="TransitionDebugLeft" parent="." unique_id=880911805 instance=ExtResource("5_6kd6y")]
 position = Vector2(-136, 32)
 size = 10
+target_level = "uid://llia643ud580"
+target_area_name = "TransitionL1Left"
+
+[node name="TransitionDebugUp" parent="." unique_id=377066752 instance=ExtResource("5_6kd6y")]
+position = Vector2(1582, -716)
+size = 10
+location = 2
+target_level = "uid://llia643ud580"
+target_area_name = "TransitionL1Left"
+
+[node name="TransitionDebugRight" parent="." unique_id=346999445 instance=ExtResource("5_6kd6y")]
+position = Vector2(2272, 58)
+size = 10
+location = 1
 target_level = "uid://llia643ud580"
 target_area_name = "TransitionL1Left"
 
