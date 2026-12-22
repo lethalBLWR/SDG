@@ -155,3 +155,12 @@ offset_bottom = 127.0
 theme_override_font_sizes/font_size = 56
 text = "Test Dust"
 script = SubResource("GDScript_3y06q")
+
+[node name="Button2" type="Button" parent="." unique_id=278882692]
+offset_left = 1562.0
+offset_top = 127.0
+offset_right = 1921.0
+offset_bottom = 254.0
+theme_override_font_sizes/font_size = 56
+text = "Test Particles"
+script = SubResource("GDScript_3y06q")

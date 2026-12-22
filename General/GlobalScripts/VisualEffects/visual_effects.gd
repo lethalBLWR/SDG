@@ -1,6 +1,7 @@
 extends Node
 
 const DUST_EFFECT = preload("uid://c0585spiwlp3l")
+const HIT_PARTICLES = preload("uid://bxm5ry00bihb")
 
 signal camera_shook(strength : float)
 
@@ -29,9 +30,13 @@ func hit_dust(pos : Vector2) -> void:
 	
 	
 	
-func hit_particles() -> void: 
+func hit_particles(pos : Vector2, dir : Vector2, settings : HitParticleSettings ) -> void: 
+	var particles : HitParticles = HIT_PARTICLES.instantiate()
+	add_child(particles)
+	particles.global_position = pos
+	particles.start(dir, settings)
 	pass
-	
+
 
 func _camera_shake(strength : float = 1.0) -> void: 
 	camera_shook.emit(strength)
