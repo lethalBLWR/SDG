@@ -1,4 +1,5 @@
 @tool
+@icon("res://Assets/icons/moving_platform.svg")
 class_name MovingPlatform extends Node2D
 # A platform that travels to the end of its blue range box and back.
 # Only the "Platform" node moves. This root node marks the original position
