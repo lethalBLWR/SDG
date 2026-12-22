@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://brlouwgel7ygj" path="res://Assets/Sprites/health_bar_frame.png" id="1_kuyqn"]
 [ext_resource type="Script" uid="uid://dxpkjv658qxao" path="res://General/GlobalScripts/player_hud/player_hud.gd" id="1_ujrf5"]
+[ext_resource type="Script" uid="uid://bqjvj2pqeo7n2" path="res://General/GlobalScripts/VisualEffects/hit_particle_settings.gd" id="3_wv0y2"]
+[ext_resource type="Texture2D" uid="uid://d0b6p6oudx27w" path="res://Assets/Sprites/props_destructible.png" id="4_qhsw4"]
 
 [sub_resource type="Gradient" id="Gradient_ujrf5"]
 offsets = PackedFloat32Array(0)
@@ -22,6 +24,8 @@ gradient = SubResource("Gradient_ef7ai")
 [sub_resource type="GDScript" id="GDScript_3y06q"]
 script/source = "extends Button
 
+@export var particle_settings : HitParticleSettings
+
 func _ready() -> void:
 	pressed.connect(_on_pressed)
 	pass
@@ -29,8 +33,20 @@ func _ready() -> void:
 
 	
 func _on_pressed() -> void:
+	var pos : Vector2 = get_tree().get_first_node_in_group(\"Player\").global_position
+	VisualEffects.hit_particles(pos, Vector2(1,0), particle_settings)
 	VisualEffects.camera_shake()
 "
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xs11u"]
+atlas = ExtResource("4_qhsw4")
+region = Rect2(111, 6, 7, 11)
+
+[sub_resource type="Resource" id="Resource_ujrf5"]
+script = ExtResource("3_wv0y2")
+color = Color(1, 0, 0, 1)
+texture = SubResource("AtlasTexture_xs11u")
+metadata/_custom_type_script = "uid://bqjvj2pqeo7n2"
 
 [node name="PlayerHud" type="CanvasLayer" unique_id=107019414]
 script = ExtResource("1_ujrf5")
@@ -82,6 +98,7 @@ texture_progress = SubResource("GradientTexture2D_mh5l1")
 
 [node name="GameOver" type="Control" parent="." unique_id=1675102928]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
@@ -148,7 +165,8 @@ theme_override_font_sizes/font_size = 44
 text = "Quit to Title
 "
 
-[node name="Button" type="Button" parent="." unique_id=729165441]
+[node name="TestDust" type="Button" parent="." unique_id=729165441]
+z_index = 2
 offset_left = 1648.0
 offset_right = 1920.0
 offset_bottom = 127.0
@@ -156,7 +174,8 @@ theme_override_font_sizes/font_size = 56
 text = "Test Dust"
 script = SubResource("GDScript_3y06q")
 
-[node name="Button2" type="Button" parent="." unique_id=278882692]
+[node name="TestParticle" type="Button" parent="." unique_id=278882692]
+z_index = 2
 offset_left = 1562.0
 offset_top = 127.0
 offset_right = 1921.0
@@ -164,3 +183,4 @@ offset_bottom = 254.0
 theme_override_font_sizes/font_size = 56
 text = "Test Particles"
 script = SubResource("GDScript_3y06q")
+particle_settings = SubResource("Resource_ujrf5")
