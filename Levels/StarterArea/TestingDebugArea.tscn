@@ -1844,4 +1844,5 @@ position = Vector2(0, -192)
 shape = SubResource("RectangleShape2D_36mus")
 
 [node name="SpikeDummy" parent="." unique_id=828691773 instance=ExtResource("16_36mus")]
-position = Vector2(1123, 35)
+position = Vector2(1128, 89)
+scale = Vector2(2.505, 2.505)

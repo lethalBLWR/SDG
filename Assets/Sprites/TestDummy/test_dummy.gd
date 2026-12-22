@@ -5,13 +5,20 @@ class_name TestDummy extends Node2D
 
 # How long the stun stars stay after the last hit
 @export_range(0.1, 5.0, 0.1, "suffix:s") var stun_duration : float = 1.5
+@export_range(1.0, 20.0, 0.5) var wobble_speed : float = 6.0
+# How long the wobble lasts
+@export_range(0.1, 3.0, 0.1, "suffix:s") var wobble_duration : float = 0.5
+# How far it tilts at the start
+@export_range(1.0, 45.0, 1.0, "suffix:°") var wobble_angle : float = 12.0
+
+
 
 @onready var body_sprite: AnimatedSprite2D = $BodySprite
 @onready var hit_fx: AnimatedSprite2D = $HitFX
 @onready var stun_fx: AnimatedSprite2D = $StunFX
 @onready var stun_timer: Timer = $StunTimer
 @onready var damage_area: DamageArea = $DamageArea
-
+var wobble_tween : Tween
 
 func _ready() -> void:
 	# The effects only show up after a hit
@@ -28,6 +35,7 @@ func _ready() -> void:
 # Runs once for every hit
 func _on_damage_taken(attack_area : AttackArea) -> void:
 	print("Dummy hit for ", attack_area.damage)
+	wobble()
 	restart(body_sprite, "hit")
 	# Pick one of the two sparks so repeated hits don't look identical
 	restart(hit_fx, ["spark", "burst"].pick_random())
@@ -60,3 +68,17 @@ func _on_hit_fx_animation_finished() -> void:
 
 func _on_stun_fx_animation_finished() -> void:
 	stun_fx.visible = false
+
+# Starts the wobble, or restarts it if it's already running
+func wobble() -> void:
+	if wobble_tween:
+		wobble_tween.kill()
+	wobble_tween = create_tween()
+	# Calls _update_wobble every frame, counting from 0 up to wobble_duration
+	wobble_tween.tween_method(_update_wobble, 0.0, wobble_duration, wobble_duration)
+
+
+func _update_wobble(time : float) -> void:
+	# Goes from 1 to 0, so the swings shrink until it's upright again
+	var fade : float = 1.0 - time / wobble_duration
+	body_sprite.rotation_degrees = sin(time * wobble_speed * TAU) * wobble_angle * fade

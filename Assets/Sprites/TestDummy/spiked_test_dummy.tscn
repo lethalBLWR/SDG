@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ccmyx4fhpu28e"]
 
-[ext_resource type="Script" uid="uid://bp5uce1ooi7gf" path="res://Assets/Sprites/TestDummy/test_dummy.gd" id="1_kf7eg"]
+[ext_resource type="Script" uid="uid://cdvor50v18pdq" path="res://Assets/Sprites/TestDummy/spiked_test_dummy.gd" id="1_q4ttx"]
 [ext_resource type="Texture2D" uid="uid://d0b6p6oudx27w" path="res://Assets/Sprites/props_destructible.png" id="2_vc3b4"]
 [ext_resource type="Script" uid="uid://bixyq0yn2vc4j" path="res://General/HazardArea/hazard_area.gd" id="3_q4ttx"]
 [ext_resource type="Texture2D" uid="uid://c7vfv2hk1k27b" path="res://Assets/Sprites/TestDummy/HitFX/2/HitFX2.png" id="8_f2yje"]
@@ -74,7 +74,7 @@ region = Rect2(16, 52, 16, 11)
 size = Vector2(12, 18)
 
 [node name="SpikeDummy" type="Node2D" unique_id=828691773]
-script = ExtResource("1_kf7eg")
+script = ExtResource("1_q4ttx")
 
 [node name="BodySprite" type="Sprite2D" parent="." unique_id=432022117]
 unique_name_in_owner = true
