@@ -20,6 +20,7 @@ gravity = Vector3(0, 200, 0)
 alpha_curve = SubResource("CurveTexture_31j0q")
 
 [node name="HitParticles" type="GPUParticles2D" unique_id=356500155]
+z_index = 2
 emitting = false
 one_shot = true
 explosiveness = 0.91

@@ -25,9 +25,9 @@ signal destroyed
 
 @export_category("Particles")
 @export var emission_offset : Vector2 = Vector2.ZERO
-# I'll do particles later
-#@export var hit_particles : Array[HitParticleSettings]
-#@export var hit_particles : Array[HitParticleSettings]
+# Every entry in the list makes its own burst
+@export var hit_particles : Array[HitParticleSettings]
+@export var destroy_particles : Array[HitParticleSettings]
 
 @export_category("Audio")
 @export var hit_audio : AudioStream = preload("uid://cyeo6ro2lhcw6")
@@ -46,6 +46,10 @@ func _ready() -> void:
 		child_order_changed.connect(update_configuration_warnings)
 		update_configuration_warnings()
 		return 
+	# Broken earlier, so don't bring it back
+	if(SaveManager.persistent_data.get(unique_name(), "") == "broken"):
+		queue_free()
+		return
 	for c in get_children():
 		if(c is DamageArea): 
 			c.damage_taken.connect(_on_damage_taken)
@@ -53,7 +57,7 @@ func _ready() -> void:
 	pass
 	
 # Every hit counts as one, no matter how much damage the weapon does
-func _on_damage_taken(_attack_area : AttackArea) -> void:
+func _on_damage_taken(attack_area : AttackArea) -> void:
 	# Already broken and fading out, so ignore extra hits
 	if(hits_to_break <= 0):
 		return
@@ -61,20 +65,41 @@ func _on_damage_taken(_attack_area : AttackArea) -> void:
 	hits_to_break -= 1
 	
 	var pos : Vector2 = global_position + emission_offset
+	# Pieces fly away from whoever is attacking
+	var dir : Vector2 = Vector2.RIGHT
+	if(attack_area.global_position.x > global_position.x):
+		dir = Vector2.LEFT
 	
 	if(hits_to_break > 0):
 		Audio.play_spatial_sound(hit_audio, pos)
-		# hit particles go here later
+		_spawn_particles(hit_particles, pos, dir)
 	else:
 		Audio.play_spatial_sound(destroy_audio, pos)
-		# destroy particles go here later
+		_spawn_particles(destroy_particles, pos, dir)
 		clear_collision()
+		# Kept in the save file the next time the player uses a save point
+		SaveManager.persistent_data[unique_name()] = "broken"
 		destroyed.emit()
 		var tween : Tween = create_tween()
 		tween.tween_property(self, "modulate", Color(modulate, 0), 0.4)
 		await tween.finished
 		queue_free()
 	
+
+# Builds an ID like "uid://abc123/Walls/Breakable" from the level and where
+# this node sits in it, so the save file can tell breakables apart.
+# Renaming or re-parenting a breakable gives it a new ID
+func unique_name() -> String:
+	# Made by code instead of placed in a level
+	if(owner == null):
+		return str(get_path())
+	return ResourceUID.path_to_uid(owner.scene_file_path) + "/" + str(owner.get_path_to(self))
+
+
+func _spawn_particles(list : Array[HitParticleSettings], pos : Vector2, dir : Vector2) -> void:
+	for settings in list:
+		VisualEffects.hit_particles(pos, dir, settings)
+
 
 # Width and height of the whole thing, rounded to whole pixels
 func _get_art_size() -> Vector2:

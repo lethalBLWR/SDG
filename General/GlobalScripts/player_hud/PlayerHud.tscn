@@ -2,8 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://brlouwgel7ygj" path="res://Assets/Sprites/health_bar_frame.png" id="1_kuyqn"]
 [ext_resource type="Script" uid="uid://dxpkjv658qxao" path="res://General/GlobalScripts/player_hud/player_hud.gd" id="1_ujrf5"]
-[ext_resource type="Script" uid="uid://bqjvj2pqeo7n2" path="res://General/GlobalScripts/VisualEffects/hit_particle_settings.gd" id="3_wv0y2"]
-[ext_resource type="Texture2D" uid="uid://d0b6p6oudx27w" path="res://Assets/Sprites/props_destructible.png" id="4_qhsw4"]
+[ext_resource type="Resource" uid="uid://duygclavuhavb" path="res://General/GlobalScripts/HitParticleSettings/hit_wood_large.tres" id="3_ef7ai"]
 
 [sub_resource type="Gradient" id="Gradient_ujrf5"]
 offsets = PackedFloat32Array(0)
@@ -37,16 +36,6 @@ func _on_pressed() -> void:
 	VisualEffects.hit_particles(pos, Vector2(1,0), particle_settings)
 	VisualEffects.camera_shake()
 "
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xs11u"]
-atlas = ExtResource("4_qhsw4")
-region = Rect2(111, 6, 7, 11)
-
-[sub_resource type="Resource" id="Resource_ujrf5"]
-script = ExtResource("3_wv0y2")
-color = Color(1, 0, 0, 1)
-texture = SubResource("AtlasTexture_xs11u")
-metadata/_custom_type_script = "uid://bqjvj2pqeo7n2"
 
 [node name="PlayerHud" type="CanvasLayer" unique_id=107019414]
 script = ExtResource("1_ujrf5")
@@ -183,4 +172,4 @@ offset_bottom = 254.0
 theme_override_font_sizes/font_size = 56
 text = "Test Particles"
 script = SubResource("GDScript_3y06q")
-particle_settings = SubResource("Resource_ujrf5")
+particle_settings = ExtResource("3_ef7ai")

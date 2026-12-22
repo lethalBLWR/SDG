@@ -38,5 +38,5 @@ func hit_particles(pos : Vector2, dir : Vector2, settings : HitParticleSettings 
 	pass
 
 
-func _camera_shake(strength : float = 1.0) -> void: 
+func camera_shake(strength : float = 1.0) -> void: 
 	camera_shook.emit(strength)
