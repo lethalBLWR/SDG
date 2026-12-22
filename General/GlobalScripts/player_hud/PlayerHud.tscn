@@ -26,14 +26,10 @@ func _ready() -> void:
 	pressed.connect(_on_pressed)
 	pass
 	
-	
-func _process(delta: float) -> void:
-	
-	pass
+
 	
 func _on_pressed() -> void:
-	var player : Node2D = get_tree.get_first_node_in_group(\"Player\")
-	VisualEffects.jump_dust(player.global_position)
+	VisualEffects.camera_shake()
 "
 
 [node name="PlayerHud" type="CanvasLayer" unique_id=107019414]

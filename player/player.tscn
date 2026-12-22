@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://c2bq550gdqiwd" path="res://player/states/take_damage.gd" id="9_wodsf"]
 [ext_resource type="Script" uid="uid://cfeabu5rvxdmo" path="res://player/states/death.gd" id="10_tqiix"]
 [ext_resource type="Script" uid="uid://vu4k4yb0yeny" path="res://General/AttackArea/attack_area.gd" id="11_2ieo8"]
+[ext_resource type="Script" uid="uid://cfnosfk00gxk4" path="res://player/scripts/player_camera.gd" id="13_e7oew"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="14_kb6p2"]
 [ext_resource type="AudioStream" uid="uid://bmsu8og5ucjli" path="res://audio/ui_audio/aargh.wav" id="16_32hag"]
 
@@ -262,6 +263,7 @@ visible = false
 position = Vector2(-2, 0)
 zoom = Vector2(1.705, 1.705)
 position_smoothing_speed = 0.0
+script = ExtResource("13_e7oew")
 
 [node name="DebugTimer" type="Timer" parent="." unique_id=266277771]
 unique_name_in_owner = true

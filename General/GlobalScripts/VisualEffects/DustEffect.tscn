@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://c0585spiwlp3l"]
+
+[ext_resource type="Texture2D" uid="uid://c38d7o37lih5e" path="res://Assets/Sprites/dust_effects.png" id="1_yayja"]
+[ext_resource type="Script" uid="uid://ck18dyr863jrk" path="res://General/GlobalScripts/VisualEffects/dust_effect.gd" id="2_hp62t"]
+
+[sub_resource type="Animation" id="Animation_d8nsd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+
+[sub_resource type="Animation" id="Animation_nhqff"]
+resource_name = "hit"
+length = 0.40499999999999997
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [16, 16, 17, 18, 19, 20, 21, 22]
+}
+
+[sub_resource type="Animation" id="Animation_eqnpk"]
+resource_name = "jump"
+length = 0.45
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.354, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_pfl3a"]
+resource_name = "land"
+length = 0.40099999999999997
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.050760273, 0.10076026, 0.15, 0.20076028, 0.2507603, 0.3, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 8, 9, 10, 11, 12, 13, 14]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3ntdt"]
+_data = {
+&"RESET": SubResource("Animation_d8nsd"),
+&"hit": SubResource("Animation_nhqff"),
+&"jump": SubResource("Animation_eqnpk"),
+&"land": SubResource("Animation_pfl3a")
+}
+
+[node name="DustEffect" type="Sprite2D" unique_id=909355222]
+z_index = 2
+texture = ExtResource("1_yayja")
+hframes = 8
+vframes = 3
+frame = 8
+script = ExtResource("2_hp62t")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=793001523]
+libraries/ = SubResource("AnimationLibrary_3ntdt")
