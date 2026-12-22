@@ -1,0 +1,39 @@
+class_name PlayerStateDeath extends PlayerState
+
+const DEATH_AUDIO = preload("res://audio/ui_audio/death.wav")
+
+
+#what happens when the state is initialized?
+func init() -> void:
+	pass
+	
+#what happens when we enter this state?
+func enter() -> void:
+	#Play animation
+	player.animation_player.play("death")
+	Audio.play_spatial_sound(DEATH_AUDIO, player.global_position)
+	Audio.play_music(null)
+	
+	await player.animation_player.animation_finished
+	PlayerHud.show_game_over()
+	
+	
+#what happens when we exit this state?
+func exit() -> void:
+	pass
+	
+#what happens when an input is pressed?
+func handle_input(_event : InputEvent) -> PlayerState:
+	
+	return null
+	
+#what happens each process tick of this state?
+func process(_delta: float) -> PlayerState:
+	return null 
+	
+	
+#what happens each physics_process tick of this state?
+func physics_process(_delta: float) -> PlayerState:
+	player.velocity.x = 0
+	return null
+	

@@ -17,7 +17,8 @@ var wobble_tween : Tween
 @onready var hit_fx: AnimatedSprite2D = $HitFX
 @onready var stun_timer: Timer = $StunTimer
 @onready var damage_area: DamageArea = $DamageArea
-
+# 1 = first swing goes right, -1 = first swing goes left
+var wobble_direction : float = 1.0
 
 func _ready() -> void:
 	# The effects only show up after a hit
@@ -34,6 +35,10 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 	restart(hit_fx, ["spark", "burst"].pick_random())
 	# Starting a running timer resets it, so each hit extends the stun
 	stun_timer.start(stun_duration)
+	if attack_area.global_position.x < body_sprite.global_position.x:
+		wobble_direction = 1.0
+	else:
+		wobble_direction = -1.0
 	wobble()
 
 # Shows the sprite and plays the animation from its first frame.
@@ -58,4 +63,4 @@ func wobble() -> void:
 func _update_wobble(time : float) -> void:
 	# Goes from 1 to 0, so the swings shrink until it's upright again
 	var fade : float = 1.0 - time / wobble_duration
-	body_sprite.rotation_degrees = sin(time * wobble_speed * TAU) * wobble_angle * fade
+	body_sprite.rotation_degrees = sin(time * wobble_speed * TAU) * wobble_angle * fade * wobble_direction

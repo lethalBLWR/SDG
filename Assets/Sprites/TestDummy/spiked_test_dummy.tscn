@@ -75,6 +75,8 @@ size = Vector2(12, 18)
 
 [node name="SpikeDummy" type="Node2D" unique_id=828691773]
 script = ExtResource("1_q4ttx")
+wobble_speed = 10.5
+wobble_angle = 45.0
 
 [node name="BodySprite" type="Sprite2D" parent="." unique_id=432022117]
 unique_name_in_owner = true
@@ -86,10 +88,13 @@ unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("3_q4ttx")
+damage = 5.0
+hitbox_size = Vector2(12, 18)
+hitbox_offset = Vector2(0, -7)
 metadata/_custom_type_script = "uid://bixyq0yn2vc4j"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BodySprite/HazardArea" unique_id=2053545222]
-position = Vector2(0, -6.999996)
+position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_e7oew")
 debug_color = Color(0.6, 0, 0.009999848, 0.2509804)
 

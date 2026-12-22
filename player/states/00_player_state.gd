@@ -15,6 +15,7 @@ var next_state : PlayerState
 @onready var ground: PlayerStateGround = %Ground
 @onready var attack: PlayerStateAttack = %Attack
 @onready var take_damage : PlayerStateTakeDamage = %TakeDamage
+@onready var death : PlayerStateDeath = %Death
 
 
 #endregion
@@ -22,6 +23,10 @@ var next_state : PlayerState
 #what happens when the state is initialized?
 func init() -> void:
 	pass
+	
+# Can the player switch into this state right now? States can override this
+func can_enter() -> bool:
+	return true
 	
 #what happens when we enter this state?
 func enter() -> void:

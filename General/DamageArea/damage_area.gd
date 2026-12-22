@@ -3,21 +3,31 @@ class_name DamageArea extends Area2D
 
 signal damage_taken(attack_area)
 @export var audio : AudioStream
+# True for a short time after a hit, so nothing can hit twice in a row
+var _invulnerable : bool = false
 
 
 	
 	
 	
 func take_damage(attack_area : AttackArea) -> void: 
+	if(_invulnerable):
+		return
 	damage_taken.emit(attack_area)
 	if(audio):
 		Audio.play_spatial_sound(audio,global_position)
 	pass
 
 func make_invulnerable(duration : float = 1.0) -> void:
-	process_mode = Node.PROCESS_MODE_DISABLED
+	_invulnerable = true
+	# Hits arrive in the middle of a physics step, so wait until it ends
+	# before turning the area off
+	set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
 	get_tree().create_timer(duration).timeout.connect(_end_invulnerable)
 
 
 func _end_invulnerable() -> void:
+	_invulnerable = false
+	# Turning the area back on makes hazards notice it again, so standing
+	# in spikes keeps hurting
 	process_mode = Node.PROCESS_MODE_INHERIT

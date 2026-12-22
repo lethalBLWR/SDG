@@ -4,6 +4,8 @@ class_name PlayerStateTakeDamage extends PlayerState
 #region // export variables
 @export var move_speed : float = 100
 @export var invulnerable_duration : float = 0.5
+# How long the player gets pushed back and can't act
+@export_range(0.05, 1.0, 0.05, "suffix:s") var knockback_duration : float = 0.2
 var time : float = 1.0
 var dir : float = 1.0
 @onready var damage_area: DamageArea = %DamageArea
@@ -25,7 +27,7 @@ func init() -> void:
 func enter() -> void:
 	#Play animation
 	player.animation_player.play( "take_damage" )
-	time = player.animation_player.current_animation_length
+	time = knockback_duration
 	damage_area.make_invulnerable(invulnerable_duration)
 	hurt_audio.play()
 	pass
@@ -45,6 +47,8 @@ func handle_input(_event : InputEvent) -> PlayerState:
 func process(_delta: float) -> PlayerState:
 	time -= _delta
 	if(time <= 0):
+		if(player.hp < 0):
+			return death
 		return idle 
 	return null
 	
@@ -55,7 +59,8 @@ func physics_process(_delta: float) -> PlayerState:
 	return null
 
 func _on_damage_taken(attack_area : AttackArea) -> void:
-	
+	if(player.current_state == death): 
+		return 
 	player.change_state(self)
 	# Direction goes left
 	if(attack_area.global_position.x < player.global_position.x):

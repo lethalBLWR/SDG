@@ -66,3 +66,66 @@ rounded = true
 nine_patch_stretch = true
 texture_under = SubResource("GradientTexture2D_y7xip")
 texture_progress = SubResource("GradientTexture2D_mh5l1")
+
+[node name="GameOver" type="Control" parent="." unique_id=1675102928]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 576.0
+offset_bottom = 373.0
+
+[node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=85764239]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8980392)
+
+[node name="Label" type="Label" parent="GameOver" unique_id=1623709292]
+unique_name_in_owner = true
+modulate = Color(0.44035318, 6.557815e-07, 4.813075e-08, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.5
+offset_top = -7.5
+offset_right = 38.5
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Game Over"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GameOver" unique_id=722495953]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 41.5
+offset_right = 152.0
+offset_bottom = 69.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadButton" type="Button" parent="GameOver/HBoxContainer" unique_id=1527871580]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Load Last Save
+"
+
+[node name="QuitButton" type="Button" parent="GameOver/HBoxContainer" unique_id=1336081443]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Quit to Title
+"

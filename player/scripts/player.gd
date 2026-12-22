@@ -272,6 +272,9 @@ func change_state( new_state : PlayerState) -> void:
 		return
 	elif new_state == current_state:
 		return
+	# The new state can refuse, like an attack that is still on cooldown
+	elif !new_state.can_enter():
+		return
 	# 
 	# This is the one that will be running all of the states
 	# If in this state, use the exit function of that state 
@@ -338,6 +341,8 @@ func _on_player_healed(heal_amount : float) -> void:
 	pass
 	
 func _on_damage_taken(attack_area : AttackArea) -> void:
+	if(current_state == PlayerStateDeath):
+		return
 	hp -= attack_area.damage
 	damage_taken.emit()
 

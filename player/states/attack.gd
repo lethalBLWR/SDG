@@ -8,6 +8,9 @@ const AUDIO_ATTACK = preload("res://audio/ui_audio/whoosh_sword.wav")
 
 var timer : float = 0
 var combo : int = 0
+# Time left in the current swing. Keeps counting after a jump cancels the
+# swing, so jumping can't be used to attack faster
+var cooldown : float = 0
 
 @onready var attack_sprite_2d: Sprite2D = %AttackSprite2D
 
@@ -17,6 +20,15 @@ var combo : int = 0
 func init() -> void:
 	attack_sprite_2d.visible = false 
 	pass
+	
+# Godot's own _process, not the state's process(), because this has to run
+# while the player is in other states too
+func _process(delta: float) -> void:
+	cooldown = maxf(cooldown - delta, 0)
+
+
+func can_enter() -> bool:
+	return cooldown <= 0
 	
 #what happens when we enter this state?
 func enter() -> void:
@@ -77,6 +89,7 @@ func do_attack() -> void:
 		anim_name = "attack_2"
 	attack_sprite_2d.visible = true
 	player.animation_player.play(anim_name)
+	cooldown = player.animation_player.current_animation_length
 	
 	#Activate attack area + activate audio
 	player.attack_area.activate()
@@ -89,6 +102,8 @@ func _end_attack() -> void:
 		combo = wrapi(combo + 1, 0, 2)
 		do_attack()
 	else: 
+		# The swing finished on its own, so the next one can start right away
+		cooldown = 0
 		if(player.is_on_floor()): 
 			next_state = idle
 		else:
