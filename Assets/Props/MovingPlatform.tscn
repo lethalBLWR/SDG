@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cm4lhqd0pdr1w"]
+
+[ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/forgotten_forest_example_tileset.png" id="1_tiles"]
+[ext_resource type="Script" uid="uid://tox6ih6hx02t" path="res://Assets/Props/moving_platform.gd" id="2_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plank"]
+atlas = ExtResource("1_tiles")
+region = Rect2(512, 192, 128, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_platform"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plank")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(126, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rider"]
+size = Vector2(120, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_range"]
+size = Vector2(426, 14)
+
+[node name="MovingPlatformExample" type="Node2D"]
+script = ExtResource("2_script")
+
+[node name="RangeArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea"]
+position = Vector2(150, 0)
+shape = SubResource("RectangleShape2D_range")
+debug_color = Color(0.2, 0.5, 1, 0.3)
+
+[node name="Platform" type="AnimatableBody2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Platform"]
+position = Vector2(0, 1)
+sprite_frames = SubResource("SpriteFrames_platform")
+animation = &"move"
+autoplay = "move"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("RectangleShape2D_platform")
+one_way_collision = true
+
+[node name="RiderArea" type="Area2D" parent="Platform"]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform/RiderArea"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_rider")
+debug_color = Color(0.3, 0.9, 0.3, 0.3)
