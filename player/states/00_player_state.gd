@@ -14,6 +14,7 @@ var next_state : PlayerState
 @onready var post_fall: PlayerStatePostFall = %PostFall
 @onready var ground: PlayerStateGround = %Ground
 @onready var attack: PlayerStateAttack = %Attack
+@onready var take_damage : PlayerStateTakeDamage = %TakeDamage
 
 
 #endregion

@@ -1,4 +1,4 @@
-@icon("res://Assets/icons/test_dummy.svg")
+@icon("res://Assets/icons/spiked_test_dummy.svg")
 class_name TestDummy extends Node2D
 # A practice target. It never dies, it only reacts to being hit:
 # recoil animation + hit spark, then stun stars until the stun ends

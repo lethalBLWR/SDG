@@ -12,7 +12,10 @@
 [ext_resource type="Script" uid="uid://bylfy2x7753nr" path="res://player/scripts/input_hints.gd" id="9_8t03j"]
 [ext_resource type="Texture2D" uid="uid://dibpo7ccpuelh" path="res://Assets/Sprites/hero_sword_attack.png" id="9_ebec5"]
 [ext_resource type="Texture2D" uid="uid://bx8wv4r20m32f" path="res://Assets/icons/input_icons.png" id="9_hg6s5"]
+[ext_resource type="Script" uid="uid://c2bq550gdqiwd" path="res://player/states/take_damage.gd" id="9_wodsf"]
 [ext_resource type="Script" uid="uid://vu4k4yb0yeny" path="res://General/AttackArea/attack_area.gd" id="11_2ieo8"]
+[ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="14_kb6p2"]
+[ext_resource type="AudioStream" uid="uid://bmsu8og5ucjli" path="res://audio/ui_audio/aargh.wav" id="16_32hag"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -134,6 +137,10 @@ tracks/1/keys = {
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
 }
 
+[sub_resource type="Animation" id="Animation_tqiix"]
+resource_name = "take_damage"
+length = 0.009999999999999998
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_boad6"]
 _data = {
 &"Idle": SubResource("Animation_g6k8r"),
@@ -142,7 +149,8 @@ _data = {
 &"PostFall": SubResource("Animation_rgyib"),
 &"RESET": SubResource("Animation_boad6"),
 &"Run": SubResource("Animation_8t03j"),
-&"attack": SubResource("Animation_yllr7")
+&"attack": SubResource("Animation_yllr7"),
+&"take_damage": SubResource("Animation_tqiix")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6k8r"]
@@ -188,6 +196,10 @@ script = ExtResource("7_rgyib")
 [node name="Attack" type="Node" parent="States" unique_id=190301639]
 unique_name_in_owner = true
 script = ExtResource("8_yllr7")
+
+[node name="TakeDamage" type="Node" parent="States" unique_id=1644772072]
+unique_name_in_owner = true
+script = ExtResource("9_wodsf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=607454010]
 position = Vector2(3.000002, -62.000004)
@@ -266,3 +278,18 @@ metadata/_custom_type_script = "uid://vu4k4yb0yeny"
 position = Vector2(46.5, -59)
 shape = SubResource("RectangleShape2D_ebec5")
 debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=563763454]
+unique_name_in_owner = true
+collision_layer = 16
+script = ExtResource("14_kb6p2")
+metadata/_custom_type_script = "uid://eoeuaqth3pva"
+
+[node name="DAStand" type="CollisionShape2D" parent="DamageArea" unique_id=435343883]
+unique_name_in_owner = true
+position = Vector2(-1, -59)
+shape = SubResource("CapsuleShape2D_g6k8r")
+
+[node name="HurtAudio" type="AudioStreamPlayer2D" parent="." unique_id=1836026623]
+unique_name_in_owner = true
+stream = ExtResource("16_32hag")

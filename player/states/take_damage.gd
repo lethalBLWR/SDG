@@ -1,0 +1,65 @@
+class_name PlayerStateTakeDamage extends PlayerState
+
+
+#region // export variables
+@export var move_speed : float = 100
+@export var invulnerable_duration : float = 0.5
+var time : float = 1.0
+var dir : float = 1.0
+@onready var damage_area: DamageArea = %DamageArea
+@onready var hurt_audio: AudioStreamPlayer2D = %HurtAudio
+
+
+
+#endregion
+
+
+
+
+#what happens when the state is initialized?
+func init() -> void:
+	damage_area.damage_taken.connect(_on_damage_taken)
+	pass
+	
+#what happens when we enter this state?
+func enter() -> void:
+	#Play animation
+	player.animation_player.play( "take_damage" )
+	time = player.animation_player.current_animation_length
+	damage_area.make_invulnerable(invulnerable_duration)
+	hurt_audio.play()
+	pass
+	
+#what happens when we exit this state?
+func exit() -> void:
+	pass
+	
+#what happens when an input is pressed?
+func handle_input(_event : InputEvent) -> PlayerState:
+	
+		return null
+	
+
+	
+#what happens each process tick of this state?
+func process(_delta: float) -> PlayerState:
+	time -= _delta
+	if(time <= 0):
+		return idle 
+	return null
+	
+	
+#what happens each physics_process tick of this state?
+func physics_process(_delta: float) -> PlayerState:
+	player.velocity.x = move_speed * dir
+	return null
+
+func _on_damage_taken(attack_area : AttackArea) -> void:
+	
+	player.change_state(self)
+	# Direction goes left
+	if(attack_area.global_position.x < player.global_position.x):
+		dir = 1.0
+	else: 
+		dir = -1.0
+	pass

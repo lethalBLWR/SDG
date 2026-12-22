@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cm4lhqd0pdr1w" path="res://Assets/Props/MovingPlatform.tscn" id="13_pfyh6"]
 [ext_resource type="Script" uid="uid://r4a8bt717uql" path="res://General/Breakables/breakable.gd" id="14_6kd6y"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="15_asp72"]
+[ext_resource type="PackedScene" uid="uid://ccmyx4fhpu28e" path="res://Assets/Sprites/TestDummy/spiked_test_dummy.tscn" id="16_36mus"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5gqs2"]
 texture = ExtResource("3_pfyh6")
@@ -1841,3 +1842,6 @@ script = ExtResource("15_asp72")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Breakable/DamageArea" unique_id=1414553725]
 position = Vector2(0, -192)
 shape = SubResource("RectangleShape2D_36mus")
+
+[node name="SpikeDummy" parent="." unique_id=828691773 instance=ExtResource("16_36mus")]
+position = Vector2(1123, 35)

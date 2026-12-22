@@ -18,6 +18,17 @@ class_name Player extends CharacterBody2D
 # Height 118 pixels
 
 # Tiles are roughly 28 pixels
+#region / signals
+
+
+signal damage_taken
+
+
+
+
+
+
+#endregion
 
 #region / on-ready variables
 # $Sprite is the relative path of the character's sprite 2D
@@ -43,6 +54,8 @@ class_name Player extends CharacterBody2D
 @onready var one_way_platform_shape_cast: ShapeCast2D = $OneWayPlatformShapeCast
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var attack_area: AttackArea = $AttackArea
+@onready var da_stand: CollisionShape2D = %DAStand
+
 
 #endregion
 # Added random comment
@@ -77,6 +90,7 @@ class_name Player extends CharacterBody2D
 @export var wall_jump : bool = false  
 @export var pocket_anchor : bool = false
 @export var double_jump : bool = false
+@onready var damage_area: DamageArea = %DamageArea
 
 #endregion
 
@@ -142,7 +156,7 @@ func _ready() -> void:
 	# function that allows for the one way platform to collide with players
 	drop_timer.timeout.connect(_on_timer_timeout)
 	debug_timer.timeout.connect(_on_debug_timer_timeout)
-	
+	hp = max_hp
 	
 	# Creates the player's states
 	initialize_states()
@@ -151,6 +165,7 @@ func _ready() -> void:
 	self.call_deferred("reparent", get_tree().root)
 	Messages.player_healed.connect(_on_player_healed) 
 	Messages.back_to_title_screen.connect(queue_free)
+	damage_area.damage_taken.connect(_on_damage_taken)
 	hp = max_hp  
 	pass
 	
@@ -322,3 +337,8 @@ func _on_player_healed(heal_amount : float) -> void:
 	hp += heal_amount 
 	pass
 	
+func _on_damage_taken(attack_area : AttackArea) -> void:
+	hp -= attack_area.damage
+	damage_taken.emit()
+
+	pass
