@@ -162,6 +162,10 @@ func _ready() -> void:
 	initialize_states()
 	
 	
+	# After a scene change, the new level is added after the player and gets
+	# drawn on top of them. A higher z_index keeps the player in front.
+	# level_1 already sets this to 1, but the other levels leave it at 0
+	z_index = 1
 	self.call_deferred("reparent", get_tree().root)
 	Messages.player_healed.connect(_on_player_healed) 
 	Messages.back_to_title_screen.connect(queue_free)

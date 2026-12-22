@@ -19,6 +19,23 @@ colors = PackedColorArray(0.65, 0.08449999, 0.08449999, 1, 0.97597647, 0.3930211
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_mh5l1"]
 gradient = SubResource("Gradient_ef7ai")
 
+[sub_resource type="GDScript" id="GDScript_3y06q"]
+script/source = "extends Button
+
+func _ready() -> void:
+	pressed.connect(_on_pressed)
+	pass
+	
+	
+func _process(delta: float) -> void:
+	
+	pass
+	
+func _on_pressed() -> void:
+	var player : Node2D = get_tree.get_first_node_in_group(\"Player\")
+	VisualEffects.jump_dust(player.global_position)
+"
+
 [node name="PlayerHud" type="CanvasLayer" unique_id=107019414]
 script = ExtResource("1_ujrf5")
 
@@ -134,3 +151,11 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 44
 text = "Quit to Title
 "
+
+[node name="Button" type="Button" parent="." unique_id=729165441]
+offset_left = 1648.0
+offset_right = 1920.0
+offset_bottom = 127.0
+theme_override_font_sizes/font_size = 56
+text = "Test Dust"
+script = SubResource("GDScript_3y06q")
