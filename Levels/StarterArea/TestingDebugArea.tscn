@@ -1531,7 +1531,7 @@ position = Vector2(7504, 96)
 [node name="Platforms" type="TileMapLayer" parent="." unique_id=833765966]
 modulate = Color(1, 0.90999997, 0.90999997, 1)
 position = Vector2(-10464, 544)
-tile_map_data = PackedByteArray("AAB7AeX/AAAQAAYAAAB8AeX/AAARAAYAAAB9AeX/AAASAAYAAAB+AeX/AAATAAYAAAB7AeL/AAAQAAYAAAB8AeL/AAARAAYAAAB9AeL/AAASAAYAAAB+AeL/AAATAAYAAAByAe3/AAAQAAYAAABzAe3/AAARAAYAAAB0Ae3/AAASAAYAAAB1Ae3/AAATAAYAAAA=")
+tile_map_data = PackedByteArray("AAByAe3/AAAQAAYAAABzAe3/AAARAAYAAAB0Ae3/AAASAAYAAAB1Ae3/AAATAAYAAAB5AeX/AAAQAAYAAAB6AeX/AAARAAYAAAB7AeX/AAASAAYAAAB8AeX/AAATAAYAAAB/AeH/AAAQAAYAAACAAeH/AAARAAYAAACBAeH/AAASAAYAAACCAeH/AAATAAYAAAA=")
 tile_set = ExtResource("1_rd5g1")
 collision_visibility_mode = 1
 
@@ -1807,7 +1807,7 @@ rotation = 1.5816625
 height = 134.0
 
 [node name="Switch" parent="DoorU" unique_id=1463524561 instance=ExtResource("10_yn11i")]
-position = Vector2(144.89946, 1738.5283)
+position = Vector2(141.89964, 1738.5609)
 rotation = -0.013198342
 
 [node name="TestDummy" parent="." unique_id=358517266 instance=ExtResource("11_gmi1s")]
@@ -1820,10 +1820,10 @@ travel_distance = 1472.0
 speed = 201.0
 
 [node name="Breakable" type="Node2D" parent="." unique_id=1335054858]
-position = Vector2(738, 31)
+position = Vector2(673, 31)
 script = ExtResource("14_6kd6y")
 texture = SubResource("AtlasTexture_un8pd")
-tile_count = Vector2(0, 0)
+tile_count = Vector2(0.1, 0.1)
 metadata/_custom_type_script = "uid://r4a8bt717uql"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Breakable" unique_id=1970152919]
