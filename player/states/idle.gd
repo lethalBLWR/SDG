@@ -8,6 +8,7 @@ func init() -> void:
 func enter() -> void:
 	#Play animation
 	player.animation_player.play( "Idle" )
+	player.jump_count = 0
 	
 #what happens when we exit this state?
 func exit() -> void:

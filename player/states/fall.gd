@@ -5,6 +5,7 @@ class_name PlayerStateFall extends PlayerState
 @export var jump_buffer_time : float = 0.125
 @export var peak_fall_speed : float = 0.0
 @export_range(0.5, 0.99, 0.01) var post_fall_threshold : float = 0.9
+@onready var land_audio: AudioStreamPlayer2D = %LandAudio
 
 var coyote_timer : float = 0
 var buffer_timer : float = 0
@@ -25,6 +26,10 @@ func enter() -> void:
 	player.animation_player.pause()
 	player.gravity_multiplier = fall_gravity_multiplier
 	# No coyote time after a jump or an air attack, otherwise the player could jump in mid-air
+	if(player.jump_count == 0):
+		player.jump_count = 1
+	
+	
 	if (player.previous_state == jump || player.previous_state == attack):
 		coyote_timer = 0
 	else:
@@ -48,7 +53,10 @@ func handle_input(_event : InputEvent) -> PlayerState:
 	
 	if _event.is_action_pressed("jump"):
 		if coyote_timer > 0:
+			player.jump_count = 0
 			return jump 
+		elif(player.jump_count <= 1 && player.double_jump):
+			return jump
 		else:
 			buffer_timer = jump_buffer_time
 	return next_state
@@ -66,6 +74,9 @@ func process(_delta: float) -> PlayerState:
 func physics_process(_delta: float) -> PlayerState:
 	if player.is_on_floor():
 		VisualEffects.land_dust(player.global_position)
+		land_audio.play()
+		
+		
 		if buffer_timer > 0:
 			return jump
 		return idle

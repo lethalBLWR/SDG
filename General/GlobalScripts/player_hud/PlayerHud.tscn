@@ -37,6 +37,22 @@ func _on_pressed() -> void:
 	VisualEffects.camera_shake()
 "
 
+[sub_resource type="GDScript" id="GDScript_x7c3f"]
+script/source = "extends Button
+
+@export var particle_settings : HitParticleSettings
+
+func _ready() -> void:
+	pressed.connect(_on_pressed)
+	pass
+	
+
+	
+func _on_pressed() -> void: 
+	var player : Player = get_tree().get_first_node_in_group(\"Player\")
+	player.double_jump = !player.double_jump
+"
+
 [node name="PlayerHud" type="CanvasLayer" unique_id=107019414]
 script = ExtResource("1_ujrf5")
 
@@ -165,11 +181,20 @@ script = SubResource("GDScript_3y06q")
 
 [node name="TestParticle" type="Button" parent="." unique_id=278882692]
 z_index = 2
-offset_left = 1562.0
-offset_top = 127.0
-offset_right = 1921.0
-offset_bottom = 254.0
+offset_left = 1557.0
+offset_top = 152.0
+offset_right = 1916.0
+offset_bottom = 279.0
 theme_override_font_sizes/font_size = 56
 text = "Test Particles"
 script = SubResource("GDScript_3y06q")
 particle_settings = ExtResource("3_ef7ai")
+
+[node name="ToggleDoubleJump" type="Button" parent="." unique_id=925381855]
+offset_left = 1394.0
+offset_top = 299.0
+offset_right = 1911.0
+offset_bottom = 368.0
+theme_override_font_sizes/font_size = 56
+text = "Toggle Double Jump"
+script = SubResource("GDScript_x7c3f")

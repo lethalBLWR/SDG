@@ -1,5 +1,6 @@
 class_name PlayerStateJump extends PlayerState
 
+@onready var jump_audio: AudioStreamPlayer2D = %JumpAudio
 
 #what happens when the state is initialized?
 func init() -> void:
@@ -7,12 +8,17 @@ func init() -> void:
 	
 #what happens when we enter this state?
 func enter() -> void:
+	if(player.is_on_floor()):
+		VisualEffects.hit_dust(player.global_position)
 	VisualEffects.jump_dust(player.global_position)
 	player.animation_player.play( "Jump" )
 	player.animation_player.pause()
 
-	player.velocity.y = -player.jump_velocity * 1.1
-
+	#player.velocity.y = -player.jump_velocity * 1.1
+	#jump_audio.play()
+	do_jump()
+	
+	
 	# Buffered jump (pressed while falling) but the button was already
 	# released: short hop, same as letting go of jump early
 	if player.previous_state is PlayerStateFall && !Input.is_action_pressed("jump"):
@@ -57,6 +63,22 @@ func set_jump_frame() -> void:
 	var frame : float = remap(player.velocity.y, takeoff_velocity, 0.0, 0.0, 1.0)
 	frame = clampf(frame, 0.0, 1.0)
 	player.animation_player.seek(frame, true)
+	
+	
+	
+
 	pass
+
+
+func do_jump() -> void:
+	
+	if (player.jump_count > 0):
+		if(player.double_jump == false):
+			return
+		elif(player.jump_count > 1):
+			return 
+	player.jump_count += 1
+	player.velocity.y = -player.jump_velocity * 1.1
+	jump_audio.play()
 	
 	

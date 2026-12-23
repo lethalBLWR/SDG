@@ -19,6 +19,8 @@
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="14_kb6p2"]
 [ext_resource type="AudioStream" uid="uid://bmsu8og5ucjli" path="res://audio/ui_audio/aargh.wav" id="16_32hag"]
 [ext_resource type="Script" uid="uid://cskkrdgkavuh8" path="res://player/scripts/respawn_tracker.gd" id="17_respawn"]
+[ext_resource type="AudioStream" uid="uid://dhhhcnl7qvjo5" path="res://audio/ui_audio/jump.wav" id="20_x7c3f"]
+[ext_resource type="AudioStream" uid="uid://bmamhi5ymt182" path="res://audio/ui_audio/land.wav" id="21_bjvpn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -146,7 +148,7 @@ step = 0.5
 
 [sub_resource type="Animation" id="Animation_tqiix"]
 resource_name = "take_damage"
-length = 0.009999999999999998
+length = 0.00999999999999999
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_boad6"]
 _data = {
@@ -174,6 +176,7 @@ script = ExtResource("1_oul6g")
 move_speed = 300.0
 max_fall_velocity = 500.0
 fall_ease_power = 1.0
+double_jump = true
 
 [node name="States" type="Node" parent="." unique_id=902293031]
 
@@ -303,10 +306,23 @@ unique_name_in_owner = true
 position = Vector2(-1, -59)
 shape = SubResource("CapsuleShape2D_g6k8r")
 
-[node name="HurtAudio" type="AudioStreamPlayer2D" parent="." unique_id=1836026623]
-unique_name_in_owner = true
-stream = ExtResource("16_32hag")
-
-[node name="RespawnTracker" type="Node" parent="."]
+[node name="RespawnTracker" type="Node" parent="." unique_id=970843225]
 unique_name_in_owner = true
 script = ExtResource("17_respawn")
+
+[node name="AudioStreams" type="Node2D" parent="." unique_id=1125298781]
+
+[node name="HurtAudio" type="AudioStreamPlayer2D" parent="AudioStreams" unique_id=1836026623]
+unique_name_in_owner = true
+stream = ExtResource("16_32hag")
+bus = &"SFX"
+
+[node name="JumpAudio" type="AudioStreamPlayer2D" parent="AudioStreams" unique_id=98989252]
+unique_name_in_owner = true
+stream = ExtResource("20_x7c3f")
+bus = &"SFX"
+
+[node name="LandAudio" type="AudioStreamPlayer2D" parent="AudioStreams" unique_id=577669318]
+unique_name_in_owner = true
+stream = ExtResource("21_bjvpn")
+bus = &"SFX"
