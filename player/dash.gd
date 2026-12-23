@@ -9,6 +9,8 @@ const DASH_AUDIO = preload("uid://cc546ym8aah2l")
 var dir : float = 1.0
 var time : float = 0.0
 var effect_time : float = 0.0
+# Rewind was pressed mid-dash, so do it as soon as the dash ends
+var rewind_queued : bool = false
 
 #what happens when the state is initialized?
 func init() -> void:
@@ -20,6 +22,7 @@ func enter() -> void:
 	player.animation_player.play("dash")
 	time = duration
 	effect_time = 0.0
+	rewind_queued = false
 	
 	get_dash_direction()
 	
@@ -44,6 +47,8 @@ func handle_input(_event : InputEvent) -> PlayerState:
 	
 	if(_event.is_action_pressed("attack")):
 		return attack
+	if _event.is_action_pressed("rewind") && rewind.can_enter():
+		rewind_queued = true
 	if _event.is_action_pressed("jump"):
 		return jump
 	if _event.is_action_pressed("down") and player.can_drop_through():
@@ -56,6 +61,8 @@ func handle_input(_event : InputEvent) -> PlayerState:
 func process(_delta: float) -> PlayerState:
 	time -= _delta
 	if(time <= 0):
+		if (rewind_queued):
+			return rewind
 		if (player.is_on_floor()):
 			return idle
 		else: 

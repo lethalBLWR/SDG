@@ -11,6 +11,8 @@ var combo : int = 0
 # Time left in the current swing. Keeps counting after a jump cancels the
 # swing, so jumping can't be used to attack faster
 var cooldown : float = 0
+# Rewind was pressed mid-swing, so do it as soon as the swing ends
+var rewind_queued : bool = false
 
 @onready var attack_sprite_2d: Sprite2D = %AttackSprite2D
 
@@ -43,6 +45,7 @@ func enter() -> void:
 func exit() -> void:
 	timer = 0 
 	combo = 0
+	rewind_queued = false
 	player.animation_player.animation_finished.disconnect(_on_animation_finished)
 	next_state = null
 	attack_sprite_2d.visible = false
@@ -53,6 +56,8 @@ func handle_input(_event : InputEvent) -> PlayerState:
 	
 	if(_event.is_action_pressed("attack")):
 		timer = combo_time_window
+	if(_event.is_action_pressed("rewind") && rewind.can_enter()):
+		rewind_queued = true
 	if(_event.is_action_pressed("dash") && player._can_dash()): 
 		return dash
 		
@@ -109,7 +114,10 @@ func do_attack() -> void:
 
 
 func _end_attack() -> void: 
-	if(timer > 0):
+	if(rewind_queued):
+		cooldown = 0
+		next_state = rewind
+	elif(timer > 0):
 		combo = wrapi(combo + 1, 0, 2)
 		do_attack()
 	else: 

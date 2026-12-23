@@ -1,0 +1,33 @@
+[gd_resource type="VisualShader" format=3 uid="uid://c56lwhx5jbgw2"]
+
+[sub_resource type="Gradient" id="Gradient_dof8b"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dof8b"]
+gradient = SubResource("Gradient_dof8b")
+width = 512
+height = 512
+fill_to = Vector2(0, 1)
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_n0d53"]
+texture = SubResource("GradientTexture2D_dof8b")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_4r7fq"]
+output_port_for_preview = 0
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_awjho"]
+operator = 2
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2(260, 460)
+nodes/fragment/1/node = SubResource("VisualShaderNodeTexture_n0d53")
+nodes/fragment/1/position = Vector2(-560, 800)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_4r7fq")
+nodes/fragment/2/position = Vector2(-600, 260)
+nodes/fragment/3/node = SubResource("VisualShaderNodeFloatOp_awjho")
+nodes/fragment/3/position = Vector2(-60, 540)
+nodes/fragment/connections = PackedInt32Array(3, 0, 0, 0, 1, 0, 3, 1, 2, 4, 3, 0)

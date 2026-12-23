@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://34vqde3o2ccs"]
+
+[ext_resource type="Shader" uid="uid://c56lwhx5jbgw2" path="res://Assets/MaterialsAndShaders/fog_fade_shader.tres" id="1_al470"]
+
+[resource]
+shader = ExtResource("1_al470")

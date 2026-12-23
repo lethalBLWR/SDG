@@ -30,7 +30,7 @@ func enter() -> void:
 		player.jump_count = 1
 	
 	var prev : PlayerState = player.previous_state
-	if (prev == jump || prev == attack || prev == dash ):
+	if (prev == jump || prev == attack || prev == dash || prev == rewind ):
 		coyote_timer = 0
 	else:
 		coyote_timer = coyote_time
@@ -54,6 +54,8 @@ func handle_input(_event : InputEvent) -> PlayerState:
 	if(_event.is_action_pressed("attack")):
 		return attack
 	
+	if _event.is_action_pressed("rewind"):
+		return rewind
 	if _event.is_action_pressed("jump"):
 		if coyote_timer > 0:
 			player.jump_count = 0
@@ -83,6 +85,9 @@ func physics_process(_delta: float) -> PlayerState:
 		if buffer_timer > 0:
 			return jump
 		return idle
+	# Checked before velocity.x changes, right after the player touched the wall
+	if wall_jump.can_enter():
+		return wall_jump
 	player.velocity.x = player.direction.x * player.move_speed
 	# This checks a range between the peak_fall_speed and the player's velocity and returns 
 	# whichever of the two is higher

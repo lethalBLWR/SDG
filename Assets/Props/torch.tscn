@@ -47,6 +47,38 @@ animations = [{
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_076n7"]
 
+[sub_resource type="Gradient" id="Gradient_26hay"]
+offsets = PackedFloat32Array(0, 0.5211864, 0.7754237, 0.94491524)
+colors = PackedColorArray(1, 1, 1, 1, 0.8687381, 0.7207438, 0, 1, 0.8, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dhuha"]
+gradient = SubResource("Gradient_26hay")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_fkoni"]
+offsets = PackedFloat32Array(0, 0.65882355, 1)
+colors = PackedColorArray(1.9834878, 1.8878976, 0, 1, 1.6242057, 0.8579082, 0, 0.54509807, 1.8247963, 1.8247963, 1.8247963, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_v7y7e"]
+gradient = SubResource("Gradient_fkoni")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_26hay"]
+direction = Vector3(1, -16, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 300.0
+angular_velocity_min = -200.00002
+angular_velocity_max = 199.99998
+gravity = Vector3(0, 98, 0)
+color_ramp = SubResource("GradientTexture1D_v7y7e")
+turbulence_enabled = true
+turbulence_influence_max = 0.3
+turbulence_initial_displacement_min = -19.999998
+turbulence_initial_displacement_max = 20.000002
+
 [node name="Torch" type="AnimatedSprite2D" unique_id=292353515]
 sprite_frames = SubResource("SpriteFrames_y7xip")
 autoplay = "default"
@@ -55,3 +87,12 @@ offset = Vector2(0, -32)
 
 [node name="Fire" type="AnimatedSprite2D" parent="." unique_id=1572000322]
 sprite_frames = SubResource("SpriteFrames_076n7")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1508136883]
+position = Vector2(0, -25)
+texture = SubResource("GradientTexture2D_dhuha")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1262691691]
+emitting = false
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_26hay")

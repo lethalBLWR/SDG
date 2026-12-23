@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b270r77dh4xlt"]
+
+[ext_resource type="Script" uid="uid://d0mpsckshk8y1" path="res://General/Cannon/cannon.gd" id="1_cannon"]
+[ext_resource type="PackedScene" path="res://General/Rewindable/rewindable_projectile.tscn" id="2_proj"]
+[ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="3_damage"]
+[ext_resource type="AudioStream" uid="uid://dq3x5oquoh1u1" path="res://audio/ui_audio/boom.wav" id="4_boom"]
+[ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://audio/ui_audio/hit.wav" id="5_hit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cannon"]
+size = Vector2(72, 76)
+
+[node name="Cannon" type="Node2D" unique_id=270291374]
+script = ExtResource("1_cannon")
+projectile_scene = ExtResource("2_proj")
+fire_audio = ExtResource("4_boom")
+
+[node name="Barrel" type="Node2D" parent="." unique_id=1136106111]
+position = Vector2(0, -48)
+rotation = 3.1415927
+
+[node name="Art" type="Node2D" parent="Barrel" unique_id=1117173490]
+
+[node name="Body" type="Polygon2D" parent="Barrel/Art" unique_id=1002790962]
+color = Color(0.522, 0.349, 0.22, 1)
+polygon = PackedVector2Array(-26, -16, -18, -22, 40, -16, 40, 16, -18, 22, -26, 16)
+
+[node name="Rim" type="Polygon2D" parent="Barrel/Art" unique_id=966863832]
+color = Color(0.839, 0.722, 0.447, 1)
+polygon = PackedVector2Array(40, -21, 54, -21, 54, 21, 40, 21)
+
+[node name="Muzzle" type="Marker2D" parent="Barrel" unique_id=653820983]
+position = Vector2(60, 0)
+
+[node name="Base" type="Polygon2D" parent="." unique_id=230535346]
+color = Color(0.349, 0.267, 0.22, 1)
+polygon = PackedVector2Array(-14, -52, 14, -52, 36, 0, -36, 0)
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=2142012666]
+position = Vector2(0, -38)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_damage")
+audio = ExtResource("5_hit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1187603677]
+position = Vector2(-4, 0)
+shape = SubResource("RectangleShape2D_cannon")

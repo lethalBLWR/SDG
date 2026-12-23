@@ -89,6 +89,9 @@ func _has_solid_ground(x_offset : float) -> bool:
 	# Moving platforms can leave, and breakables can be destroyed
 	if(hit.collider is AnimatableBody2D || hit.collider.get_parent() is Breakable):
 		return false
+	# Never respawn on top of spikes
+	if(hit.collider is Spikes || hit.collider.get_parent() is Spikes):
+		return false
 	return true
 
 

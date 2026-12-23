@@ -11,12 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://cqfnwyuroljhu" path="res://General/DoorAndSwitch/door.tscn" id="9_i7xuy"]
 [ext_resource type="PackedScene" uid="uid://df6b2enmjxbht" path="res://General/DoorAndSwitch/switch.tscn" id="10_ebcoh"]
 [ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="11_ebcoh"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebcoh"]
-size = Vector2(321, 64)
+[ext_resource type="Script" uid="uid://dhve1hvqt238e" path="res://General/Spikes/spikes.gd" id="12_spikes"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8sv3b"]
-size = Vector2(544.185, 64)
+size = Vector2(3394, 553)
 
 [node name="Level3" type="Node2D" unique_id=916880772]
 position = Vector2(40, 0)
@@ -68,6 +66,8 @@ scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AACWAO7/AAAQAAgAAAC5AAkAAAASAAwAAAC6AAkAAAASAAwAAAC7AAkAAAASAAwAAAC8AAkAAAASAAwAAAC9AAkAAAASAAwAAAC+AAkAAAASAAwAAAC/AAkAAAASAAwAAAC5AAoAAAASAAwAAAC5AAsAAAASAAwAAAC5AAwAAAASAAwAAAC6AAoAAAASAAwAAAC6AAsAAAASAAwAAAC6AAwAAAASAAwAAAC7AAoAAAASAAwAAAC7AAsAAAASAAwAAAC7AAwAAAASAAwAAAC8AAoAAAASAAwAAAC8AAsAAAASAAwAAAC8AAwAAAASAAwAAAC9AAoAAAASAAwAAAC9AAsAAAASAAwAAAC9AAwAAAASAAwAAAC+AAoAAAASAAwAAAC+AAsAAAASAAwAAAC+AAwAAAASAAwAAAC/AAoAAAASAAwAAAC/AAsAAAASAAwAAAC/AAwAAAASAAwAAAA=")
 tile_set = ExtResource("2_qarj8")
 collision_visibility_mode = 1
+script = ExtResource("12_spikes")
+damage = 25.0
 
 [node name="DeathTraps" type="TileMapLayer" parent="Spike" unique_id=1085138437]
 position = Vector2(5921, 288)
@@ -87,6 +87,8 @@ scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AACWAO7/AAAQAAgAAAC5AAkAAAASAAwAAAC6AAkAAAASAAwAAAC7AAkAAAASAAwAAAC8AAkAAAASAAwAAAC9AAkAAAASAAwAAAC+AAkAAAASAAwAAAC5AAoAAAASAAwAAAC5AAsAAAASAAwAAAC5AAwAAAASAAwAAAC6AAoAAAASAAwAAAC6AAsAAAASAAwAAAC6AAwAAAASAAwAAAC7AAoAAAASAAwAAAC7AAsAAAASAAwAAAC7AAwAAAASAAwAAAC8AAoAAAASAAwAAAC8AAsAAAASAAwAAAC8AAwAAAASAAwAAAC9AAoAAAASAAwAAAC9AAsAAAASAAwAAAC9AAwAAAASAAwAAAC+AAoAAAASAAwAAAC+AAsAAAASAAwAAAC+AAwAAAASAAwAAAA=")
 tile_set = ExtResource("2_qarj8")
 collision_visibility_mode = 1
+script = ExtResource("12_spikes")
+damage = 25.0
 
 [node name="DeathTraps" type="TileMapLayer" parent="Spike2" unique_id=352311831]
 position = Vector2(5921, 288)
@@ -354,23 +356,10 @@ collision_mask = 16
 script = ExtResource("11_ebcoh")
 damage_type = 2
 heavy_damage = 30.0
-size = Vector2(321, 64)
+size = Vector2(4000, 64)
 metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OutOfBounds" unique_id=1791943029]
-shape = SubResource("RectangleShape2D_ebcoh")
-debug_color = Color(1, 0.1, 0.2, 0.45)
-
-[node name="OutOfBounds2" type="Area2D" parent="." unique_id=1657082671]
-position = Vector2(700, 39)
-collision_layer = 256
-collision_mask = 16
-script = ExtResource("11_ebcoh")
-damage_type = 2
-heavy_damage = 25.0
-size = Vector2(544.185, 64)
-metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="OutOfBounds2" unique_id=289001304]
+position = Vector2(703, 244.5)
 shape = SubResource("RectangleShape2D_8sv3b")
 debug_color = Color(1, 0.1, 0.2, 0.45)

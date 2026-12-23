@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://General/Rewindable/projectile_launcher.gd" id="1_launch"]
+[ext_resource type="PackedScene" path="res://General/Rewindable/rewindable_projectile.tscn" id="2_proj"]
+
+[node name="ProjectileLauncher" type="Node2D"]
+script = ExtResource("1_launch")
+projectile_scene = ExtResource("2_proj")

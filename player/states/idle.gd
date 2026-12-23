@@ -22,6 +22,8 @@ func handle_input(_event : InputEvent) -> PlayerState:
 	
 	if(_event.is_action_pressed("attack")):
 		return attack
+	if _event.is_action_pressed("rewind"):
+		return rewind
 	if _event.is_action_pressed("jump"):
 		return jump
 	if _event.is_action_pressed("down") and player.can_drop_through():

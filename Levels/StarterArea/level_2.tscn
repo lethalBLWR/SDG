@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://b2ogpjseavg12" path="res://Assets/Tilesets/pixel-sky-backgrounds-byCaniaEast/allbackgroundstars.png" id="4_ftvg4"]
 [ext_resource type="Texture2D" uid="uid://do72hbodhrl1v" path="res://Assets/Tilesets/pixel-sky-backgrounds-byCaniaEast/dawnbackground.png" id="5_ftvg4"]
 [ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="9_0wwjh"]
+[ext_resource type="Texture2D" uid="uid://lcwol4n3rnu4" path="res://Assets/Sprites/moon.png" id="9_e0m5c"]
+[ext_resource type="Texture2D" uid="uid://xme34mhxqy4m" path="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/light_stream.jpg" id="10_2f34b"]
+[ext_resource type="Material" uid="uid://34vqde3o2ccs" path="res://Assets/MaterialsAndShaders/fog_shader_material.tres" id="12_1uhvk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6tg4l"]
 atlas = ExtResource("3_0wwjh")
@@ -10718,12 +10721,34 @@ texture = ExtResource("5_ftvg4")
 sources/0 = SubResource("TileSetAtlasSource_1b2ti")
 sources/1 = SubResource("TileSetAtlasSource_ssedc")
 
-[sub_resource type="Gradient" id="Gradient_0wwjh"]
-offsets = PackedFloat32Array(0.003717472)
-colors = PackedColorArray(0.3529412, 0.53333336, 0.89411765, 1)
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e0m5c"]
+blend_mode = 1
+light_mode = 1
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_y7xip"]
-gradient = SubResource("Gradient_0wwjh")
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1uhvk"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_njdvc"]
+colors = PackedColorArray(0.85, 0.9025, 1, 0.4509804, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4vkce"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gif53"]
+height = 128
+noise = SubResource("FastNoiseLite_4vkce")
+color_ramp = SubResource("Gradient_njdvc")
+seamless = true
+normalize = false
+seamless_blend_skirt = 0.5
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_44qri"]
+height = 128
+noise = SubResource("FastNoiseLite_4vkce")
+color_ramp = SubResource("Gradient_njdvc")
+seamless = true
+normalize = false
+seamless_blend_skirt = 0.5
 
 [node name="Level2" type="Node2D" unique_id=1758618893]
 
@@ -10910,157 +10935,16 @@ tile_map_data = PackedByteArray("AAAMAO3/AAAvAAIAAAAMAO7/AAAvAAMAAAANAO3/AAAwAAI
 tile_set = SubResource("TileSet_y7xip")
 
 [node name="Moon" type="Parallax2D" parent="." unique_id=1698510681]
-z_index = 2
+z_index = 10
 scale = Vector2(2.19, 2.19)
 scroll_scale = Vector2(0.1, 1)
 scroll_offset = Vector2(-2439.9998, 568)
 
-[node name="Sprite2D" type="Sprite2D" parent="Moon" unique_id=1267263641]
-z_index = 1
-position = Vector2(1663.927, -422.60358)
-scale = Vector2(0.15696652, 0.035702847)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Moon" unique_id=319730665]
-z_index = 1
-position = Vector2(1663.4703, -427.39725)
-scale = Vector2(0.009219208, 0.009758773)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D4" type="Sprite2D" parent="Moon" unique_id=963598666]
-z_index = 1
-position = Vector2(1677.3972, -421.91776)
-scale = Vector2(0.2639829, -0.018251106)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D3" type="Sprite2D" parent="Moon" unique_id=783299341]
-z_index = 1
-position = Vector2(1661.1871, -423.7442)
-scale = Vector2(0.15696293, 0.032119542)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D5" type="Sprite2D" parent="Moon" unique_id=180493849]
-z_index = 1
-position = Vector2(1680.8218, -422.83105)
-scale = Vector2(0.16768947, 0.027385855)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D6" type="Sprite2D" parent="Moon" unique_id=1452122814]
-z_index = 1
-position = Vector2(1675.799, -422.83096)
+[node name="MoonSprite" type="Sprite2D" parent="Moon" unique_id=23968481]
+position = Vector2(1645.2054, -427.8539)
 rotation = 3.1415927
-scale = Vector2(0.013155359, -0.027385855)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D7" type="Sprite2D" parent="Moon" unique_id=1135904386]
-z_index = 1
-position = Vector2(1678.5387, -424.20087)
-scale = Vector2(0.017360268, 0.027886055)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D8" type="Sprite2D" parent="Moon" unique_id=1322806434]
-z_index = 1
-position = Vector2(1683.105, -424.20084)
-scale = Vector2(-0.07960184, 0.109591275)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D9" type="Sprite2D" parent="Moon" unique_id=773642428]
-z_index = 1
-position = Vector2(1680.3654, -424.65747)
-rotation = -3.141591
-scale = Vector2(-0.030838331, 0.04720679)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D10" type="Sprite2D" parent="Moon" unique_id=1912634823]
-z_index = 1
-position = Vector2(1678.9952, -423.28766)
-rotation = 3.1415915
-scale = Vector2(-0.031887326, -0.056373477)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D11" type="Sprite2D" parent="Moon" unique_id=1708354587]
-z_index = 1
-position = Vector2(1682.6483, -427.85376)
-rotation = 3.14159
-scale = Vector2(-0.021446988, -0.028228788)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D12" type="Sprite2D" parent="Moon" unique_id=226794028]
-z_index = 1
-position = Vector2(1684.9314, -429.68024)
-rotation = 3.1415913
-scale = Vector2(-0.04436759, -0.19512215)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D13" type="Sprite2D" parent="Moon" unique_id=2126073807]
-z_index = 1
-position = Vector2(1669.4065, -430.59348)
-rotation = -1.5707964
-scale = Vector2(-0.05151825, 0.09380791)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D14" type="Sprite2D" parent="Moon" unique_id=1795998786]
-z_index = 1
-position = Vector2(1666.2098, -431.96335)
-rotation = -1.5707964
-scale = Vector2(-0.058106896, 0.03200027)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D15" type="Sprite2D" parent="Moon" unique_id=250291907]
-z_index = 1
-position = Vector2(1673.0592, -431.9634)
-rotation = -1.5707964
-scale = Vector2(-0.058106896, 0.034338187)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D16" type="Sprite2D" parent="Moon" unique_id=945497924]
-z_index = 1
-position = Vector2(1669.8629, -432.87665)
-scale = Vector2(-0.15903774, -0.032376453)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D17" type="Sprite2D" parent="Moon" unique_id=712475474]
-z_index = 1
-position = Vector2(1664.3835, -432.87665)
-scale = Vector2(-0.019166565, -0.032376453)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D18" type="Sprite2D" parent="Moon" unique_id=620707303]
-z_index = 1
-position = Vector2(1663.4705, -433.7899)
-scale = Vector2(-0.10598497, -0.03356031)
-skew = -4.3272972e-05
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D19" type="Sprite2D" parent="Moon" unique_id=1988943978]
-z_index = 1
-position = Vector2(1660.7305, -433.33325)
-scale = Vector2(0.05734805, -0.3188846)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D20" type="Sprite2D" parent="Moon" unique_id=921525149]
-z_index = 1
-position = Vector2(1663.0135, -426.02728)
-scale = Vector2(0.01816914, -0.0503055)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D21" type="Sprite2D" parent="Moon" unique_id=2058318388]
-z_index = 1
-position = Vector2(1663.9269, -425.114)
-scale = Vector2(0.025000095, -0.027906375)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Sprite2D22" type="Sprite2D" parent="Moon" unique_id=1728636278]
-z_index = 1
-position = Vector2(1665.2968, -424.2009)
-scale = Vector2(0.033675928, -0.028397461)
-texture = SubResource("GradientTexture2D_y7xip")
-
-[node name="Moon" type="TileMapLayer" parent="Moon" unique_id=948560280]
-position = Vector2(1352.968, -383.10495)
-scale = Vector2(0.2, 0.2)
-tile_map_data = PackedByteArray("AABgAPD/AAAHAAcAAABgAPH/AAAHAAgAAABgAPL/AAAHAAkAAABgAPP/AAAHAAoAAABhAPP/AAAIAAoAAABiAPP/AAAJAAoAAABjAOz/AAAKAAMAAABjAO3/AAAKAAQAAABjAO7/AAAKAAUAAABkAOz/AAALAAMAAABkAO3/AAALAAQAAABkAO7/AAALAAUAAABkAPP/AAALAAoAAABlAOz/AAAMAAMAAABlAO3/AAAMAAQAAABlAO7/AAAMAAUAAABlAO//AAAMAAYAAABlAPH/AAAMAAgAAABlAPL/AAAMAAkAAABlAPP/AAAMAAoAAABmAO7/AAANAAUAAABmAO//AAANAAYAAABmAPD/AAANAAcAAABmAPL/AAANAAkAAABnAO//AAAOAAYAAABnAPD/AAAOAAcAAABnAPH/AAAOAAgAAABfAPD/AAAQAAIAAABnAPL/AAAOAAkAAABmAPH/AAANAAgAAABlAPD/AAAMAAcAAABkAPD/AAALAAcAAABjAPH/AAAKAAgAAABiAPH/AAAJAAgAAABiAPL/AAAJAAkAAABjAPL/AAAKAAkAAABjAPP/AAAKAAoAAABkAPL/AAALAAkAAABkAPH/AAALAAgAAABkAO//AAALAAYAAABhAPH/AAAIAAgAAABhAPL/AAAIAAkAAABnAO7/AAAOAAUAAABmAO3/AAANAAQAAABhAPD/AAAIAAcAAAA=")
-tile_set = SubResource("TileSet_y7xip")
+scale = Vector2(-2.41, -2.41)
+texture = ExtResource("9_e0m5c")
 
 [node name="OutOfBounds2" type="Area2D" parent="." unique_id=1135712539]
 position = Vector2(2488, 248)
@@ -11079,3 +10963,167 @@ collision_mask = 16
 script = ExtResource("9_0wwjh")
 damage_type = 1
 metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1702822043]
+energy = 0.8
+blend_mode = 2
+
+[node name="ParralaxLighting" type="Parallax2D" parent="." unique_id=889345175]
+rotation = 0.2617994
+scroll_scale = Vector2(1.1, 1)
+scroll_offset = Vector2(656, 720)
+
+[node name="LightSprite2" type="Sprite2D" parent="ParralaxLighting" unique_id=1352834390]
+modulate = Color(0.44640002, 0.6076001, 0.93, 0.41568628)
+z_index = 2
+material = SubResource("CanvasItemMaterial_e0m5c")
+position = Vector2(787.0417, -2197.582)
+rotation = 0.5235988
+scale = Vector2(3.5630064, 7.997777)
+texture = ExtResource("10_2f34b")
+offset = Vector2(0, 256)
+
+[node name="LightSprite3" type="Sprite2D" parent="ParralaxLighting" unique_id=785907551]
+modulate = Color(0.44640002, 0.6076001, 0.93, 0.41568628)
+z_index = 2
+material = SubResource("CanvasItemMaterial_e0m5c")
+position = Vector2(2089.048, -2594.3894)
+rotation = 0.2617994
+scale = Vector2(1.3353107, 7.997697)
+texture = ExtResource("10_2f34b")
+offset = Vector2(0, 256)
+
+[node name="LightSprite4" type="Sprite2D" parent="ParralaxLighting" unique_id=1403838697]
+modulate = Color(0.44640002, 0.6076001, 0.93, 0.41568628)
+z_index = 2
+material = SubResource("CanvasItemMaterial_e0m5c")
+position = Vector2(3819.581, -2966.98)
+rotation = 0.2617994
+scale = Vector2(2.6696224, 6.4096937)
+texture = ExtResource("10_2f34b")
+offset = Vector2(0, 256)
+
+[node name="LightSprite5" type="Sprite2D" parent="ParralaxLighting" unique_id=1852300647]
+modulate = Color(0.44640002, 0.6076001, 0.93, 0.41568628)
+z_index = 2
+material = SubResource("CanvasItemMaterial_e0m5c")
+position = Vector2(3467.02, -3079.7856)
+rotation = 0.5235988
+scale = Vector2(3.5630064, 7.997777)
+texture = ExtResource("10_2f34b")
+offset = Vector2(0, 256)
+
+[node name="LightSprite6" type="Sprite2D" parent="ParralaxLighting" unique_id=846738405]
+modulate = Color(0.44640002, 0.6076001, 0.93, 0.41568628)
+z_index = 2
+material = SubResource("CanvasItemMaterial_e0m5c")
+position = Vector2(3858.475, -3192.7395)
+rotation = 0.2617994
+scale = Vector2(1.3353107, 7.997697)
+texture = ExtResource("10_2f34b")
+offset = Vector2(0, 256)
+
+[node name="LightSprite7" type="Sprite2D" parent="ParralaxLighting" unique_id=908712762]
+modulate = Color(0.44640002, 0.6076001, 0.93, 0.41568628)
+z_index = 2
+material = SubResource("CanvasItemMaterial_e0m5c")
+position = Vector2(4459.109, -3016.9011)
+rotation = 0.2617994
+scale = Vector2(2.6696224, 6.4096937)
+texture = ExtResource("10_2f34b")
+offset = Vector2(0, 256)
+
+[node name="ParralaxLighting2" type="Parallax2D" parent="." unique_id=2114951399]
+rotation = 0.2617994
+scroll_scale = Vector2(1.2, 1)
+scroll_offset = Vector2(656, 720)
+
+[node name="LightSprite3" type="Sprite2D" parent="ParralaxLighting2" unique_id=1717784362]
+modulate = Color(0.3588, 0.5458668, 0.92, 0.21176471)
+z_index = 2
+material = SubResource("CanvasItemMaterial_1uhvk")
+position = Vector2(1738.0398, -2500.7334)
+rotation = 0.5235988
+scale = Vector2(2.0585063, 7.6559234)
+texture = ExtResource("10_2f34b")
+offset = Vector2(0, 256)
+
+[node name="LightSprite4" type="Sprite2D" parent="ParralaxLighting2" unique_id=766595059]
+modulate = Color(0.20106316, 0.27624908, 0.51778334, 0.69411767)
+z_index = 2
+material = SubResource("CanvasItemMaterial_1uhvk")
+position = Vector2(2075.975, -2599.5652)
+rotation = 0.2617994
+scale = Vector2(2.0585063, 7.6559234)
+texture = ExtResource("10_2f34b")
+offset = Vector2(0, 256)
+
+[node name="LightSprite5" type="Sprite2D" parent="ParralaxLighting2" unique_id=531451875]
+modulate = Color(0.284, 0.3, 0.27, 0.12156863)
+z_index = 2
+material = SubResource("CanvasItemMaterial_1uhvk")
+position = Vector2(3763.8032, -2583.5286)
+rotation = 0.2617994
+scale = Vector2(2.0585063, 7.6559234)
+texture = ExtResource("10_2f34b")
+offset = Vector2(0, 256)
+
+[node name="LightSprite6" type="Sprite2D" parent="ParralaxLighting2" unique_id=416907999]
+modulate = Color(0.3588, 0.5458668, 0.92, 0.21176471)
+z_index = 2
+material = SubResource("CanvasItemMaterial_1uhvk")
+position = Vector2(3443.3198, -2874.8398)
+rotation = 0.5235988
+scale = Vector2(2.0585063, 7.6559234)
+texture = ExtResource("10_2f34b")
+offset = Vector2(0, 256)
+
+[node name="LightSprite7" type="Sprite2D" parent="ParralaxLighting2" unique_id=282755768]
+modulate = Color(0.20106316, 0.27624908, 0.51778334, 0.69411767)
+z_index = 2
+material = SubResource("CanvasItemMaterial_1uhvk")
+position = Vector2(3781.2551, -2973.6716)
+rotation = 0.2617994
+scale = Vector2(2.0585063, 7.6559234)
+texture = ExtResource("10_2f34b")
+offset = Vector2(0, 256)
+
+[node name="LightSprite8" type="Sprite2D" parent="ParralaxLighting2" unique_id=1531796887]
+modulate = Color(0.284, 0.3, 0.27, 0.12156863)
+z_index = 2
+material = SubResource("CanvasItemMaterial_1uhvk")
+position = Vector2(4282.4883, -2903.318)
+rotation = 0.2617994
+scale = Vector2(2.0585063, 7.6559234)
+texture = ExtResource("10_2f34b")
+offset = Vector2(0, 256)
+
+[node name="FogParallax2D" type="Parallax2D" parent="." unique_id=1561150648]
+scale = Vector2(3, 3)
+scroll_scale = Vector2(1.3, 1)
+scroll_offset = Vector2(564, -63)
+repeat_size = Vector2(20, 0)
+autoscroll = Vector2(-25, 0)
+repeat_times = 2
+
+[node name="FogSprite" type="Sprite2D" parent="FogParallax2D" unique_id=1321948651]
+modulate = Color(0.9, 1, 1, 0.5529412)
+material = ExtResource("12_1uhvk")
+position = Vector2(426.00003, 128.33333)
+scale = Vector2(2.2519531, 1)
+texture = SubResource("NoiseTexture2D_gif53")
+
+[node name="FogParallax2D2" type="Parallax2D" parent="." unique_id=1708263138]
+scale = Vector2(3, 3)
+scroll_scale = Vector2(1.45, 1)
+scroll_offset = Vector2(564, -63)
+repeat_size = Vector2(20, 0)
+autoscroll = Vector2(-15, 0)
+repeat_times = 2
+
+[node name="FogSprite" type="Sprite2D" parent="FogParallax2D2" unique_id=723233606]
+modulate = Color(0.9, 1, 1, 0.5529412)
+material = ExtResource("12_1uhvk")
+position = Vector2(426.00003, 128.33333)
+scale = Vector2(2.2519531, 1)
+texture = SubResource("NoiseTexture2D_44qri")

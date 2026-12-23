@@ -41,11 +41,18 @@ func handle_input(_event : InputEvent) -> PlayerState:
 		return dash
 	if(_event.is_action_pressed("attack")):
 		return attack
+	if _event.is_action_pressed("rewind"):
+		return rewind
 	# Double jump while still rising. Calls do_jump() directly because
 	# change_state() ignores a switch to the state we're already in
 	if(_event.is_action_pressed("jump") && player.double_jump && player.jump_count <= 1):
 		VisualEffects.jump_dust(player.global_position)
 		do_jump()
+	# A new left/right press during a wall jump's push gives the steering back.
+	# Only a new press counts, because the player is often still holding towards
+	# the wall when they jump, and that would cancel every push
+	if(_event.is_action_pressed("left") || _event.is_action_pressed("right")):
+		wall_jump.cancel_push()
 	# Letting go of jump while still rising cuts the jump short.
 	# The longer the button is held, the higher the jump
 	if(_event.is_action_released("jump")):
@@ -63,6 +70,12 @@ func physics_process(_delta: float) -> PlayerState:
 		return idle
 	elif player.velocity.y >= 0:
 		return fall
+	# Just jumped off a wall: push away from it instead of following the input,
+	# otherwise holding towards the wall would cancel the jump
+	if wall_jump.is_pushing():
+		player.velocity.x = wall_jump.jump_dir * wall_jump.push_speed
+		player.face(wall_jump.jump_dir)
+		return next_state
 	player.velocity.x = player.direction.x * player.move_speed
 	return next_state
 	

@@ -17,6 +17,8 @@ var next_state : PlayerState
 @onready var take_damage : PlayerStateTakeDamage = %TakeDamage
 @onready var death : PlayerStateDeath = %Death
 @onready var dash : PlayerStateDash = %Dash
+@onready var wall_jump : PlayerStateWallJump = %WallJump
+@onready var rewind : PlayerStateRewind = %Rewind
 
 
 #endregion

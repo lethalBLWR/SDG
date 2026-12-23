@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://player/player.tscn" id="4_pfyh6"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="5_6kd6y"]
 [ext_resource type="PackedScene" uid="uid://bph0dlqh7c45e" path="res://Assets/Props/fire.tscn" id="6_asp72"]
+[ext_resource type="PackedScene" uid="uid://b270r77dh4xlt" path="res://General/Cannon/cannon.tscn" id="6_yn11i"]
 [ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://audio/music/music_auto_trigger.gd" id="7_36mus"]
 [ext_resource type="AudioStream" uid="uid://bdr6lxiq776gf" path="res://audio/music/dungeon_01.ogg" id="8_un8pd"]
 [ext_resource type="PackedScene" uid="uid://cqfnwyuroljhu" path="res://General/DoorAndSwitch/door.tscn" id="9_3y06q"]
@@ -1563,6 +1564,13 @@ metadata/_custom_type_script = "uid://b0wd5862hult6"
 position = Vector2(36, 33)
 collision_mask = 3
 max_fall_velocity = 550.0
+rewind = true
+
+[node name="Cannon" parent="." unique_id=270291374 instance=ExtResource("6_yn11i")]
+position = Vector2(1039, 1.0000153)
+rotation = 0.014120817
+damage = 0.0
+aim_at_player = true
 
 [node name="TransitionDebugLeft" parent="." unique_id=880911805 instance=ExtResource("5_6kd6y")]
 position = Vector2(-136, 32)

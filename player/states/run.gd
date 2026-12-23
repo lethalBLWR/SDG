@@ -23,6 +23,8 @@ func handle_input(_event : InputEvent) -> PlayerState:
 		return dash
 	if _event.is_action_pressed("attack"):
 		return attack
+	if _event.is_action_pressed("rewind"):
+		return rewind
 	if _event.is_action_pressed("jump"):
 		return jump
 	return next_state

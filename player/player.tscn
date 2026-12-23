@@ -16,6 +16,9 @@
 [ext_resource type="Script" uid="uid://cfeabu5rvxdmo" path="res://player/states/death.gd" id="10_tqiix"]
 [ext_resource type="Script" uid="uid://vu4k4yb0yeny" path="res://General/AttackArea/attack_area.gd" id="11_2ieo8"]
 [ext_resource type="Script" uid="uid://bi6g0wibin4bs" path="res://player/dash.gd" id="11_bjvpn"]
+[ext_resource type="Script" uid="uid://c84ipyqegcgqm" path="res://player/states/rewind.gd" id="12_rewind"]
+[ext_resource type="Script" uid="uid://dww71h10fewmu" path="res://player/scripts/rewind_area.gd" id="12_rewindarea"]
+[ext_resource type="Script" uid="uid://co27ivrg05oyb" path="res://player/states/wall_jump.gd" id="12_walljump"]
 [ext_resource type="Script" uid="uid://cfnosfk00gxk4" path="res://player/scripts/player_camera.gd" id="13_e7oew"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="14_kb6p2"]
 [ext_resource type="AudioStream" uid="uid://bmsu8og5ucjli" path="res://audio/ui_audio/aargh.wav" id="16_32hag"]
@@ -190,6 +193,20 @@ size = Vector2(67, 5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ebec5"]
 size = Vector2(53, 34)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yn11i"]
+radius = 28.0
+height = 114.0
+
+[sub_resource type="Gradient" id="Gradient_7pqkx"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4vkce"]
+gradient = SubResource("Gradient_7pqkx")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+metadata/_snap_enabled = true
+
 [node name="Player" type="CharacterBody2D" unique_id=1570350992 groups=["Player"]]
 collision_layer = 16
 floor_snap_length = 4.0
@@ -198,6 +215,7 @@ move_speed = 300.0
 max_fall_velocity = 500.0
 fall_ease_power = 1.0
 dash = true
+wall_jump = true
 double_jump = true
 
 [node name="States" type="Node" parent="." unique_id=902293031]
@@ -242,6 +260,14 @@ script = ExtResource("10_tqiix")
 unique_name_in_owner = true
 script = ExtResource("11_bjvpn")
 
+[node name="WallJump" type="Node" parent="States" unique_id=1387204651]
+unique_name_in_owner = true
+script = ExtResource("12_walljump")
+
+[node name="Rewind" type="Node" parent="States" unique_id=1530284417]
+unique_name_in_owner = true
+script = ExtResource("12_rewind")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=607454010]
 position = Vector2(3.000002, -62.000004)
 scale = Vector2(0.4401036, 0.4401036)
@@ -259,6 +285,7 @@ hframes = 9
 
 [node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1475996237]
 unique_name_in_owner = true
+visible = false
 position = Vector2(-1, -59)
 shape = SubResource("CapsuleShape2D_g6k8r")
 
@@ -333,6 +360,14 @@ unique_name_in_owner = true
 position = Vector2(-1, -59)
 shape = SubResource("CapsuleShape2D_g6k8r")
 
+[node name="RewindArea" type="Area2D" parent="." unique_id=884120653]
+unique_name_in_owner = true
+position = Vector2(-1, -59)
+script = ExtResource("12_rewindarea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RewindArea" unique_id=1204417790]
+shape = SubResource("CapsuleShape2D_yn11i")
+
 [node name="RespawnTracker" type="Node" parent="." unique_id=970843225]
 unique_name_in_owner = true
 script = ExtResource("17_respawn")
@@ -353,3 +388,10 @@ bus = &"SFX"
 unique_name_in_owner = true
 stream = ExtResource("21_bjvpn")
 bus = &"SFX"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1207049502]
+position = Vector2(10.000002, -66.50001)
+scale = Vector2(2, 2.2656252)
+color = Color(0.9384132, 0.5406964, 0.02735906, 1)
+energy = 0.3
+texture = SubResource("GradientTexture2D_4vkce")

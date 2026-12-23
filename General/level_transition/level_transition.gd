@@ -1,5 +1,5 @@
 @tool
-@icon ("res://General/Icons/level_transition.svg")
+@icon("res://Assets/icons/level_transition.svg")
 
 class_name LevelTransition extends Node2D
 
