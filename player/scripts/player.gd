@@ -36,7 +36,8 @@ signal damage_taken
 
 # Here is a variable named sprite that holds 
 # the character sprite
-@onready var sprite: Sprite2D = $Sprite2D
+
+@onready var sprite: PlayerSprite = $Sprite2D
 # This is one of two collision shapes that deal with the 
 # player. In this case, it acts the collision box 
 # for when the player is standing/running
@@ -91,6 +92,7 @@ signal damage_taken
 @export var pocket_anchor : bool = false
 @export var double_jump : bool = false
 var jump_count : int = 0
+var dash_count : int = 0
 @onready var damage_area: DamageArea = %DamageArea
 # Remembers safe ground and respawns the player there (see OutOfBounds)
 @onready var respawn_tracker: RespawnTracker = %RespawnTracker
@@ -374,4 +376,8 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 	hp -= attack_area.damage
 	damage_taken.emit()
 
-	pass
+func _can_dash() -> bool:
+	if(dash == false || dash_count > 0):
+		return false
+	return true
+	

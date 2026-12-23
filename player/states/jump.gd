@@ -9,6 +9,8 @@ func init() -> void:
 #what happens when we enter this state?
 func enter() -> void:
 	if(player.is_on_floor()):
+		# Buffered jumps skip Idle, so the count has to be reset here too
+		player.jump_count = 0
 		VisualEffects.hit_dust(player.global_position)
 	VisualEffects.jump_dust(player.global_position)
 	player.animation_player.play( "Jump" )
@@ -33,8 +35,16 @@ func exit() -> void:
 	
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
+	
+	if(_event.is_action("dash") && player._can_dash()): 
+		return dash
 	if(_event.is_action_pressed("attack")):
 		return attack
+	# Double jump while still rising. Calls do_jump() directly because
+	# change_state() ignores a switch to the state we're already in
+	if(_event.is_action_pressed("jump") && player.double_jump && player.jump_count <= 1):
+		VisualEffects.jump_dust(player.global_position)
+		do_jump()
 	# Letting go of jump while still rising cuts the jump short.
 	# The longer the button is held, the higher the jump
 	if(_event.is_action_released("jump")):

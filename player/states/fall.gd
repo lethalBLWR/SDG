@@ -29,8 +29,8 @@ func enter() -> void:
 	if(player.jump_count == 0):
 		player.jump_count = 1
 	
-	
-	if (player.previous_state == jump || player.previous_state == attack):
+	var prev : PlayerState = player.previous_state
+	if (prev == jump || prev == attack || prev == dash ):
 		coyote_timer = 0
 	else:
 		coyote_timer = coyote_time
@@ -48,6 +48,9 @@ func exit() -> void:
 
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
+	if(_event.is_action("dash") && player._can_dash()): 
+		return dash
+	
 	if(_event.is_action_pressed("attack")):
 		return attack
 	

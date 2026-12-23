@@ -24,8 +24,3 @@ func physics_process(_delta: float) -> PlayerState:
 	if player.is_on_floor() && buffer_timer <= 0:
 		return ground
 	return super(_delta)
-		
-func handle_input(_event : InputEvent) -> PlayerState:
-	if _event.is_action_pressed("attack"):
-		return attack
-	return next_state

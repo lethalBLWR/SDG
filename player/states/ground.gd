@@ -10,6 +10,8 @@ func init() -> void:
 
 #what happens when we enter this state?
 func enter() -> void:
+	# Hard landings skip Idle, so give the jumps back here too
+	player.jump_count = 0
 	# "Land" must have looping OFF so it stops on its own when finished
 	player.animation_player.play("Landing", -1, animation_speed)
 	

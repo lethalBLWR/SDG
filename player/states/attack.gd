@@ -53,10 +53,21 @@ func handle_input(_event : InputEvent) -> PlayerState:
 	
 	if(_event.is_action_pressed("attack")):
 		timer = combo_time_window
-	
-	# Only jump out of an attack from the ground, so an air attack can't give an extra jump
-	if _event.is_action_pressed("jump") && player.is_on_floor():
-		return jump
+	if(_event.is_action("dash") && player._can_dash()): 
+		return dash
+		
+	if _event.is_action_pressed("jump"):
+		# On the ground, jumping cancels the attack
+		if player.is_on_floor():
+			return jump
+		# In the air, double jump without leaving Attack, so the swing keeps going
+		if player.double_jump:
+			# Fell off a ledge mid-swing: count that as the first jump, same as fall.gd
+			if player.jump_count == 0:
+				player.jump_count = 1
+			if player.jump_count <= 1:
+				VisualEffects.jump_dust(player.global_position)
+				jump.do_jump()
 	
 	# Same short hop rule as jump.gd, for when jump is released during an air attack
 	if _event.is_action_released("jump") && player.velocity.y < 0:

@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://c2bq550gdqiwd" path="res://player/states/take_damage.gd" id="9_wodsf"]
 [ext_resource type="Script" uid="uid://cfeabu5rvxdmo" path="res://player/states/death.gd" id="10_tqiix"]
 [ext_resource type="Script" uid="uid://vu4k4yb0yeny" path="res://General/AttackArea/attack_area.gd" id="11_2ieo8"]
+[ext_resource type="Script" uid="uid://bi6g0wibin4bs" path="res://player/dash.gd" id="11_bjvpn"]
 [ext_resource type="Script" uid="uid://cfnosfk00gxk4" path="res://player/scripts/player_camera.gd" id="13_e7oew"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="14_kb6p2"]
 [ext_resource type="AudioStream" uid="uid://bmsu8og5ucjli" path="res://audio/ui_audio/aargh.wav" id="16_32hag"]
@@ -142,6 +143,24 @@ tracks/1/keys = {
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
 }
 
+[sub_resource type="Animation" id="Animation_bjvpn"]
+resource_name = "dash"
+length = 0.13608816
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0062499195, 0.06753543),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [14, 15]
+}
+
 [sub_resource type="Animation" id="Animation_e7oew"]
 resource_name = "death"
 step = 0.5
@@ -159,6 +178,7 @@ _data = {
 &"RESET": SubResource("Animation_boad6"),
 &"Run": SubResource("Animation_8t03j"),
 &"attack": SubResource("Animation_yllr7"),
+&"dash": SubResource("Animation_bjvpn"),
 &"death": SubResource("Animation_e7oew"),
 &"take_damage": SubResource("Animation_tqiix")
 }
@@ -215,6 +235,10 @@ script = ExtResource("9_wodsf")
 [node name="Death" type="Node" parent="States" unique_id=272625005]
 unique_name_in_owner = true
 script = ExtResource("10_tqiix")
+
+[node name="Dash" type="Node" parent="States" unique_id=2140837926]
+unique_name_in_owner = true
+script = ExtResource("11_bjvpn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=607454010]
 position = Vector2(3.000002, -62.000004)

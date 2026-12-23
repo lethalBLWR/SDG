@@ -1583,6 +1583,11 @@ location = 1
 target_level = "uid://llia643ud580"
 target_area_name = "TransitionL1Left"
 
+[node name="TransitionOrigin" parent="." unique_id=313410926 instance=ExtResource("5_6kd6y")]
+position = Vector2(927, -529)
+location = 3
+target_area_name = ""
+
 [node name="Fire19" parent="." unique_id=653806444 instance=ExtResource("6_asp72")]
 position = Vector2(1312, 138.75)
 scale = Vector2(2.5, 2.5)

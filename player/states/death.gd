@@ -9,6 +9,11 @@ func init() -> void:
 	
 #what happens when we enter this state?
 func enter() -> void:
+	# Freeze the player where they died: no movement, no gravity, no turning around.
+	# The AnimationPlayer is its own node, so the animation still plays
+	player.velocity = Vector2.ZERO
+	player.set_physics_process(false)
+	player.set_process(false)
 	#Play animation
 	player.animation_player.play("death")
 	Audio.play_spatial_sound(DEATH_AUDIO, player.global_position)
@@ -23,7 +28,9 @@ func enter() -> void:
 	
 #what happens when we exit this state?
 func exit() -> void:
-	pass
+	# revive() leaves this state after a save is loaded, so unfreeze the player
+	player.set_physics_process(true)
+	player.set_process(true)
 	
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
@@ -37,6 +44,5 @@ func process(_delta: float) -> PlayerState:
 	
 #what happens each physics_process tick of this state?
 func physics_process(_delta: float) -> PlayerState:
-	player.velocity.x = 0
 	return null
 	

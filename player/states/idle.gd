@@ -9,13 +9,16 @@ func enter() -> void:
 	#Play animation
 	player.animation_player.play( "Idle" )
 	player.jump_count = 0
-	
+	player.dash_count = 0
 #what happens when we exit this state?
 func exit() -> void:
 	pass
 	
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
+	
+	if(_event.is_action("dash") && player._can_dash()): 
+		return dash
 	
 	if(_event.is_action_pressed("attack")):
 		return attack

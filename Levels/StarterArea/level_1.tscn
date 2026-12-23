@@ -9221,7 +9221,7 @@ metadata/_custom_type_script = "uid://b0wd5862hult6"
 position = Vector2(-165, -1087)
 size = 16
 target_level = "uid://d26bwlxsp6eoq"
-target_area_name = ""
+target_area_name = "TransitionOrigin"
 
 [node name="TransitionL1Right" parent="." unique_id=595532736 instance=ExtResource("6_xsrem")]
 position = Vector2(2944, 8)
