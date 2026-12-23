@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cm4lhqd0pdr1w"]
 
-[ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/forgotten_forest_example_tileset.png" id="1_tiles"]
+[ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/forgotten_forest_example_tileset.png" id="1_tiles"]
 [ext_resource type="Script" uid="uid://tox6ih6hx02t" path="res://Assets/Props/moving_platform.gd" id="2_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_plank"]

@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://mnp2huf1xmtx"]
 
-[ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/forgotten_forest_example_tileset.png" id="1_tuhfm"]
-[ext_resource type="Texture2D" uid="uid://do72hbodhrl1v" path="res://Assets/Tilesets/pixel-sky-backgrounds-byCaniaEast/dawnbackground.png" id="2_myudb"]
+[ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/forgotten_forest_example_tileset.png" id="1_myudb"]
+[ext_resource type="Texture2D" uid="uid://do72hbodhrl1v" path="res://Assets/Tilesets/BackroundSprites/dawnbackground.png" id="2_myudb"]
 [ext_resource type="Texture2D" uid="uid://cxpq8rdhpruf7" path="res://Assets/Tilesets/Sprites/texture_atlas.png" id="2_vik1a"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_vik1a"]
@@ -32,7 +32,7 @@ tile_data = PackedInt32Array(0, 1769472, 8, 65536, 1769472, 11, 131072, 1769472,
 tile_data = PackedInt32Array(0, 1048576, 268435463, 1, 1114112, 268435463, 2, 1179648, 268435463, 3, 1245184, 268435463)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vik1a"]
-texture = ExtResource("1_tuhfm")
+texture = ExtResource("1_myudb")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -6, 16, -6, 16, 16, -16, 16)

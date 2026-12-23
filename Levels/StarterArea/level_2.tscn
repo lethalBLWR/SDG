@@ -2,15 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://bwx45khberj6a" path="res://Assets/Props/grass_animation.tscn" id="2_1b2ti"]
 [ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="2_1y8me"]
-[ext_resource type="Texture2D" uid="uid://cdsasesmct8mw" path="res://Assets/Tilesets/pixel-sky-backgrounds-byCaniaEast/nightbackgroundwithmoon.png" id="3_0wwjh"]
+[ext_resource type="Texture2D" uid="uid://cdsasesmct8mw" path="res://Assets/Tilesets/BackroundSprites/nightbackgroundwithmoon.png" id="3_0wwjh"]
 [ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="3_n7ypv"]
 [ext_resource type="PackedScene" uid="uid://g2xjqbqo42dv" path="res://Assets/Props/backward_grass.tscn" id="3_ssedc"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="4_dw2sn"]
-[ext_resource type="Texture2D" uid="uid://b2ogpjseavg12" path="res://Assets/Tilesets/pixel-sky-backgrounds-byCaniaEast/allbackgroundstars.png" id="4_ftvg4"]
-[ext_resource type="Texture2D" uid="uid://do72hbodhrl1v" path="res://Assets/Tilesets/pixel-sky-backgrounds-byCaniaEast/dawnbackground.png" id="5_ftvg4"]
+[ext_resource type="Texture2D" uid="uid://b2ogpjseavg12" path="res://Assets/Tilesets/BackroundSprites/allbackgroundstars.png" id="4_ftvg4"]
+[ext_resource type="Texture2D" uid="uid://do72hbodhrl1v" path="res://Assets/Tilesets/BackroundSprites/dawnbackground.png" id="5_ftvg4"]
 [ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="9_0wwjh"]
 [ext_resource type="Texture2D" uid="uid://lcwol4n3rnu4" path="res://Assets/Sprites/moon.png" id="9_e0m5c"]
-[ext_resource type="Texture2D" uid="uid://xme34mhxqy4m" path="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/light_stream.jpg" id="10_2f34b"]
+[ext_resource type="Texture2D" uid="uid://xme34mhxqy4m" path="res://Assets/Tilesets/Sprites/light_stream.jpg" id="10_2f34b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6tg4l"]
 atlas = ExtResource("3_0wwjh")

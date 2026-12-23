@@ -2,18 +2,15 @@ extends Node
 
 #Ignoring errors so console doesn't give too many warnings
 @warning_ignore("unused_signal")
-signal player_interacted(player : Player) 
+signal player_interacted(player : Player)
 @warning_ignore("unused_signal")
-signal player_healed(healing_amount : float) 
-
+signal player_healed(healing_amount : float)
 
 @warning_ignore("unused_signal")
 signal input_hint_changed(hint : String)
 
-
 @warning_ignore("unused_signal")
-signal player_health_changed(hp : float, max_hp : float) 
-
+signal player_health_changed(hp : float, max_hp : float)
 
 @warning_ignore("unused_signal")
 signal back_to_title_screen()

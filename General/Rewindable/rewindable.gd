@@ -6,20 +6,32 @@ class_name Rewindable extends Area2D
 # direction = away from the player, left or right
 signal rewound(direction : Vector2)
 
+
+#region / constant variables
 # Physics layer 10. Only the player's RewindArea looks at this layer
 const REWINDABLE_LAYER : int = 10
+#endregion
 
+
+#region / export variables
 # Turn off while the object shouldn't react, like before a flower blooms
 @export var can_be_rewound : bool = true
+
 # The sprite (or parent of several sprites) that shows the colors below. Optional
 @export var tint_target : CanvasItem
+
 # Tells the player "this can be rewound"
 @export var rewindable_color : Color = Color("#E0807A")
+
 # Tells the player "the rewind worked"
 @export var rewound_color : Color = Color("#7FC4A4")
+#endregion
 
+
+#region / standard variables
 # True after a rewind, until reset() is called. Stops it from being rewound twice
 var is_rewound : bool = false
+#endregion
 
 
 func _ready() -> void:
@@ -32,12 +44,15 @@ func _ready() -> void:
 
 # Called by the player's RewindArea. Returns true if it worked
 func rewind(direction : Vector2) -> bool:
-	if !can_be_rewound || is_rewound:
+	if(!can_be_rewound || is_rewound):
 		return false
+
 	is_rewound = true
 	update_tint()
+
 	_on_rewound(direction)
 	rewound.emit(direction)
+
 	return true
 
 
@@ -57,5 +72,5 @@ func current_color() -> Color:
 
 
 func update_tint() -> void:
-	if tint_target:
+	if(tint_target):
 		tint_target.modulate = current_color()

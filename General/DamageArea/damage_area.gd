@@ -2,24 +2,34 @@
 class_name DamageArea extends Area2D
 
 signal damage_taken(attack_area)
+
+
+#region / export variables
 @export var audio : AudioStream
+#endregion
+
+
+#region / standard variables
 # True for a short time after a hit, so nothing can hit twice in a row
 var _invulnerable : bool = false
+#endregion
 
 
-	
-	
-	
-func take_damage(attack_area : AttackArea) -> void: 
+func take_damage(attack_area : AttackArea) -> void:
 	if(_invulnerable):
 		return
+
 	damage_taken.emit(attack_area)
+
 	if(audio):
 		Audio.play_spatial_sound(audio,global_position)
+
 	pass
+
 
 func make_invulnerable(duration : float = 1.0) -> void:
 	_invulnerable = true
+
 	# Hits arrive in the middle of a physics step, so wait until it ends
 	# before turning the area off
 	set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)

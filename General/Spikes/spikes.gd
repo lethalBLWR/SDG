@@ -3,7 +3,10 @@ class_name Spikes extends TileMapLayer
 # hurts the player and sends them back to the last safe ground. TileMapLayers
 # that are children of this one count too
 
+
+#region / export variables
 @export_range(0.0, 100.0, 0.5, "or_greater", "suffix:hp") var damage : float = 5.0
+#endregion
 
 
 func _ready() -> void:
@@ -14,7 +17,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	var player : Player = get_tree().get_first_node_in_group("Player")
-	if player && is_touching(player):
+	if(player && is_touching(player)):
 		player.respawn_tracker.respawn(damage)
 
 
@@ -23,6 +26,7 @@ func _physics_process(_delta: float) -> void:
 func is_touching(player : Player) -> bool:
 	for i in player.get_slide_collision_count():
 		var hit : Node = player.get_slide_collision(i).get_collider()
-		if hit == self || is_ancestor_of(hit):
+		if(hit == self || is_ancestor_of(hit)):
 			return true
+
 	return false

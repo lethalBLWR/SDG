@@ -3,69 +3,93 @@ class_name Cannon extends Node2D
 # Shoots projectiles that the player can rewind back at it.
 # @tool runs this in the editor too, only so the barrel shows where it's aiming
 
+
+#region / constant variables
+# How far the barrel kicks back after a shot, in pixels
+const RECOIL : float = 10.0
+
+# The player's position is at their feet, so aim this much higher
+const PLAYER_CENTER : Vector2 = Vector2(0, -59)
+#endregion
+
+
+#region / export variables
 @export var projectile_scene : PackedScene
+
 # How much hp a shot takes from the player
 @export var damage : float = 1.0
+
 # 0 = right, -90 = up, 180 = left
 @export_range(-180.0, 180.0, 1.0, "suffix:°") var aim_angle : float = 180.0 :
 	set(value):
 		aim_angle = value
 		update_barrel()
+
 # Follow the player instead of always using Aim Angle
 @export var aim_at_player : bool = false
 @export_range(0.2, 10.0, 0.1, "suffix:s") var fire_delay : float = 2.0
+
 # The barrel glows for this long before a shot. The aim is locked during it, so
 # the player always has time to react
 @export_range(0.0, 2.0, 0.05, "suffix:s") var warning_time : float = 0.5
+
 # Only fires while the player is this close. 0 = always fires
 @export_range(0.0, 3000.0, 10.0, "or_greater", "suffix:px") var fire_range : float = 900.0
+
 # 0 = can't be destroyed
 @export var health : float = 3.0
 @export var fire_audio : AudioStream
+#endregion
 
-# How far the barrel kicks back after a shot, in pixels
-const RECOIL : float = 10.0
-# The player's position is at their feet, so aim this much higher
-const PLAYER_CENTER : Vector2 = Vector2(0, -59)
 
+#region / standard variables
 var timer : float = 0.0
 var is_destroyed : bool = false
 var recoil_tween : Tween
 var hit_tween : Tween
+#endregion
 
+
+#region / on-ready variables
 @onready var barrel: Node2D = $Barrel
+
 # Separate from Barrel, so the recoil doesn't change where shots come from
 @onready var barrel_art: Node2D = $Barrel/Art
 @onready var muzzle: Marker2D = $Barrel/Muzzle
+
 # Typed as Area2D because DamageArea scripts don't run in the editor, and this one does
 @onready var damage_area: Area2D = $DamageArea
+#endregion
 
 
 func _ready() -> void:
 	update_barrel()
-	if Engine.is_editor_hint():
+	if(Engine.is_editor_hint()):
 		return
 	damage_area.damage_taken.connect(_on_damage_taken)
 
 
 func _physics_process(delta: float) -> void:
-	if Engine.is_editor_hint() || is_destroyed:
+	if(Engine.is_editor_hint() || is_destroyed):
 		return
 
 	var is_warning : bool = timer >= fire_delay - warning_time
+
 	# Once the warning started the shot always comes, even if the player leaves
-	if !is_warning:
+	if(!is_warning):
 		var player : Player = get_target()
-		if player == null:
+		if(player == null):
 			timer = 0
 			return
-		if aim_at_player:
+
+		if(aim_at_player):
 			var target : Vector2 = player.global_position + PLAYER_CENTER
 			barrel.global_rotation = (target - barrel.global_position).angle()
 
 	timer += delta
 	update_warning()
-	if timer >= fire_delay:
+
+	if(timer >= fire_delay):
 		timer = 0
 		update_warning()
 		fire()
@@ -74,25 +98,31 @@ func _physics_process(delta: float) -> void:
 # The player, or null if there is nobody to shoot at
 func get_target() -> Player:
 	var player : Player = get_tree().get_first_node_in_group("Player")
-	if player == null || player.hp <= 0:
+	if(player == null || player.hp <= 0):
 		return null
-	if fire_range > 0 && global_position.distance_to(player.global_position) > fire_range:
+
+	if(fire_range > 0 && global_position.distance_to(player.global_position) > fire_range):
 		return null
+
 	return player
 
 
 func fire() -> void:
 	var projectile : RewindableProjectile = projectile_scene.instantiate()
+
 	# A sibling and not a child, so shots stay when the cannon is destroyed
 	add_sibling(projectile)
 	projectile.global_position = muzzle.global_position
+
 	projectile.attack_area.damage = damage
 	projectile.launch(Vector2.from_angle(barrel.global_rotation))
-	if fire_audio:
+
+	if(fire_audio):
 		Audio.play_spatial_sound(fire_audio, muzzle.global_position)
 
-	if recoil_tween:
+	if(recoil_tween):
 		recoil_tween.kill()
+
 	barrel_art.position.x = -RECOIL
 	recoil_tween = create_tween()
 	recoil_tween.tween_property(barrel_art, "position:x", 0.0, 0.25)
@@ -100,7 +130,7 @@ func fire() -> void:
 
 func update_barrel() -> void:
 	# Inspector values load before the child nodes are ready
-	if !is_node_ready():
+	if(!is_node_ready()):
 		return
 	barrel.rotation_degrees = aim_angle
 
@@ -108,33 +138,37 @@ func update_barrel() -> void:
 # Fades the barrel to the same color as the shot
 func update_warning() -> void:
 	var strength : float = 0.0
-	if warning_time > 0:
+	if(warning_time > 0):
 		strength = clampf((timer - (fire_delay - warning_time)) / warning_time, 0.0, 1.0)
 	barrel_art.modulate = Color.WHITE.lerp(Color("#FF8C80"), strength)
 
 
 # Rewound shots and the player's sword both end up here
 func _on_damage_taken(attack_area : AttackArea) -> void:
-	if is_destroyed:
+	if(is_destroyed):
 		return
+
 	VisualEffects.hit_dust(damage_area.global_position)
-	if hit_tween:
+	if(hit_tween):
 		hit_tween.kill()
+
 	modulate = Color(2, 2, 2)
 	hit_tween = create_tween()
 	hit_tween.tween_property(self, "modulate", Color.WHITE, 0.2)
 
-	if health <= 0:
+	if(health <= 0):
 		return
+
 	health -= attack_area.damage
-	if health <= 0:
+	if(health <= 0):
 		destroy()
 
 
 func destroy() -> void:
 	is_destroyed = true
-	if hit_tween:
+	if(hit_tween):
 		hit_tween.kill()
+
 	var tween : Tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.4)
 	tween.tween_callback(queue_free)

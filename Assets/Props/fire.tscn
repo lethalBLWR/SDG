@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bph0dlqh7c45e"]
 
-[ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/forgotten_forest_example_tileset.png" id="1_a6fnb"]
+[ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/forgotten_forest_example_tileset.png" id="1_a6fnb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_774tf"]
 atlas = ExtResource("1_a6fnb")

@@ -1,41 +1,50 @@
-
 @icon("res://Assets/icons/attack_area.svg")
 class_name AttackArea extends Area2D
 
-@export var damage : float = 1
-var _attack_id : int = 0
 
+#region / export variables
+@export var damage : float = 1
 
 @export_group("Hitbox")
 @export var hitbox_size : Vector2 = Vector2(127.75, 42.25) :
 	set(value):
 		hitbox_size = value
 		update_hitbox()
+
 @export var hitbox_offset : Vector2 = Vector2(61.125, -58.125) :
 	set(value):
 		hitbox_offset = value
 		update_hitbox()
+#endregion
 
+
+#region / standard variables
+var _attack_id : int = 0
+#endregion
+
+
+#region / on-ready variables
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
+#endregion
 
 
 func _ready() -> void:
-	
 	collision_shape.shape = collision_shape.shape.duplicate()
 	update_hitbox()
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_body_entered)
-	
+
 	visible = false
-	monitorable = false 
+	monitorable = false
 	monitoring = false
 	pass
-	
+
 
 func _on_body_entered(body : Node2D) -> void:
-	if(body is DamageArea): 
+	if(body is DamageArea):
 		body.take_damage(self)
 		pass
+
 
 func activate(duration : float = 0.1) -> void:
 	_attack_id += 1
@@ -44,24 +53,27 @@ func activate(duration : float = 0.1) -> void:
 
 
 func _end_attack(id : int) -> void:
-	if (id == _attack_id):
+	if(id == _attack_id):
 		set_active(false)
-	
-func set_active(value : bool = true) -> void: 
+
+
+func set_active(value : bool = true) -> void:
 	monitoring = value
 	visible = value
 	pass
-	
-	
+
+
 func flip(direction_x : float) -> void:
 	if(direction_x > 0):
 		scale.x = 1
 	elif(direction_x < 0):
-		scale.x = -1 
+		scale.x = -1
+
 
 func update_hitbox() -> void:
 	# Inspector values load before the child nodes are ready
-	if !is_node_ready():
+	if(!is_node_ready()):
 		return
+
 	collision_shape.shape.size = hitbox_size
 	collision_shape.position = hitbox_offset

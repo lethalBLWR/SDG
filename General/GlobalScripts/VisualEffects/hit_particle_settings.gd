@@ -1,5 +1,8 @@
 class_name HitParticleSettings extends Resource
 
-@export var count : int = 8 
+
+#region / export variables
+@export var count : int = 8
 @export var color : Color = Color.WHITE
-@export var texture : Texture2D 
+@export var texture : Texture2D
+#endregion

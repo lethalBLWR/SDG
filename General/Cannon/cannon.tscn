@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://d0mpsckshk8y1" path="res://General/Cannon/cannon.gd" id="1_cannon"]
 [ext_resource type="PackedScene" path="res://General/Rewindable/rewindable_projectile.tscn" id="2_proj"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="3_damage"]
-[ext_resource type="AudioStream" uid="uid://dq3x5oquoh1u1" path="res://audio/ui_audio/boom.wav" id="4_boom"]
-[ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://audio/ui_audio/hit.wav" id="5_hit"]
+[ext_resource type="AudioStream" uid="uid://dq3x5oquoh1u1" path="res://Assets/audio/ui_audio/boom.wav" id="4_boom"]
+[ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://Assets/audio/ui_audio/hit.wav" id="5_hit"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cannon"]
 size = Vector2(72, 76)

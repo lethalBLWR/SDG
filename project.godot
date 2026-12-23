@@ -16,7 +16,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 [audio]
 
-buses/default_bus_layout="uid://dcg6xmtjkv2ed"
+buses/default_bus_layout=""
 
 [autoload]
 

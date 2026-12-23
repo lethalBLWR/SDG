@@ -1,12 +1,15 @@
 @icon("res://player/states/state.svg")
 class_name PlayerState extends Node
 
+
+#region / standard variables
 var player : Player
 var next_state : PlayerState
+#endregion
 
-#region / state preferences
+
+#region / on-ready variables
 # reference to all other states
-
 @onready var idle: PlayerStateIdle = %Idle
 @onready var run: PlayerStateRun = %Run
 @onready var jump: PlayerStateJump = %Jump
@@ -19,35 +22,39 @@ var next_state : PlayerState
 @onready var dash : PlayerStateDash = %Dash
 @onready var wall_jump : PlayerStateWallJump = %WallJump
 @onready var rewind : PlayerStateRewind = %Rewind
-
-
 #endregion
+
 
 #what happens when the state is initialized?
 func init() -> void:
 	pass
-	
+
+
 # Can the player switch into this state right now? States can override this
 func can_enter() -> bool:
 	return true
-	
+
+
 #what happens when we enter this state?
 func enter() -> void:
 	pass
-	
+
+
 #what happens when we exit this state?
 func exit() -> void:
 	pass
-	
+
+
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
 	return next_state
-	
+
+
 #what happens each process tick of this state?
 func process(_delta: float) -> PlayerState:
 	return next_state
-	
+
+
 #what happens each physics_process tick of this state?
 func physics_process(_delta: float) -> PlayerState:
 	return next_state
-	

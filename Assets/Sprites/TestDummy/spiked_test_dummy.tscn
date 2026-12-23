@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cglmm1rl3twcm" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX4.png" id="16_sujhx"]
 [ext_resource type="Texture2D" uid="uid://cocqqv2td8ws1" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX5.png" id="17_2f2ie"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="25_alwaw"]
-[ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://audio/ui_audio/hit.wav" id="26_iprk7"]
+[ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://Assets/audio/ui_audio/hit.wav" id="26_iprk7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_25gfp"]
 atlas = ExtResource("2_vc3b4")

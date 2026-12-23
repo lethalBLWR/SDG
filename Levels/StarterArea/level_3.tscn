@@ -5,16 +5,16 @@
 [ext_resource type="PackedScene" uid="uid://bph0dlqh7c45e" path="res://Assets/Props/fire.tscn" id="3_7fqa1"]
 [ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="3_mxnym"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="4_7fqa1"]
-[ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://player/player.tscn" id="4_qarj8"]
-[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://audio/music/music_auto_trigger.gd" id="7_uctq5"]
-[ext_resource type="AudioStream" uid="uid://bdr6lxiq776gf" path="res://audio/music/dungeon_01.ogg" id="8_f723h"]
+[ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://Player/player.tscn" id="4_qarj8"]
+[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://Assets/audio/music/music_auto_trigger.gd" id="7_uctq5"]
+[ext_resource type="AudioStream" uid="uid://bdr6lxiq776gf" path="res://Assets/audio/music/dungeon_01.ogg" id="8_f723h"]
 [ext_resource type="PackedScene" uid="uid://cqfnwyuroljhu" path="res://General/DoorAndSwitch/door.tscn" id="9_i7xuy"]
 [ext_resource type="PackedScene" uid="uid://df6b2enmjxbht" path="res://General/DoorAndSwitch/switch.tscn" id="10_ebcoh"]
 [ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="11_ebcoh"]
 [ext_resource type="Script" uid="uid://dhve1hvqt238e" path="res://General/Spikes/spikes.gd" id="12_spikes"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8sv3b"]
-size = Vector2(3394, 553)
+size = Vector2(4000, 64)
 
 [node name="Level3" type="Node2D" unique_id=916880772]
 position = Vector2(40, 0)
@@ -360,6 +360,5 @@ size = Vector2(4000, 64)
 metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OutOfBounds" unique_id=1791943029]
-position = Vector2(703, 244.5)
 shape = SubResource("RectangleShape2D_8sv3b")
 debug_color = Color(1, 0.1, 0.2, 0.45)

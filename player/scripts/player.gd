@@ -7,149 +7,157 @@ class_name Player extends CharacterBody2D
 # process_function
 # phyiscs_process_function
 
-#Notable Things to Remeber: 
+#Notable Things to Remeber:
 # Character is 15 tiles tall/ 118 pixels
 # 70 pixels wide
 #Roughly 9 tiles
-# Tile per pixel is 9 
+# Tile per pixel is 9
 
-# Hit box: 
+# Hit box:
 # Radius of hit box: 21 pixels
 # Height 118 pixels
 
 # Tiles are roughly 28 pixels
+
+
 #region / signals
-
-
 signal damage_taken
-
-
-
-
-
-
 #endregion
 
-#region / on-ready variables
-# $Sprite is the relative path of the character's sprite 2D
-
-
-# Here is a variable named sprite that holds 
-# the character sprite
-
-@onready var sprite: PlayerSprite = $Sprite2D
-# This is one of two collision shapes that deal with the 
-# player. In this case, it acts the collision box 
-# for when the player is standing/running
-@onready var attack_sprite: Sprite2D = %AttackSprite2D
-
-@onready var collision_stand: CollisionShape2D = $CollisionStand
-
-
-
-# This variable holds a one way shape cast, which scans 
-# underneath a region of space. Note: it is more 
-# computationally heavy and should not be used for a lot
-# of platforms. Use a ray cast instead because it is a 
-# straight line versus this is a full body. 
-@onready var one_way_platform_shape_cast: ShapeCast2D = $OneWayPlatformShapeCast
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var attack_area: AttackArea = $AttackArea
-@onready var da_stand: CollisionShape2D = %DAStand
-
-
-#endregion
-# Added random comment
 
 #region / export variables
 # @export exposes these as editable fields in the Godot Inspector
+
+# Movement
 @export var move_speed : float = 900
 @export var jump_velocity : float = 550
 @export var max_fall_velocity : float = 450.0
-@onready var drop_timer : Timer = $Timer
-@onready var debug_timer: Timer = %DebugTimer
 @export_range(1.0, 5.0, 0.1) var fall_ease_power : float = 2.0
-#endregion
 
-
-#region / player stats
+# Health
 @export var max_hp : float = 40 :
 	set(value):
 		max_hp = value
+
 		# Lowering max hp should also lower hp if it's now too high
-		if hp > max_hp:
+		if(hp > max_hp):
 			hp = max_hp
+
 		Messages.player_health_changed.emit(hp, max_hp)
+
 @export var hp : float = 40 :
 	set(value):
 		hp = clampf(value, 0, max_hp)
 		Messages.player_health_changed.emit(hp, max_hp)
 
-@export var dash : bool = false 
-@export var rewind : bool = false 
-@export var weapon_swap : bool = false 
-@export var wall_jump : bool = false  
+# Abilities
+@export var dash : bool = false
+@export var rewind : bool = false
+@export var weapon_swap : bool = false
+@export var wall_jump : bool = false
 @export var pocket_anchor : bool = false
 @export var double_jump : bool = false
-var jump_count : int = 0
-var dash_count : int = 0
-@onready var damage_area: DamageArea = %DamageArea
-# Remembers safe ground and respawns the player there (see OutOfBounds)
-@onready var respawn_tracker: RespawnTracker = %RespawnTracker
-
 #endregion
 
-
-#region / state machine variables
-# Hold each player state in an arrray
-var states : Array[PlayerState]
-var current_state : PlayerState :
-	get : return states.front()
-	# previous state is the 
-var previous_state : PlayerState :
-	get : return states[ 1 ]
-#endregion
 
 #region / standard variables
 # This vector starts the direction at 0
 var direction : Vector2 = Vector2.ZERO
 # The last left/right button pressed: -1 = left, 1 = right
 var last_pressed_x : float = 1.0
+
 # This is a constant that describes the gravity that acts on the player,
 # this determines how floaty a player is
 var gravity : float = 800
 # This is a multipler for how heavy the gravity will act on the player
 var gravity_multiplier : float = 1.0
+
+var jump_count : int = 0
+var dash_count : int = 0
 #endregion
+
+
+#region / state machine variables
+# Hold each player state in an arrray
+var states : Array[PlayerState]
+
+var current_state : PlayerState :
+	get : return states.front()
+
+# previous state is the
+var previous_state : PlayerState :
+	get : return states[ 1 ]
+#endregion
+
+
+#region / on-ready variables
+# $Sprite is the relative path of the character's sprite 2D
+
+# Here is a variable named sprite that holds
+# the character sprite
+@onready var sprite: PlayerSprite = $Sprite2D
+@onready var attack_sprite: Sprite2D = %AttackSprite2D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+# This is one of two collision shapes that deal with the
+# player. In this case, it acts the collision box
+# for when the player is standing/running
+@onready var collision_stand: CollisionShape2D = $CollisionStand
+
+# This variable holds a one way shape cast, which scans
+# underneath a region of space. Note: it is more
+# computationally heavy and should not be used for a lot
+# of platforms. Use a ray cast instead because it is a
+# straight line versus this is a full body.
+@onready var one_way_platform_shape_cast: ShapeCast2D = $OneWayPlatformShapeCast
+
+@onready var attack_area: AttackArea = $AttackArea
+@onready var damage_area: DamageArea = %DamageArea
+@onready var da_stand: CollisionShape2D = %DAStand
+
+@onready var drop_timer : Timer = $Timer
+@onready var debug_timer: Timer = %DebugTimer
+
+# Remembers safe ground and respawns the player there (see OutOfBounds)
+@onready var respawn_tracker: RespawnTracker = %RespawnTracker
+#endregion
+# Added random comment
+
 
 func drop_through() -> void:
 	# If the timer is still running, we're already mid-drop,
 	# so don't start another one
-	if !(drop_timer.is_stopped()):   
+	if(!drop_timer.is_stopped()):
 		return
-	# Turn off mask layer 2 (One Way Platform) 
+
+	# Turn off mask layer 2 (One Way Platform)
 	# so the player stops colliding with one-way platforms and falls through.
-	set_collision_mask_value(2, false)  
+	set_collision_mask_value(2, false)
+
 	# Start the drop timer (length set by Wait Time in the Inspector). When it
 	# finishes, _on_timer_timeout() turns mask layer 2 back on."
-	drop_timer.start()                   
-	
+	drop_timer.start()
+
+
 func can_drop_through() -> bool:
-	if  !is_on_floor():
-			# Returning a false statement whenever 
-			return false
+	if(!is_on_floor()):
+		# Returning a false statement whenever
+		return false
+
 	one_way_platform_shape_cast.force_shapecast_update()
-	# returns a boolean of whether the one way plat is colliding with the 
+
+	# returns a boolean of whether the one way plat is colliding with the
 	# player or
 	return one_way_platform_shape_cast.is_colliding()
-		
+
+
 # Chaning the collision layer to the layer that deals with one way platforms
 func _on_timer_timeout() -> void:
-	set_collision_mask_value(2, true)    
-	
-	
+	set_collision_mask_value(2, true)
+
+
 func _ready() -> void:
-	if(get_tree().get_first_node_in_group("Player") != self): 
+	if(get_tree().get_first_node_in_group("Player") != self):
 		# queue_free() only deletes at the end of the frame, so stop this
 		# duplicate from processing (its states array is empty) until then
 		set_process(false)
@@ -157,29 +165,32 @@ func _ready() -> void:
 		set_process_unhandled_input(false)
 		self.queue_free()
 		return
-	# This connects the timer for the one way plat collision and the 
+
+	# This connects the timer for the one way plat collision and the
 	# function that allows for the one way platform to collide with players
 	drop_timer.timeout.connect(_on_timer_timeout)
 	debug_timer.timeout.connect(_on_debug_timer_timeout)
+
 	hp = max_hp
-	
+
 	# Creates the player's states
 	initialize_states()
-	
-	
+
 	# After a scene change, the new level is added after the player and gets
 	# drawn on top of them. A higher z_index keeps the player in front.
 	# level_1 already sets this to 1, but the other levels leave it at 0
 	z_index = 1
+
 	self.call_deferred("reparent", get_tree().root)
-	Messages.player_healed.connect(_on_player_healed) 
+
+	Messages.player_healed.connect(_on_player_healed)
 	Messages.back_to_title_screen.connect(queue_free)
 	damage_area.damage_taken.connect(_on_damage_taken)
-	hp = max_hp  
+	hp = max_hp
 	pass
-	
-	
-# Changes the state based on 
+
+
+# Changes the state based on
 func _unhandled_input(event: InputEvent) -> void:
 	# No pausing, interacting or healing once the player is dead
 	if(current_state is PlayerStateDeath):
@@ -188,39 +199,35 @@ func _unhandled_input(event: InputEvent) -> void:
 	if(event.is_action_pressed("action")):
 		Messages.player_interacted.emit(self)
 	elif(event.is_action_pressed("pause")):
-		
 		get_tree().paused = true
+
 		var pause_menu : PauseMenu = load("res://General/Pause Menu/PauseMenu.tscn").instantiate()
 		add_child(pause_menu)
 		return
-	
-	
-	
+
 	# Remember which way was pressed last (used by face_attack_direction)
 	if(event.is_action_pressed("left")):
 		last_pressed_x = -1.0
 	elif(event.is_action_pressed("right")):
 		last_pressed_x = 1.0
-	
-	# Debug code: 
+
+	# Debug code:
 	if(OS.is_debug_build() && event is InputEventKey && event.pressed):
 		if(event is InputEventKey && event.pressed):
-			if(event.keycode == KEY_MINUS): 
+			if(event.keycode == KEY_MINUS):
 				if(Input.is_key_pressed(KEY_SHIFT)):
 					hp -= 3
-				else: 
+				else:
 					hp -= 10
-			elif(event.keycode == KEY_EQUAL): 
+			elif(event.keycode == KEY_EQUAL):
 				if(Input.is_key_pressed(KEY_SHIFT)):
 					hp += 10
-				else: 
+				else:
 					hp += 3
-	
+
 	change_state( current_state.handle_input( event ))
 
 	pass
-
-
 
 
 func _process(_delta: float) -> void:
@@ -228,32 +235,40 @@ func _process(_delta: float) -> void:
 	change_state( current_state.process( _delta ))
 	pass
 
+
 func _physics_process(_delta: float) -> void:
 	# Gravity gets weaker as the player nears max fall speed, so the fall
 	# curves into terminal velocity instead of stopping at it abruptly
 	var fall_ease : float = 1.0
-	if velocity.y > 0:
+
+	if(velocity.y > 0):
 		# 0 = not falling yet, 1 = at max fall speed
 		var ratio : float = clampf(velocity.y / max_fall_velocity, 0.0, 1.0)
 		fall_ease = 1.0 - pow(ratio, fall_ease_power)
 
 	velocity.y += gravity * _delta * gravity_multiplier * fall_ease
+
 	# Safety net, so the speed can never go above the cap
 	velocity.y = clampf(velocity.y, -10000.0, max_fall_velocity)
+
 	move_and_slide()
 	change_state(current_state.physics_process(_delta))
 	check_death()
 	pass
 
+
 # Checked every physics frame, so anything that lowers hp to 0 can kill the player
 func check_death() -> void:
 	if(hp > 0):
 		return
+
 	# Let the knockback finish first, take_damage.gd goes to Death on its own
 	if(current_state is PlayerStateTakeDamage):
 		return
+
 	# change_state() does nothing if the player is already in Death
 	change_state(%Death)
+
 
 # Called after a save is loaded. The player survives scene changes, so without
 # this they would still be in the Death state
@@ -262,122 +277,142 @@ func revive() -> void:
 		velocity = Vector2.ZERO
 		change_state(%Idle)
 
-# 
+
+#
 func initialize_states() -> void:
 	#Create an empty array to hold the states
 	states = []
+
 	#gather all states
 	for c in $States.get_children():
 		# if the random value c is a playerState, add the
 		# current state to the array of states
-		
-		if c is PlayerState:
+
+		if(c is PlayerState):
 			states.append( c )
 			c.player = self
+
 		pass
+
 	# If there are no states, then exit out of the function
-	if states.size() == 0:
+	if(states.size() == 0):
 		return
-	
+
 	#initialize all states
 	for state in states:
 		# Run the state's init function
 		state.init()
-		
+
 	#set our first state
 	change_state( current_state )
+
 	# Run the current state's enter function
 	current_state.enter()
+
 	# Track the current state's name in a label
 	$Label.text = current_state.name
 	pass
-	
-# Pass to a new state, if the new state is null, leave the current state and 
-# print out a debug log 
+
+
+# Pass to a new state, if the new state is null, leave the current state and
+# print out a debug log
 # state that we just added. If null, exit out of the program
 # Returns a PlayerState
 func change_state( new_state : PlayerState) -> void:
-	if new_state == null:
-		
+	if(new_state == null):
 		return
-	elif new_state == current_state:
+	elif(new_state == current_state):
 		return
+
 	# The new state can refuse, like an attack that is still on cooldown
-	elif !new_state.can_enter():
+	elif(!new_state.can_enter()):
 		return
-	# 
+
+	#
 	# This is the one that will be running all of the states
-	# If in this state, use the exit function of that state 
-	# and run it 
-	if current_state:
+	# If in this state, use the exit function of that state
+	# and run it
+	if(current_state):
 		current_state.exit()
-		
-		
+
 	# Adds the new state to the front of the array
 	# array, making it the current state
 	states.push_front( new_state )
+
 	# Call the enter function of the current state
 	current_state.enter()
-	# Change the array size to 3 to limit how many states 
+
+	# Change the array size to 3 to limit how many states
 	# there can be at any given time
 	states.resize( 3 )
-	# Keep a label that holds the current state's name. 
+
+	# Keep a label that holds the current state's name.
 	# This name is then going to be displayed, above the
-	# player 
+	# player
 	$Label.text = current_state.name
 	pass
-	
+
+
 func update_direction() -> void:
-	# Updates what the previous direction is based on what the current 
+	# Updates what the previous direction is based on what the current
 	# direction is
 	var prev_direction : Vector2 = direction
+
 	var x_axis = Input.get_axis("left", "right")
 	var y_axis = Input.get_axis("up", "down")
 	direction = Vector2(x_axis, y_axis)
-	if prev_direction.x != direction.x:
+
+	if(prev_direction.x != direction.x):
 		face(direction.x)
+
 	pass
+
 
 # Turns the body, sword and attack area together. 0 keeps the current facing
 func face(direction_x : float) -> void:
 	attack_area.flip(direction_x)
+
 	# Left Direction
-	if direction_x < 0:
+	if(direction_x < 0):
 		# Allows for the sprite to be flipped
 		sprite.flip_h = true
 		attack_sprite.flip_h = true
-		attack_sprite.position.x = -24 
-	
+		attack_sprite.position.x = -24
+
 	#Right Direction
-	elif direction_x > 0:
+	elif(direction_x > 0):
 		sprite.flip_h = false
 		attack_sprite.flip_h = false
 		attack_sprite.position.x = 24
+
 
 # Called at the start of every swing, so the attack goes the way the player is pressing
 func face_attack_direction() -> void:
 	# Read the input now instead of waiting for the next _process()
 	update_direction()
+
 	# Left and right held together cancel out to 0, so use whichever was pressed last
-	if Input.is_action_pressed("left") && Input.is_action_pressed("right"):
+	if(Input.is_action_pressed("left") && Input.is_action_pressed("right")):
 		face(last_pressed_x)
+
 
 func _on_debug_timer_timeout() -> void:
 	print("Current state: ", current_state.name)
 
 
-func _on_player_healed(heal_amount : float) -> void: 
-	hp += heal_amount 
+func _on_player_healed(heal_amount : float) -> void:
+	hp += heal_amount
 	pass
-	
-func _on_damage_taken(attack_area : AttackArea) -> void:
+
+
+func _on_damage_taken(incoming_attack : AttackArea) -> void:
 	if(current_state is PlayerStateDeath):
 		return
-	hp -= attack_area.damage
+	hp -= incoming_attack.damage
 	damage_taken.emit()
+
 
 func _can_dash() -> bool:
 	if(dash == false || dash_count > 0):
 		return false
 	return true
-	

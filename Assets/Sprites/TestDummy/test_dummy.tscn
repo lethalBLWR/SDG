@@ -25,7 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://cpa3rdanf2viy" path="res://Assets/Sprites/TestDummy/StunFX/StunFX3.png" id="23_tex"]
 [ext_resource type="Texture2D" uid="uid://bslnv7bblpmik" path="res://Assets/Sprites/TestDummy/StunFX/StunFX4.png" id="24_tex"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="90_damage"]
-[ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://audio/ui_audio/hit.wav" id="91_hit"]
+[ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://Assets/audio/ui_audio/hit.wav" id="91_hit"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_body"]
 animations = [{

@@ -1,19 +1,26 @@
 class_name PlayerStateWallJump extends PlayerState
 
+
+#region / export variables
 # How far the player is held off the wall, in pixels. This is the gap for the hands
 @export var wall_offset : float = 8.0
+
 # Sideways speed of the jump away from the wall
 @export var push_speed : float = 300.0
+
 # How long the push lasts before the player can steer again
 @export_range(0.0, 0.5, 0.01, "seconds") var push_time : float = 0.18
+
 # How long after letting go before the player can grab a wall again
 @export_range(0.0, 1.0, 0.01, "seconds") var regrab_delay : float = 0.2
 
 @export_group("Slip")
 # How long the player can hang on before they start slipping
 @export_range(0.0, 10.0, 0.1, "or_greater", "suffix:s") var slip_delay : float = 1.0
+
 # Top speed of the slip, in pixels per second
 @export var slip_speed : float = 120.0
+
 # How quickly the slip builds up to that speed
 @export var slip_acceleration : float = 300.0
 
@@ -21,25 +28,36 @@ class_name PlayerStateWallJump extends PlayerState
 # These only change how the grab looks, never how the player moves
 # How long the sprite takes to settle on the wall. 0 turns the effect off
 @export_range(0.0, 0.5, 0.01, "suffix:s") var grab_time : float = 0.15
+
 # How far the sprite sinks when grabbing at full fall speed, in pixels
 @export var grab_dip : float = 8.0
+
 # Thinner and taller for a moment, like the hands are taking the player's weight
 @export var grab_squash : Vector2 = Vector2(0.9, 1.05)
+#endregion
 
+
+#region / standard variables
 # The direction the player will jump in, away from the wall: -1 = left, 1 = right
 var jump_dir : float = 1.0
 var push_timer : float = 0.0
 var regrab_timer : float = 0.0
+
 # True after leaving the wall, until the sprite is turned back to the held direction
 var fix_facing : bool = false
+
 # How long the player has been on the wall since the last grab
 var wall_time : float = 0.0
+
 # True while the player is swinging the sword without leaving the wall
 var is_attacking : bool = false
+
 # True while the player is rewinding without leaving the wall
 var is_rewinding : bool = false
+
 # Rewind was pressed mid-swing, so do it as soon as the swing ends
 var rewind_queued : bool = false
+#endregion
 
 
 # Godot's own _physics_process, not the state's physics_process(), because the
@@ -50,21 +68,25 @@ func _physics_process(delta: float) -> void:
 
 	# face() only runs when the held direction changes. The wall turned the player
 	# around without that, so turn them back once the push or dash is over
-	if fix_facing && !is_pushing() && player.current_state != dash:
+	if(fix_facing && !is_pushing() && player.current_state != dash):
 		fix_facing = false
 		player.face(player.direction.x)
 
 
 # The player has to have the ability, and be in the air pressing into a wall
 func can_enter() -> bool:
-	if !player.wall_jump || regrab_timer > 0:
+	if(!player.wall_jump || regrab_timer > 0):
 		return false
-	if !player.is_on_wall_only():
+
+	if(!player.is_on_wall_only()):
 		return false
+
 	var normal : Vector2 = player.get_wall_normal()
+
 	# The normal points away from the wall. Close to 1 or -1 means it isn't a slope
-	if absf(normal.x) < 0.9:
+	if(absf(normal.x) < 0.9):
 		return false
+
 	# Opposite signs = the player is pressing towards the wall
 	return player.direction.x * normal.x < 0
 
@@ -76,6 +98,7 @@ func enter() -> void:
 	push_timer = 0
 	wall_time = 0
 	is_attacking = false
+
 	# Still going if the player grabbed the wall in the middle of a rewind
 	is_rewinding = rewind.is_running
 	rewind_queued = false
@@ -86,6 +109,7 @@ func enter() -> void:
 
 	# Faster falls dip more. Saved before the speed is set to 0
 	var dip : float = grab_dip * clampf(player.velocity.y / player.max_fall_velocity, 0.0, 1.0)
+
 	var start_position : Vector2 = player.global_position
 
 	# Stick: no speed and no gravity
@@ -109,11 +133,13 @@ func exit() -> void:
 	player.gravity_multiplier = 1.0
 	regrab_timer = regrab_delay
 	fix_facing = true
+
 	# Jumping, dashing or getting hit mid-swing cancels the attack
-	if is_attacking:
+	if(is_attacking):
 		is_attacking = false
 		attack.attack_sprite_2d.visible = false
-	if is_rewinding:
+
+	if(is_rewinding):
 		is_rewinding = false
 		rewind.stop()
 
@@ -121,36 +147,44 @@ func exit() -> void:
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
 	# Missed a rewind: stuck until the end lag is over
-	if is_rewinding && rewind.is_in_end_lag():
+	if(is_rewinding && rewind.is_in_end_lag()):
 		return next_state
-	if _event.is_action_pressed("jump"):
+
+	if(_event.is_action_pressed("jump")):
 		# jump.gd does the jump itself and reads the push from here
 		push_timer = push_time
-		if is_rewinding:
+		if(is_rewinding):
 			# Keep the barrier up: do the jump now, and let the Rewind state go on
 			rewind.do_jump()
 			return leave_to_rewind()
+
 		return jump
+
 	# Dashing and attacking are only allowed once the rewind worked
 	var can_act : bool = !is_rewinding || rewind.success
-	if _event.is_action_pressed("dash") && can_act && player._can_dash():
+	if(_event.is_action_pressed("dash") && can_act && player._can_dash()):
 		return dash
+
 	# Swing without leaving this state, so the hands keep holding on.
 	# attack.can_enter() is the same cooldown check a normal attack uses
-	if _event.is_action_pressed("attack") && can_act && attack.can_enter():
+	if(_event.is_action_pressed("attack") && can_act && attack.can_enter()):
 		is_attacking = true
 		attack.do_attack()
+
 		# do_attack() turns towards the held direction, which is the wall
 		player.face(jump_dir)
+
 	# Rewind without letting go, or right after the swing if there is one
-	if _event.is_action_pressed("rewind") && rewind.can_enter() && !is_rewinding:
-		if is_attacking:
+	if(_event.is_action_pressed("rewind") && rewind.can_enter() && !is_rewinding):
+		if(is_attacking):
 			rewind_queued = true
 		else:
 			start_rewind()
+
 	# Let go of the wall
-	if _event.is_action_pressed("down"):
+	if(_event.is_action_pressed("down")):
 		return leave_to_rewind() if is_rewinding else fall
+
 	return next_state
 
 
@@ -158,44 +192,51 @@ func handle_input(_event : InputEvent) -> PlayerState:
 func process(_delta: float) -> PlayerState:
 	# Pressing left or right turns the player, so keep them facing the jump
 	player.face(jump_dir)
+
 	# The swing is over, so go back to holding on
-	if is_attacking && attack.cooldown <= 0:
+	if(is_attacking && attack.cooldown <= 0):
 		is_attacking = false
 		attack.attack_sprite_2d.visible = false
 		play_wall_pose()
-		if rewind_queued:
+		if(rewind_queued):
 			start_rewind()
+
 	return next_state
 
 
 #what happens each physics_process tick of this state?
 func physics_process(_delta: float) -> PlayerState:
 	# Slipped to the ground or off the wall mid-rewind
-	if is_rewinding && (player.is_on_floor() || !is_wall_there()):
+	if(is_rewinding && (player.is_on_floor() || !is_wall_there())):
 		return leave_to_rewind()
+
 	# Slipped all the way down to the ground
-	if player.is_on_floor():
+	if(player.is_on_floor()):
 		return idle
+
 	# The wall is gone: slipped past the bottom of it, or it got destroyed
-	if !is_wall_there():
+	if(!is_wall_there()):
 		return fall
 
 	# Pressing away from the wall lets go of it. Same signs = same direction
-	if player.direction.x * jump_dir > 0:
-		if !is_rewinding:
+	if(player.direction.x * jump_dir > 0):
+		if(!is_rewinding):
 			return fall
-		if !rewind.is_in_end_lag():
+
+		if(!rewind.is_in_end_lag()):
 			return leave_to_rewind()
 
-	if is_rewinding && rewind.tick(_delta):
+	if(is_rewinding && rewind.tick(_delta)):
 		is_rewinding = false
 
 	wall_time += _delta
 	player.velocity.x = 0
-	if is_slipping():
+
+	if(is_slipping()):
 		player.velocity.y = move_toward(player.velocity.y, slip_speed, slip_acceleration * _delta)
 	else:
 		player.velocity.y = 0
+
 	return next_state
 
 
@@ -214,7 +255,7 @@ func leave_to_rewind() -> PlayerState:
 
 func play_wall_pose() -> void:
 	# Placeholder pose (peak of the jump) until a "wall_jump" animation exists
-	if player.animation_player.has_animation("wall_jump"):
+	if(player.animation_player.has_animation("wall_jump")):
 		player.animation_player.play("wall_jump")
 	else:
 		player.animation_player.play("Jump")

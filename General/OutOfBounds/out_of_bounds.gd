@@ -10,6 +10,8 @@ enum DamageType {
 	HEAVY,  # respawns and takes heavy_damage
 }
 
+
+#region / export variables
 @export var damage_type : DamageType = DamageType.NONE
 @export_range(0.0, 100.0, 0.5, "or_greater", "suffix:hp") var light_damage : float = 3.0
 @export_range(0.0, 100.0, 0.5, "or_greater", "suffix:hp") var heavy_damage : float = 10.0
@@ -19,17 +21,20 @@ enum DamageType {
 	set(value):
 		size = value.max(Vector2(4, 4))
 		_update_size()
+#endregion
 
 
 func _ready() -> void:
 	# Set here so it works both as a scene and when added with the + button
 	collision_layer = 256   # Hazard
 	collision_mask = 16     # Player
+
 	_update_size()
 	if(Engine.is_editor_hint()):
 		# Fit a collision shape that gets added by hand later
 		child_entered_tree.connect(_on_child_entered)
 		return
+
 	body_entered.connect(_on_body_entered)
 
 
@@ -39,6 +44,7 @@ func get_damage() -> float:
 			return light_damage
 		DamageType.HEAVY:
 			return heavy_damage
+
 	return 0.0
 
 
@@ -51,15 +57,19 @@ func _update_size() -> void:
 	# The setter can run while the scene is still loading, before the child exists
 	if(!is_node_ready()):
 		return
+
 	var has_shape : bool = false
+
 	for c in get_children():
 		if(c is CollisionShape2D):
 			has_shape = true
 			_fit(c)
+
 	if(!has_shape):
 		var shape_node : CollisionShape2D = CollisionShape2D.new()
 		_fit(shape_node)
 		add_child(shape_node)
+
 	queue_redraw()
 
 
@@ -70,6 +80,7 @@ func _fit(shape_node : CollisionShape2D) -> void:
 	rect.size = size
 	shape_node.shape = rect
 	shape_node.transform = Transform2D.IDENTITY
+
 	# Red instead of Godot's usual teal
 	shape_node.debug_color = Color(1, 0.1, 0.2, 0.45)
 

@@ -2,6 +2,9 @@
 @icon("res://Assets/icons/door.svg")
 
 class_name Door extends Node2D
+
+
+#region / constant variables
 const DOOR_CRASH_AUDIO = preload("uid://ck8vs7npe77s6")
 
 # Measurements taken from the original door.tscn
@@ -12,7 +15,10 @@ const TOP_MARGIN : float = 12.0        # gap between top of art and top of colli
 const BOTTOM_MARGIN : float = 1.0
 const COLLISION_WIDTH : float = 20.0
 const MIN_COLLISION_HEIGHT : float = 6.0
+#endregion
 
+
+#region / export variables
 @export_range(40, 1000, 1, "or_greater", "suffix:px") var height : float = 114.0 :
 	set(value):
 		height = value
@@ -23,23 +29,28 @@ const MIN_COLLISION_HEIGHT : float = 6.0
 	set(value):
 		open_amount = value
 		_update_size()
+#endregion
 
+
+#region / on-ready variables
 @onready var nine_patch_rect: NinePatchRect = %NinePatchRect
 @onready var collision_shape_2d: CollisionShape2D = %CollisionShape2D
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
+#endregion
 
 
 func _ready() -> void:
 	_update_size()
-	if Engine.is_editor_hint():
+	if(Engine.is_editor_hint()):
 		# Re-check the "Requires a Switch node" warning when children change
 		child_entered_tree.connect(_on_children_changed)
 		child_exiting_tree.connect(_on_children_changed)
 		return
+
 	for c in get_children():
-		if c is Switch:
+		if(c is Switch):
 			c.activated.connect(_on_switch_activated)
-			if c.is_open:
+			if(c.is_open):
 				_on_switch_is_open()
 
 
@@ -52,8 +63,9 @@ func _update_size() -> void:
 func _apply_size(visible_height : float) -> void:
 	# Setters can run while the scene is still loading, before the
 	# child nodes exist
-	if !is_node_ready():
+	if(!is_node_ready()):
 		return
+
 	# The top is based on the full height and never moves, so the door
 	# shrinks upward when it opens
 	var top : float = BOTTOM_Y - height
@@ -83,15 +95,17 @@ func _on_children_changed(_node : Node) -> void:
 
 func _get_configuration_warnings() -> PackedStringArray:
 	# Don't warn while editing door.tscn itself
-	if get_tree().edited_scene_root == self:
+	if(get_tree().edited_scene_root == self):
 		return []
-	if _check_for_switch() == false:
+
+	if(_check_for_switch() == false):
 		return ["Requires a Switch node"]
+
 	return []
 
 
 func _check_for_switch() -> bool:
 	for c in get_children():
-		if c is Switch:
+		if(c is Switch):
 			return true
 	return false
