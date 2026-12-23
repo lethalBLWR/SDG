@@ -9484,5 +9484,7 @@ position = Vector2(1087, -375)
 amount = 35
 texture = SubResource("GradientTexture2D_mhgei")
 lifetime = 5.0
+preprocess = 5.0
 randomness = 0.51
+visibility_rect = Rect2(-2100, -900, 4200, 1800)
 process_material = SubResource("ParticleProcessMaterial_8dyvc")
