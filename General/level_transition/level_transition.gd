@@ -37,6 +37,10 @@ func _ready() -> void:
 
 	apply_area_settings()
 
+	# Side exits with no target level yet are just walls
+	if(target_level == "" && (location == SIDE.LEFT || location == SIDE.RIGHT)):
+		_add_wall()
+
 	SceneManager.new_scene_ready.connect(_on_new_scene_ready)
 	SceneManager.load_scene_finished.connect(_on_load_scene_finished)
 
@@ -64,12 +68,29 @@ func _on_load_scene_finished() -> void:
 
 
 func _on_player_entered(player: Node2D) -> void:
-	# Exits with no target level yet are just walls
+	# Nowhere to go yet
 	if(target_level == ""):
 		return
 
 	SceneManager.transition_scene(target_level, target_area_name,
 		get_offset(player), get_level_transition())
+
+
+# Blocks the exit with a solid box that is as big as the Area2D
+func _add_wall() -> void:
+	var rect : RectangleShape2D = RectangleShape2D.new()
+	rect.size = area_2d.get_node("CollisionShape2D").shape.size * area_2d.scale.abs()
+
+	var shape_node : CollisionShape2D = CollisionShape2D.new()
+	shape_node.shape = rect
+	shape_node.position = area_2d.get_node("CollisionShape2D").position * area_2d.scale
+
+	var wall : StaticBody2D = StaticBody2D.new()
+	wall.collision_layer = 1   # Ground
+	wall.collision_mask = 0
+
+	wall.add_child(shape_node)
+	add_child(wall)
 
 
 func apply_area_settings() -> void:

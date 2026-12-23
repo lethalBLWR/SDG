@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="9_0wwjh"]
 [ext_resource type="Texture2D" uid="uid://lcwol4n3rnu4" path="res://Assets/Sprites/moon.png" id="9_e0m5c"]
 [ext_resource type="Texture2D" uid="uid://xme34mhxqy4m" path="res://Assets/Tilesets/Sprites/light_stream.jpg" id="10_2f34b"]
+[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://Assets/audio/music/music_auto_trigger.gd" id="11_music"]
+[ext_resource type="AudioStream" uid="uid://dgvbjccf1s565" path="res://Assets/audio/music/forest_01.ogg" id="12_forest"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6tg4l"]
 atlas = ExtResource("3_0wwjh")
@@ -11147,3 +11149,8 @@ material = SubResource("ShaderMaterial_1uhvk")
 position = Vector2(597.6667, 59.66667)
 scale = Vector2(2, 0.35)
 texture = SubResource("NoiseTexture2D_44qri")
+
+[node name="MusicAutoTrigger" type="Node" parent="."]
+script = ExtResource("11_music")
+track = ExtResource("12_forest")
+metadata/_custom_type_script = "uid://wxldknjwh7cl"

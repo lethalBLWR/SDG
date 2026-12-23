@@ -112,7 +112,6 @@ metadata/_custom_type_script = "uid://b0wd5862hult6"
 
 [node name="Player" parent="." unique_id=1570350992 instance=ExtResource("4_qarj8")]
 position = Vector2(45.505005, 0)
-max_fall_velocity = 550.0
 
 [node name="TransitionL3Left" parent="." unique_id=880911805 instance=ExtResource("4_7fqa1")]
 position = Vector2(-136, 32)
@@ -121,7 +120,7 @@ target_level = "uid://c0mn2iv6qw8jh"
 target_area_name = "TransitionL2Right"
 
 [node name="TransitionL3Right" parent="." unique_id=1628846621 instance=ExtResource("4_7fqa1")]
-position = Vector2(4408, -147)
+position = Vector2(2296, -147)
 size = 7
 location = 1
 

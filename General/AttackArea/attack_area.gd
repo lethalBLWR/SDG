@@ -49,7 +49,9 @@ func _on_body_entered(body : Node2D) -> void:
 func activate(duration : float = 0.1) -> void:
 	_attack_id += 1
 	set_active()
-	get_tree().create_timer(duration).timeout.connect(_end_attack.bind(_attack_id))
+
+	# false = the timer stops while the game is paused
+	get_tree().create_timer(duration, false).timeout.connect(_end_attack.bind(_attack_id))
 
 
 func _end_attack(id : int) -> void:

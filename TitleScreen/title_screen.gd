@@ -43,7 +43,18 @@ func _show_main_menu() -> void:
 	new_game_menu.visible = false
 	load_game_menu.visible = false
 
+	# Nothing to load yet, and the load menu would have no button to select
+	load_menu_button.disabled = !_has_any_save()
+
 	new_menu_button.grab_focus()
+
+
+func _has_any_save() -> bool:
+	for slot in SaveManager.SAVE_SLOTS.size():
+		if(SaveManager.save_file_exists(slot)):
+			return true
+
+	return false
 
 
 func _show_new_game_menu() -> void:

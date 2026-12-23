@@ -173,6 +173,9 @@ func _ready() -> void:
 
 	hp = max_hp
 
+	# The state name above the player is only for testing
+	$Label.visible = OS.is_debug_build()
+
 	# Creates the player's states
 	initialize_states()
 
@@ -212,18 +215,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		last_pressed_x = 1.0
 
 	# Debug code:
+	# - and = change the hp by 3, or by 10 while holding Shift
 	if(OS.is_debug_build() && event is InputEventKey && event.pressed):
-		if(event is InputEventKey && event.pressed):
-			if(event.keycode == KEY_MINUS):
-				if(Input.is_key_pressed(KEY_SHIFT)):
-					hp -= 3
-				else:
-					hp -= 10
-			elif(event.keycode == KEY_EQUAL):
-				if(Input.is_key_pressed(KEY_SHIFT)):
-					hp += 10
-				else:
-					hp += 3
+		var amount : float = 10.0 if event.shift_pressed else 3.0
+
+		if(event.keycode == KEY_MINUS):
+			hp -= amount
+		elif(event.keycode == KEY_EQUAL):
+			hp += amount
 
 	change_state( current_state.handle_input( event ))
 

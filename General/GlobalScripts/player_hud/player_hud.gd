@@ -33,11 +33,14 @@ func _ready() -> void:
 	SceneManager.scene_entered.connect(clear_game_over)
 	SceneManager.scene_entered.connect(_update_visibility)
 
-	# Only for testing, so players never see them in an exported game
-	for b in debug_buttons:
-		b.visible = OS.is_debug_build()
-
+	_show_debug_buttons(true)
 	pass
+
+
+# Only for testing, so players never see them in an exported game
+func _show_debug_buttons(value : bool) -> void:
+	for b in debug_buttons:
+		b.visible = value && OS.is_debug_build()
 
 
 # No health bar or test buttons on the title screen
@@ -62,6 +65,7 @@ func show_game_over() -> void:
 
 	game_over.modulate.a = 0
 	game_over.visible = true
+	_show_debug_buttons(false)
 
 	if(game_over_tween):
 		game_over_tween.kill()
@@ -94,6 +98,7 @@ func clear_game_over(_scene_uid : String) -> void:
 	if(game_over_tween):
 		game_over_tween.kill()
 	game_over.visible = false
+	_show_debug_buttons(true)
 	pass
 
 

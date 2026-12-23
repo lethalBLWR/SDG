@@ -69,7 +69,9 @@ func update_node() -> void:
 				for c in instance.get_children():
 					if(c is LevelBounds):
 						new_size = Vector2(c.width, c.height)
-						indicator_offset = c.position
+
+						# Some levels are moved as a whole, so count that too
+						indicator_offset = c.position + instance.position
 						pass
 					elif(c is LevelTransition):
 						transitions.append(c)
@@ -103,7 +105,7 @@ func create_entrance_data(transitions : Array[LevelTransition]) -> void:
 	entrances_bottom.clear()
 
 	for t in transitions:
-		var pos : Vector2 = (t.position - indicator_offset) / SCALE_FACTOR
+		var pos : Vector2 = (t.position + t.get_parent().position - indicator_offset) / SCALE_FACTOR
 
 		if(t.location == LevelTransition.SIDE.LEFT):
 			var offset : float = clampf(pos.y - 3, 2.0, self.size.y - 5)

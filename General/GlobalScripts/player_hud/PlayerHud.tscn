@@ -53,6 +53,19 @@ func _on_pressed() -> void:
 	player.double_jump = !player.double_jump
 "
 
+[sub_resource type="GDScript" id="GDScript_dust"]
+script/source = "extends Button
+
+
+func _ready() -> void:
+	pressed.connect(_on_pressed)
+
+
+func _on_pressed() -> void:
+	var pos : Vector2 = get_tree().get_first_node_in_group(\"Player\").global_position
+	VisualEffects.land_dust(pos)
+"
+
 [node name="PlayerHud" type="CanvasLayer" unique_id=107019414]
 script = ExtResource("1_ujrf5")
 
@@ -178,7 +191,7 @@ offset_bottom = 127.0
 theme_override_font_sizes/font_size = 56
 text = "Test Dust"
 focus_mode = 0
-script = SubResource("GDScript_3y06q")
+script = SubResource("GDScript_dust")
 
 [node name="TestParticle" type="Button" parent="." unique_id=278882692]
 z_index = 2

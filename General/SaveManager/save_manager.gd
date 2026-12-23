@@ -53,8 +53,8 @@ func _create_new_game_save(slot  : int) -> void:
 		"scene_path" : new_game_scene,
 		"x" : -295,
 		"y" : -25,
-		"hp" : 20,
-		"max_hp" : 20,
+		"hp" : 40,
+		"max_hp" : 40,
 		"dash" : false,
 		"rewind" : false,
 		"weapon_swap" : false,
@@ -117,7 +117,7 @@ func load_game(save : int) -> void:
 
 	var save_file = FileAccess.open(get_file_name(save), FileAccess.READ)
 	var parsed_data = JSON.parse_string(save_file.get_line())
-	if(parsed_data == null):
+	if(parsed_data is not Dictionary):
 		push_error("Save file %d is corrupt" % save)   # was `slot`, which doesn't exist
 		return
 
