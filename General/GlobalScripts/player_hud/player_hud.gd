@@ -19,6 +19,8 @@ var game_over_tween : Tween
 @onready var game_over: Control = %GameOver
 @onready var load_button: Button = %LoadButton
 @onready var quit_button: Button = %QuitButton
+
+@onready var debug_buttons: Array[Button] = [$TestDust, $TestParticle, $ToggleDoubleJump]
 #endregion
 
 
@@ -29,7 +31,18 @@ func _ready() -> void:
 	load_button.pressed.connect(_on_load_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 	SceneManager.scene_entered.connect(clear_game_over)
+	SceneManager.scene_entered.connect(_update_visibility)
+
+	# Only for testing, so players never see them in an exported game
+	for b in debug_buttons:
+		b.visible = OS.is_debug_build()
+
 	pass
+
+
+# No health bar or test buttons on the title screen
+func _update_visibility(scene_uid : String) -> void:
+	visible = scene_uid != ResourceUID.path_to_uid(SaveManager.TITLE_SCREEN_PATH)
 
 
 func update_health_bar(hp : float, max_hp : float) -> void:

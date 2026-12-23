@@ -2,7 +2,7 @@ class_name PlayerStateDeath extends PlayerState
 
 
 #region / constant variables
-const DEATH_AUDIO = preload("res://audio/ui_audio/death.wav")
+const DEATH_AUDIO = preload("res://Assets/audio/ui_audio/death.wav")
 #endregion
 
 

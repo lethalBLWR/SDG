@@ -14,10 +14,6 @@ config/name="SDG(This is literally just it) Like this is the file"
 run/main_scene="uid://llia643ud580"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
-[audio]
-
-buses/default_bus_layout=""
-
 [autoload]
 
 SceneManager="*uid://sk6n3cu1rbj"

@@ -12,6 +12,9 @@ signal damage_taken(attack_area)
 #region / standard variables
 # True for a short time after a hit, so nothing can hit twice in a row
 var _invulnerable : bool = false
+
+# Counts down the current invulnerability
+var _invulnerable_timer : SceneTreeTimer
 #endregion
 
 
@@ -28,12 +31,22 @@ func take_damage(attack_area : AttackArea) -> void:
 
 
 func make_invulnerable(duration : float = 1.0) -> void:
+	if(_invulnerable && _invulnerable_timer):
+		# The one already running lasts longer, so a dash can't cut it short
+		if(_invulnerable_timer.time_left >= duration):
+			return
+
+		_invulnerable_timer.timeout.disconnect(_end_invulnerable)
+
 	_invulnerable = true
 
 	# Hits arrive in the middle of a physics step, so wait until it ends
 	# before turning the area off
 	set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
-	get_tree().create_timer(duration).timeout.connect(_end_invulnerable)
+
+	# false = the timer stops while the game is paused
+	_invulnerable_timer = get_tree().create_timer(duration, false)
+	_invulnerable_timer.timeout.connect(_end_invulnerable)
 
 
 func _end_invulnerable() -> void:

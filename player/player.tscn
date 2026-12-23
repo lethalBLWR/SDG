@@ -209,9 +209,10 @@ metadata/_snap_enabled = true
 
 [node name="Player" type="CharacterBody2D" unique_id=1570350992 groups=["Player"]]
 collision_layer = 16
+collision_mask = 3
 floor_snap_length = 4.0
 script = ExtResource("1_oul6g")
-move_speed = 300.0
+move_speed = 400.0
 max_fall_velocity = 500.0
 fall_ease_power = 1.0
 dash = true

@@ -58,7 +58,11 @@ func process(_delta: float) -> PlayerState:
 		if(player.hp <= 0):
 			return death
 
-		return idle
+		# Idle gives the jumps and dash back, so only go there from the ground
+		if(player.is_on_floor()):
+			return idle
+
+		return fall
 
 	return null
 

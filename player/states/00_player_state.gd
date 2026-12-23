@@ -1,4 +1,4 @@
-@icon("res://player/states/state.svg")
+@icon("res://Player/states/state.svg")
 class_name PlayerState extends Node
 
 

@@ -14,7 +14,7 @@ var og_energy : float = 1.0
 
 func flicker() -> void:
 	var new_value : float = randf_range(-1,1) * flicker_intensity
-	energy = og_energy * new_value
+	energy = og_energy + new_value
 	await get_tree().create_timer(flicker_frequency +
 	 randf_range(flicker_frequency * -0.3, flicker_frequency * 0.3)).timeout
 	flicker()

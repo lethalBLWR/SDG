@@ -177,6 +177,7 @@ offset_right = 1920.0
 offset_bottom = 127.0
 theme_override_font_sizes/font_size = 56
 text = "Test Dust"
+focus_mode = 0
 script = SubResource("GDScript_3y06q")
 
 [node name="TestParticle" type="Button" parent="." unique_id=278882692]
@@ -187,6 +188,7 @@ offset_right = 1916.0
 offset_bottom = 279.0
 theme_override_font_sizes/font_size = 56
 text = "Test Particles"
+focus_mode = 0
 script = SubResource("GDScript_3y06q")
 particle_settings = ExtResource("3_ef7ai")
 
@@ -197,4 +199,5 @@ offset_right = 1911.0
 offset_bottom = 368.0
 theme_override_font_sizes/font_size = 56
 text = "Toggle Double Jump"
+focus_mode = 0
 script = SubResource("GDScript_x7c3f")

@@ -4,6 +4,7 @@ extends Node
 #region / constant variables
 const CONFIG_FILE_PATH = "user://settings.cfg"
 const TITLE_SCREEN_PATH : String = "res://TitleScreen/TitleScreen.tscn"
+const PLAYER_PATH : String = "res://Player/player.tscn"
 
 const SAVE_SLOTS : Array [String] = [
 	"save_1", "save_2", "save_3"
@@ -144,11 +145,15 @@ func _on_load_scene_ready(_target_name : String, _offset : Vector2) -> void:
 
 
 func set_up_player() -> void:
-	var player : Player = null
+	var player : Player = get_tree().get_first_node_in_group("Player")
 
-	while(!player):
-		player = get_tree().get_first_node_in_group("Player")
-		await get_tree().process_frame
+	# Some levels (like level_2) don't have their own player, so add one when
+	# they are loaded straight from the title screen
+	if(player == null):
+		player = load(PLAYER_PATH).instantiate()
+		get_tree().current_scene.add_child(player)
+
+	await get_tree().process_frame
 
 	player.max_hp = save_data.get("max_hp", 20)
 	player.hp = save_data.get("hp", 20)

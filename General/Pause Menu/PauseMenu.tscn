@@ -132,7 +132,7 @@ offset_top = 130.0
 offset_right = 67.0
 offset_bottom = 145.0
 scale = Vector2(4, 4)
-text = "Abilties"
+text = "Abilities"
 
 [node name="MapLabel" type="Label" parent="Control/PauseScreen" unique_id=318094988]
 unique_name_in_owner = true
@@ -180,13 +180,13 @@ indicator_offset = Vector2(-96, -472)
 modulate = Color(0.4627451, 0.54901963, 0.50980395, 1)
 layout_mode = 0
 offset_left = 524.0
-offset_top = 274.5
+offset_top = 272.0
 offset_right = 678.0
-offset_bottom = 300.5
+offset_bottom = 300.0
 linked_scene = "uid://b3x03ibo40dja"
-entrances_right = Array[float]([11.5])
-entrances_left = Array[float]([21.0])
-indicator_offset = Vector2(-136, -384)
+entrances_right = Array[float]([15.3125])
+entrances_left = Array[float]([23.0])
+indicator_offset = Vector2(-96, -440)
 
 [node name="PlayerIndicator" type="Control" parent="Control/PauseScreen/Map" unique_id=147817703]
 unique_name_in_owner = true
@@ -262,7 +262,7 @@ text = "Back To Title"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
-text = "AudioLevels"
+text = "Audio Levels"
 
 [node name="MusicVContainer" type="HBoxContainer" parent="Control/System/MapAndTitleVContainer" unique_id=2018644386]
 unique_name_in_owner = true

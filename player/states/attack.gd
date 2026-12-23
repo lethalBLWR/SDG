@@ -2,7 +2,7 @@ class_name PlayerStateAttack extends PlayerState
 
 
 #region / constant variables
-const AUDIO_ATTACK = preload("res://audio/ui_audio/whoosh_sword.wav")
+const AUDIO_ATTACK = preload("res://Assets/audio/ui_audio/whoosh_sword.wav")
 #endregion
 
 

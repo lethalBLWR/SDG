@@ -67,7 +67,7 @@ func handle_input(_event : InputEvent) -> PlayerState:
 	if(_event.is_action_pressed("rewind") && rewind.can_enter()):
 		rewind_queued = true
 
-	if(_event.is_action_pressed("jump")):
+	if(_event.is_action_pressed("jump") && can_jump()):
 		return jump
 
 	if(_event.is_action_pressed("down") && player.can_drop_through()):
@@ -102,6 +102,14 @@ func physics_process(_delta: float) -> PlayerState:
 	player.velocity.x = (speed * (time / duration)) * dir
 
 	return next_state
+
+
+# Without a jump left, pressing jump would only cancel the dash
+func can_jump() -> bool:
+	if(player.is_on_floor() || player.jump_count == 0):
+		return true
+
+	return player.double_jump && player.jump_count <= 1
 
 
 # flip_h is on when the player faces left (see face() in player.gd)

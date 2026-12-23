@@ -10978,15 +10978,6 @@ script = ExtResource("9_0wwjh")
 damage_type = 1
 metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
 
-[node name="OutOfBounds3" type="Area2D" parent="." unique_id=1425913735]
-position = Vector2(2488, 248)
-scale = Vector2(21.519997, 1)
-collision_layer = 256
-collision_mask = 16
-script = ExtResource("9_0wwjh")
-damage_type = 1
-metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
-
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1702822043]
 energy = 0.8
 blend_mode = 2

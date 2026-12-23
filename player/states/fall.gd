@@ -39,12 +39,12 @@ func enter() -> void:
 	player.animation_player.pause()
 	player.gravity_multiplier = fall_gravity_multiplier
 
-	# No coyote time after a jump or an air attack, otherwise the player could jump in mid-air
+	# No coyote time after a jump, an air attack or a hit, otherwise the player could jump in mid-air
 	if(player.jump_count == 0):
 		player.jump_count = 1
 
 	var prev : PlayerState = player.previous_state
-	if(prev == jump || prev == attack || prev == dash || prev == rewind):
+	if(prev == jump || prev == attack || prev == dash || prev == rewind || prev == take_damage):
 		coyote_timer = 0
 	else:
 		coyote_timer = coyote_time

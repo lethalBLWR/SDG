@@ -27,5 +27,9 @@ func process(_delta: float) -> PlayerState:
 
 func physics_process(_delta: float) -> PlayerState:
 	if(player.is_on_floor() && buffer_timer <= 0):
+		# Fall does this in its own physics_process(), which gets skipped here
+		VisualEffects.land_dust(player.global_position)
+		land_audio.play()
+
 		return ground
 	return super(_delta)
