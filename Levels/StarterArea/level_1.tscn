@@ -12,7 +12,6 @@
 [ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://audio/music/music_auto_trigger.gd" id="10_3x510"]
 [ext_resource type="AudioStream" uid="uid://dgvbjccf1s565" path="res://audio/music/forest_01.ogg" id="11_4vkce"]
 [ext_resource type="Texture2D" uid="uid://xme34mhxqy4m" path="res://Assets/Tilesets/Sprites/ch_02_world_building_foundations/light_stream.jpg" id="12_4vkce"]
-[ext_resource type="Material" uid="uid://34vqde3o2ccs" path="res://Assets/MaterialsAndShaders/fog_shader_material.tres" id="13_xsrem"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_am72d"]
 texture = ExtResource("7_7agn0")
@@ -9112,26 +9111,38 @@ colors = PackedColorArray(0.20254073, 0.2998757, 0.26184583, 0.5882353, 0.282352
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_y7xip"]
 gradient = SubResource("Gradient_5i23j")
 
-[sub_resource type="Gradient" id="Gradient_xsrem"]
-offsets = PackedFloat32Array(0, 0.5720339, 1)
-colors = PackedColorArray(1, 1, 1, 0, 0.494, 0.65, 0.62659997, 0.19607843, 1, 1, 1, 1)
+[sub_resource type="Shader" id="Shader_4vkce"]
+code = "shader_type canvas_item;
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_7agn0"]
+// How much fog fills the gaps between the clouds
+uniform float thin_fog : hint_range(0.0, 1.0) = 0.15;
+
+// The color and transparency set by Modulate in the Inspector
+varying vec4 tint;
+
+void vertex() {
+	tint = COLOR;
+}
+
+void fragment() {
+	// The noise decides where the clouds are
+	float cloud = smoothstep(0.35, 0.7, texture(TEXTURE, UV).r);
+	// Fade the transparency: invisible at the top, full near the ground
+	float fade = smoothstep(0.0, 0.7, UV.y);
+	COLOR = vec4(tint.rgb, tint.a * mix(thin_fog, 1.0, cloud) * fade);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_groundfog"]
+shader = SubResource("Shader_4vkce")
+shader_parameter/thin_fog = 0.15
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xsrem"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pb07j"]
 height = 128
-noise = SubResource("FastNoiseLite_7agn0")
-color_ramp = SubResource("Gradient_xsrem")
+noise = SubResource("FastNoiseLite_xsrem")
 seamless = true
-normalize = false
-seamless_blend_skirt = 0.5
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5cany"]
-height = 128
-noise = SubResource("FastNoiseLite_7agn0")
-color_ramp = SubResource("Gradient_xsrem")
-seamless = true
-normalize = false
 seamless_blend_skirt = 0.5
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rmxwv"]
@@ -9353,7 +9364,7 @@ offset = Vector2(0, 256)
 modulate = Color(0.77899224, 0.8197178, 0.74345857, 0.68235296)
 z_index = 2
 material = SubResource("CanvasItemMaterial_f2o2v")
-position = Vector2(1147.0092, -1248.7924)
+position = Vector2(1435, -1240.0001)
 rotation = 0.2617994
 scale = Vector2(0.8603851, 3.0738695)
 texture = ExtResource("12_4vkce")
@@ -9376,7 +9387,7 @@ scroll_scale = Vector2(1.2, 1)
 modulate = Color(0.78063995, 0.82, 0.74619997, 0.32941177)
 z_index = 2
 material = SubResource("CanvasItemMaterial_f2o2v")
-position = Vector2(1101.5642, -1260.9694)
+position = Vector2(1438.0001, -1273.0001)
 rotation = 0.2617994
 scale = Vector2(2.0585063, 3.0738697)
 texture = ExtResource("12_4vkce")
@@ -9449,34 +9460,36 @@ texture = ExtResource("12_4vkce")
 offset = Vector2(0, 256)
 
 [node name="FogParallax2D" type="Parallax2D" parent="." unique_id=966501008]
+z_index = 9
 scale = Vector2(3, 3)
-scroll_scale = Vector2(1.3, 1)
-scroll_offset = Vector2(11, -222)
-repeat_size = Vector2(20, 0)
+scroll_scale = Vector2(1.1, 1)
+scroll_offset = Vector2(-3044, -117)
+repeat_size = Vector2(1024, 0)
 autoscroll = Vector2(-25, 0)
-repeat_times = 2
+repeat_times = 3
 
 [node name="FogSprite" type="Sprite2D" parent="FogParallax2D" unique_id=1021378491]
-modulate = Color(0.9, 1, 1, 0.5529412)
-material = ExtResource("13_xsrem")
-position = Vector2(426.00003, 128.33333)
-scale = Vector2(2.2519531, 1)
+modulate = Color(0.9, 1, 1, 0.55)
+material = SubResource("ShaderMaterial_groundfog")
+position = Vector2(512, 22.4)
+scale = Vector2(2, 0.35)
 texture = SubResource("NoiseTexture2D_pb07j")
 
 [node name="FogParallax2D2" type="Parallax2D" parent="." unique_id=1850201754]
+z_index = 9
 scale = Vector2(3, 3)
-scroll_scale = Vector2(1.45, 1)
-scroll_offset = Vector2(11, -222)
-repeat_size = Vector2(20, 0)
-autoscroll = Vector2(-15, 0)
-repeat_times = 2
+scroll_scale = Vector2(1.1, 1)
+scroll_offset = Vector2(-1655, -117)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(-35, 0)
+repeat_times = 3
 
 [node name="FogSprite" type="Sprite2D" parent="FogParallax2D2" unique_id=583849892]
-modulate = Color(0.9, 1, 1, 0.5529412)
-material = ExtResource("13_xsrem")
-position = Vector2(426.00003, 128.33333)
-scale = Vector2(2.2519531, 1)
-texture = SubResource("NoiseTexture2D_5cany")
+modulate = Color(0.9, 1, 1, 0.55)
+material = SubResource("ShaderMaterial_groundfog")
+position = Vector2(512, 22.4)
+scale = Vector2(2, 0.35)
+texture = SubResource("NoiseTexture2D_pb07j")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=2073980145]
 material = SubResource("CanvasItemMaterial_rmxwv")

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cf00tf0gq7m2x"]
+
+[ext_resource type="Script" uid="uid://ckfohhp0wlkoo" path="res://General/GlobalScripts/VisualEffects/foot_fog.gd" id="1_fog"]
+[ext_resource type="Shader" uid="uid://bt6yyvjylyp5u" path="res://General/GlobalScripts/VisualEffects/foot_fog.gdshader" id="2_fog"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fog"]
+noise_type = 3
+frequency = 0.012
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fog"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_fog")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fog"]
+resource_local_to_scene = true
+shader = ExtResource("2_fog")
+shader_parameter/noise = SubResource("NoiseTexture2D_fog")
+shader_parameter/fog_color = Color(0.93, 0.98, 0.97, 0.95)
+shader_parameter/noise_size = 420.0
+shader_parameter/drift_speed = 22.0
+shader_parameter/strength = 1.0
+
+[node name="FootFog" type="Node2D"]
+z_index = 9
+script = ExtResource("1_fog")
+
+[node name="Fog" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_fog")
+offset_left = -230.0
+offset_top = -95.0
+offset_right = 230.0
+offset_bottom = 20.0
+mouse_filter = 2
