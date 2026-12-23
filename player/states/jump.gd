@@ -11,6 +11,7 @@ func enter() -> void:
 	if(player.is_on_floor()):
 		# Buffered jumps skip Idle, so the count has to be reset here too
 		player.jump_count = 0
+		player.dash_count = 0
 		VisualEffects.hit_dust(player.global_position)
 	VisualEffects.jump_dust(player.global_position)
 	player.animation_player.play( "Jump" )
@@ -36,7 +37,7 @@ func exit() -> void:
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
 	
-	if(_event.is_action("dash") && player._can_dash()): 
+	if(_event.is_action_pressed("dash") && player._can_dash()): 
 		return dash
 	if(_event.is_action_pressed("attack")):
 		return attack

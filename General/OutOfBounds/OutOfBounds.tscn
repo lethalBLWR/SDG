@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="1_oob"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_oob"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ffv2d"]
 size = Vector2(256, 64)
 
-[node name="OutOfBounds" type="Area2D"]
+[node name="OutOfBounds" type="Area2D" unique_id=2004147419]
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("1_oob")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_oob")
-debug_color = Color(0.9, 0.1, 0.5, 0.42)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=827852408]
+shape = SubResource("RectangleShape2D_ffv2d")
+debug_color = Color(1, 0.1, 0.2, 0.45)

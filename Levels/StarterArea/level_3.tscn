@@ -353,6 +353,7 @@ collision_layer = 256
 collision_mask = 16
 script = ExtResource("11_ebcoh")
 damage_type = 2
+heavy_damage = 30.0
 size = Vector2(321, 64)
 metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
 
@@ -361,11 +362,12 @@ shape = SubResource("RectangleShape2D_ebcoh")
 debug_color = Color(1, 0.1, 0.2, 0.45)
 
 [node name="OutOfBounds2" type="Area2D" parent="." unique_id=1657082671]
-position = Vector2(2570, 206)
+position = Vector2(700, 39)
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("11_ebcoh")
 damage_type = 2
+heavy_damage = 25.0
 size = Vector2(544.185, 64)
 metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
 

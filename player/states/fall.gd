@@ -48,7 +48,7 @@ func exit() -> void:
 
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
-	if(_event.is_action("dash") && player._can_dash()): 
+	if(_event.is_action_pressed("dash") && player._can_dash()): 
 		return dash
 	
 	if(_event.is_action_pressed("attack")):

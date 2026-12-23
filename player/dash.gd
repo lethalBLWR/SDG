@@ -2,8 +2,8 @@ class_name PlayerStateDash extends PlayerState
 
 const DASH_AUDIO = preload("uid://cc546ym8aah2l")
 @export var duration : float = 0.25
-@export var speed : float = 300.0
-@export var effect_delay : float = 0.05
+@export var speed : float = 1200.0
+@export var effect_delay : float = 0.03
 @onready var damage_area: DamageArea = %DamageArea
 
 var dir : float = 1.0
@@ -23,7 +23,7 @@ func enter() -> void:
 	
 	get_dash_direction()
 	
-	damage_area.make_invulenerable()
+	damage_area.make_invulnerable(duration)
 	Audio.play_spatial_sound(DASH_AUDIO, player.global_position)
 	
 	player.gravity_multiplier = 0.0
@@ -36,7 +36,8 @@ func enter() -> void:
 	
 #what happens when we exit this state?
 func exit() -> void:
-	pass
+	# enter() turned gravity off, so turn it back on
+	player.gravity_multiplier = 1.0
 	
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
@@ -73,9 +74,11 @@ func physics_process(_delta: float) -> PlayerState:
 	player.velocity.x = (speed * (time / duration)) * dir 
 	
 	return next_state
+
+
+# flip_h is on when the player faces left (see face() in player.gd)
 func get_dash_direction() -> void: 
-	
 	if(player.sprite.flip_h == true): 
+		dir = -1.0
+	else:
 		dir = 1.0
-		
-	pass

@@ -85,5 +85,3 @@ func _draw() -> void:
 		return
 	var box : Rect2 = Rect2(-size / 2, size)
 	draw_rect(box, Color(1, 0.2, 0.3), false, 3)
-	var text : String = "%d x %d" % [roundi(size.x), roundi(size.y)]
-	draw_string(ThemeDB.fallback_font, box.position + Vector2(0, -6), text)

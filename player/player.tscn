@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://cskkrdgkavuh8" path="res://player/scripts/respawn_tracker.gd" id="17_respawn"]
 [ext_resource type="AudioStream" uid="uid://dhhhcnl7qvjo5" path="res://audio/ui_audio/jump.wav" id="20_x7c3f"]
 [ext_resource type="AudioStream" uid="uid://bmamhi5ymt182" path="res://audio/ui_audio/land.wav" id="21_bjvpn"]
+[ext_resource type="Script" uid="uid://dc7wo0v364p3g" path="res://player/player_sprite.gd" id="22_sprite"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -196,6 +197,7 @@ script = ExtResource("1_oul6g")
 move_speed = 300.0
 max_fall_velocity = 500.0
 fall_ease_power = 1.0
+dash = true
 double_jump = true
 
 [node name="States" type="Node" parent="." unique_id=902293031]
@@ -246,6 +248,7 @@ scale = Vector2(0.4401036, 0.4401036)
 texture = ExtResource("6_g6k8r")
 hframes = 10
 vframes = 4
+script = ExtResource("22_sprite")
 
 [node name="AttackSprite2D" type="Sprite2D" parent="Sprite2D" unique_id=1419121025]
 unique_name_in_owner = true
