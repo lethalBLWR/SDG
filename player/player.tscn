@@ -190,6 +190,10 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6k8r"]
 size = Vector2(67, 5)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_tutarrow"]
+atlas = ExtResource("9_hg6s5")
+region = Rect2(1023, 0, 13, 13)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ebec5"]
 size = Vector2(53, 34)
 
@@ -206,10 +210,6 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 metadata/_snap_enabled = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tutarrow"]
-atlas = ExtResource("9_hg6s5")
-region = Rect2(1023, 0, 13, 13)
 
 [node name="Player" type="CharacterBody2D" unique_id=1570350992 groups=["Player"]]
 collision_layer = 16
@@ -345,7 +345,7 @@ texture = ExtResource("9_hg6s5")
 hframes = 36
 frame = 15
 
-[node name="TutorialRow" type="HBoxContainer" parent="InputHints"]
+[node name="TutorialRow" type="HBoxContainer" parent="InputHints" unique_id=732307051]
 visible = false
 offset_left = -200.0
 offset_top = -149.0
@@ -355,19 +355,19 @@ mouse_filter = 2
 theme_override_constants/separation = 5
 alignment = 1
 
-[node name="Label" type="Label" parent="InputHints/TutorialRow"]
+[node name="Label" type="Label" parent="InputHints/TutorialRow" unique_id=1769513290]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 text = "Dash"
 
-[node name="Arrow" type="TextureRect" parent="InputHints/TutorialRow"]
+[node name="Arrow" type="TextureRect" parent="InputHints/TutorialRow" unique_id=458657309]
 layout_mode = 2
 mouse_filter = 2
 texture = SubResource("AtlasTexture_tutarrow")
 stretch_mode = 3
 
-[node name="Icons" type="HBoxContainer" parent="InputHints/TutorialRow"]
+[node name="Icons" type="HBoxContainer" parent="InputHints/TutorialRow" unique_id=590432387]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
