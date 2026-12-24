@@ -227,22 +227,38 @@ func _fill_tutorial_row(prompt : TutorialPrompt) -> void:
 
 	if(prompt.icon_sheet):
 		# The prompt has its own PNG
-		for icon in prompt.get_sheet_icons():
+		for icon in prompt.get_sheet_icons(prompt.frames):
+			_add_tutorial_icon(icon, prompt.get_icon_size(icon) * prompt.icon_scale)
+
+		for icon in prompt.get_sheet_icons(prompt.combo_frames):
+			_add_tutorial_plus(prompt)
 			_add_tutorial_icon(icon, prompt.get_icon_size(icon) * prompt.icon_scale)
 	else:
-		_add_action_icons(prompt.actions, prompt.icon_scale)
+		for icon in _get_action_icons(prompt.actions):
+			_add_tutorial_icon(icon, icon.region.size * prompt.icon_scale)
+
+		for icon in _get_action_icons(prompt.combo_actions):
+			_add_tutorial_plus(prompt)
+			_add_tutorial_icon(icon, icon.region.size * prompt.icon_scale)
+
+	for combo_text in prompt.combo_texts:
+		_add_tutorial_plus(prompt)
+		_add_tutorial_text(combo_text)
 
 	tutorial_arrow.visible = prompt.text != "" && tutorial_icons.get_child_count() > 0
 
 
-func _add_action_icons(actions : Array[String], icon_scale : float) -> void:
+func _get_action_icons(actions : Array[String]) -> Array[AtlasTexture]:
+	var icons : Array[AtlasTexture] = []
+
 	for action in actions:
 		# Some actions have no button on a controller, like ui_focus_next
 		if(!HINT_MAP[controller_type].has(action)):
 			continue
 
-		var icon : AtlasTexture = _get_icon(HINT_MAP[controller_type][action])
-		_add_tutorial_icon(icon, icon.region.size * icon_scale)
+		icons.append(_get_icon(HINT_MAP[controller_type][action]))
+
+	return icons
 
 
 func _add_tutorial_icon(texture : Texture2D, icon_size : Vector2) -> void:
@@ -257,6 +273,32 @@ func _add_tutorial_icon(texture : Texture2D, icon_size : Vector2) -> void:
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
 	tutorial_icons.add_child(icon)
+
+
+# The [+] between the parts of a combo
+func _add_tutorial_plus(prompt : TutorialPrompt) -> void:
+	# Nothing in front of it to add to
+	if(tutorial_icons.get_child_count() == 0):
+		return
+
+	var plus : AtlasTexture = prompt.get_plus_icon()
+	_add_tutorial_icon(plus, plus.region.size * prompt.plus_scale)
+
+	# Make its slot wider than the [+] itself, which leaves the empty space on both sides.
+	# The row already puts a little space between its children, so take that off
+	var row_spacing : float = tutorial_icons.get_theme_constant("separation")
+	var plus_rect : TextureRect = tutorial_icons.get_child(-1)
+	plus_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	plus_rect.custom_minimum_size.x += maxf(prompt.plus_spacing - row_spacing, 0) * 2
+
+
+func _add_tutorial_text(words : String) -> void:
+	# A copy of the first text, so the font size, color and outline always match
+	var label : Label = tutorial_label.duplicate()
+	label.text = words
+	label.visible = true
+	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tutorial_icons.add_child(label)
 
 
 # Cuts one icon out of the sheet, without the empty space around the small ones

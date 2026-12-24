@@ -5,15 +5,21 @@ class_name TutorialPrompt extends Area2D
 # like "Dash -> [SHIFT]". The drawing itself happens in input_hints.gd
 #
 # The icons come from the Actions list, or from your own PNG in Icon Sheet
+# The Combo settings add more after a plus, like "Wall Jump -> [SPACE] [+] Wall"
 
 
 #region / constant variables
 # Icons taller than this are shrunk to it, so big art still fits above the player
 const MAX_ICON_HEIGHT : float = 16.0
 
+# The [+] between the parts of a combo
+const PLUS_SHEET : Texture2D = preload("res://Assets/icons/input_icons_tutorial.png")
+const PLUS_REGION : Rect2 = Rect2(995, 1, 11, 11)
+
 # Only for the preview in the editor. The game draws everything twice as big too,
 # because of the scale of InputHints in player.tscn
 const PREVIEW_SCALE : float = 2.0
+const PREVIEW_COLOR : Color = Color(1, 0.85, 0.3)
 const PREVIEW_SPACING : float = 5.0
 const PREVIEW_ICON_SPACING : float = 2.0
 const PREVIEW_ARROW : Texture2D = preload("res://Assets/icons/input_icons_tutorial.png")
@@ -62,8 +68,40 @@ var actions : Array[String] = ["dash"] :
 		frames = value
 		queue_redraw()
 
+@export_group("Combo")
+# More buttons, each with a [+] in front of it. Used with the Actions list
+@export_enum("interact", "attack", "jump", "dash", "rewind", "heal", "left", "right", "up", "down", "pause",
+	"ui_accept", "ui_select", "ui_cancel", "ui_focus_next", "ui_left", "ui_right", "ui_up", "ui_down")
+var combo_actions : Array[String] = [] :
+	set(value):
+		combo_actions = value
+		queue_redraw()
+
+# The same, but used with Icon Sheet. The numbers work like the ones in Frames
+@export var combo_frames : Array[int] = [] :
+	set(value):
+		combo_frames = value
+		queue_redraw()
+
+# Words at the end of the row, each with a [+] in front of it
+@export var combo_texts : Array[String] = [] :
+	set(value):
+		combo_texts = value
+		queue_redraw()
+
+@export_range(0.25, 4.0, 0.05) var plus_scale : float = 1.0 :
+	set(value):
+		plus_scale = value
+		queue_redraw()
+
+# Empty space on both sides of the [+]
+@export_range(0, 32, 0.5, "or_greater", "suffix:px") var plus_spacing : float = 8.0 :
+	set(value):
+		plus_spacing = maxf(value, 0)
+		queue_redraw()
+
 @export_group("Look")
-# Font size of the text
+# Font size of the text and the combo texts
 @export_range(4, 64, 1, "or_greater", "suffix:px") var text_size : int = 16 :
 	set(value):
 		text_size = maxi(value, 1)
@@ -79,7 +117,7 @@ var actions : Array[String] = ["dash"] :
 		icon_scale = value
 		queue_redraw()
 
-# Moves only the icons. Negative x = left, negative y = up
+# Moves the icons and the combo. Negative x = left, negative y = up
 @export var icon_offset : Vector2 = Vector2.ZERO :
 	set(value):
 		icon_offset = value
@@ -118,9 +156,9 @@ func _exit_tree() -> void:
 func _validate_property(property : Dictionary) -> void:
 	var hidden : bool = false
 
-	if(property.name == "actions"):
+	if(property.name in ["actions", "combo_actions"]):
 		hidden = icon_sheet != null
-	elif(property.name in ["horizontal_frames", "vertical_frames", "frames"]):
+	elif(property.name in ["horizontal_frames", "vertical_frames", "frames", "combo_frames"]):
 		hidden = icon_sheet == null
 
 	# Still saved, so nothing is lost when the PNG is removed again
@@ -150,8 +188,8 @@ func _update_size() -> void:
 	queue_redraw()
 
 
-# Cuts the chosen icons out of the PNG. Also used by input_hints.gd
-func get_sheet_icons() -> Array[AtlasTexture]:
+# Cuts the icons with these numbers out of the PNG. Also used by input_hints.gd
+func get_sheet_icons(icon_frames : Array[int]) -> Array[AtlasTexture]:
 	var icons : Array[AtlasTexture] = []
 	if(icon_sheet == null):
 		return icons
@@ -163,7 +201,7 @@ func get_sheet_icons() -> Array[AtlasTexture]:
 	if(image.is_compressed()):
 		image.decompress()
 
-	for frame in frames:
+	for frame in icon_frames:
 		# Skip numbers that aren't in the PNG
 		if(frame < 0 || frame >= horizontal_frames * vertical_frames):
 			continue
@@ -189,6 +227,14 @@ func get_sheet_icons() -> Array[AtlasTexture]:
 	return icons
 
 
+# Cuts the [+] out of its sheet. Also used by input_hints.gd
+func get_plus_icon() -> AtlasTexture:
+	var plus : AtlasTexture = AtlasTexture.new()
+	plus.atlas = PLUS_SHEET
+	plus.region = PLUS_REGION
+	return plus
+
+
 # How big an icon is drawn, before Icon Scale. Also used by input_hints.gd
 func get_icon_size(icon : AtlasTexture) -> Vector2:
 	var icon_size : Vector2 = icon.region.size
@@ -203,11 +249,9 @@ func _draw() -> void:
 	if(!Engine.is_editor_hint()):
 		return
 
-	var color : Color = Color(1, 0.85, 0.3)
 	var box : Rect2 = Rect2(-size / 2, size)
-	draw_rect(box, color, false, 3)
+	draw_rect(box, PREVIEW_COLOR, false, 3)
 
-	var font : Font = ThemeDB.fallback_font
 	var arrow_size : Vector2 = PREVIEW_ARROW_REGION.size * arrow_scale
 	var pos : Vector2 = box.position / PREVIEW_SCALE + Vector2(0, -12)
 
@@ -216,10 +260,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE * PREVIEW_SCALE)
 
 	if(text != ""):
-		var baseline : float = (font.get_ascent(text_size) - font.get_descent(text_size)) / 2
-		draw_string(font, pos + Vector2(0, baseline), text,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, text_size, color)
-		pos.x += font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size).x + PREVIEW_SPACING
+		pos.x += _draw_preview_text(text, pos, text_size) + PREVIEW_SPACING
 
 		draw_texture_rect_region(PREVIEW_ARROW,
 			Rect2(pos - Vector2(0, arrow_size.y / 2), arrow_size), PREVIEW_ARROW_REGION)
@@ -229,11 +270,43 @@ func _draw() -> void:
 
 	if(icon_sheet == null):
 		# These icons depend on the controller, so only show their names
-		draw_string(font, pos + Vector2(0, 5), ", ".join(actions),
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 16, color)
-		return
+		pos.x += _draw_preview_text(", ".join(actions), pos, 16)
+		for action in combo_actions:
+			pos.x += _draw_preview_plus(pos)
+			pos.x += _draw_preview_text(action, pos, 16)
+	else:
+		var icons : Array[AtlasTexture] = get_sheet_icons(frames)
+		for i in icons.size():
+			if(i > 0):
+				pos.x += PREVIEW_ICON_SPACING
+			pos.x += _draw_preview_icon(icons[i], pos)
 
-	for icon in get_sheet_icons():
-		var icon_size : Vector2 = get_icon_size(icon) * icon_scale
-		draw_texture_rect(icon, Rect2(pos - Vector2(0, icon_size.y / 2), icon_size), false)
-		pos.x += icon_size.x + PREVIEW_ICON_SPACING
+		for icon in get_sheet_icons(combo_frames):
+			pos.x += _draw_preview_plus(pos)
+			pos.x += _draw_preview_icon(icon, pos)
+
+	for combo_text in combo_texts:
+		pos.x += _draw_preview_plus(pos)
+		pos.x += _draw_preview_text(combo_text, pos, text_size)
+
+
+# These draw one part of the preview and return how wide it was
+func _draw_preview_text(words : String, pos : Vector2, font_size : int) -> float:
+	var font : Font = ThemeDB.fallback_font
+	var baseline : float = (font.get_ascent(font_size) - font.get_descent(font_size)) / 2
+	draw_string(font, pos + Vector2(0, baseline), words,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, PREVIEW_COLOR)
+	return font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+
+
+func _draw_preview_icon(icon : AtlasTexture, pos : Vector2) -> float:
+	var icon_size : Vector2 = get_icon_size(icon) * icon_scale
+	draw_texture_rect(icon, Rect2(pos - Vector2(0, icon_size.y / 2), icon_size), false)
+	return icon_size.x
+
+
+func _draw_preview_plus(pos : Vector2) -> float:
+	var plus_size : Vector2 = PLUS_REGION.size * plus_scale
+	draw_texture_rect_region(PLUS_SHEET,
+		Rect2(pos + Vector2(plus_spacing, -plus_size.y / 2), plus_size), PLUS_REGION)
+	return plus_size.x + plus_spacing * 2
