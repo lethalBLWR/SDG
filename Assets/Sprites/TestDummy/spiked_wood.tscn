@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://cj1ft150rf47r"]
+
+[ext_resource type="Script" uid="uid://cdvor50v18pdq" path="res://Assets/Sprites/TestDummy/spiked_test_dummy.gd" id="1_4fhlf"]
+[ext_resource type="Texture2D" uid="uid://d0b6p6oudx27w" path="res://Assets/Sprites/props_destructible.png" id="2_mltvg"]
+[ext_resource type="Script" uid="uid://bixyq0yn2vc4j" path="res://General/HazardArea/hazard_area.gd" id="3_30n5c"]
+[ext_resource type="Texture2D" uid="uid://c7vfv2hk1k27b" path="res://Assets/Sprites/TestDummy/HitFX/2/HitFX2.png" id="4_1qiys"]
+[ext_resource type="Texture2D" uid="uid://dr7ha6u2pn8x0" path="res://Assets/Sprites/TestDummy/HitFX/2/HitFX3.png" id="5_bkye0"]
+[ext_resource type="Texture2D" uid="uid://bplrkf10g6wmu" path="res://Assets/Sprites/TestDummy/HitFX/2/HitFX4.png" id="6_tu6lc"]
+[ext_resource type="Texture2D" uid="uid://b03ui87xnqpt2" path="res://Assets/Sprites/TestDummy/HitFX/2/HitFX5.png" id="7_126sp"]
+[ext_resource type="Texture2D" uid="uid://b1g0k5skl4haf" path="res://Assets/Sprites/TestDummy/HitFX/2/HitFX6.png" id="8_j4osj"]
+[ext_resource type="Texture2D" uid="uid://b4ujctwokh3rc" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX1.png" id="9_u1i8j"]
+[ext_resource type="Texture2D" uid="uid://ba3lke2su8h0i" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX2.png" id="10_r8p8h"]
+[ext_resource type="Texture2D" uid="uid://d0qf3gmb7hjpe" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX3.png" id="11_pgnnt"]
+[ext_resource type="Texture2D" uid="uid://cglmm1rl3twcm" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX4.png" id="12_u0tw8"]
+[ext_resource type="Texture2D" uid="uid://cocqqv2td8ws1" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX5.png" id="13_xqjhw"]
+[ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="14_0k3au"]
+[ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://Assets/audio/ui_audio/hit.wav" id="15_4pdme"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0kcd"]
+atlas = ExtResource("2_mltvg")
+region = Rect2(32.932594, 16.995892, 14.180996, 17.75138)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ijoyi"]
+size = Vector2(14, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_br5sg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_1qiys")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_bkye0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tu6lc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_126sp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_j4osj")
+}],
+"loop": 0,
+"name": &"burst",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_u1i8j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_r8p8h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_pgnnt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_u0tw8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_xqjhw")
+}],
+"loop": 0,
+"name": &"spark",
+"speed": 18.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t34re"]
+size = Vector2(14, 18)
+
+[node name="SpikedWood" type="Node2D" unique_id=260532093]
+script = ExtResource("1_4fhlf")
+
+[node name="BodySprite" type="Sprite2D" parent="." unique_id=644427898]
+unique_name_in_owner = true
+position = Vector2(-8, -59.000004)
+texture = SubResource("AtlasTexture_n0kcd")
+
+[node name="HazardArea" type="Area2D" parent="BodySprite" unique_id=117968001]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("3_30n5c")
+damage = 5.0
+hitbox_size = Vector2(12, 18)
+hitbox_offset = Vector2(0, -7)
+metadata/_custom_type_script = "uid://bixyq0yn2vc4j"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodySprite/HazardArea" unique_id=1476596615]
+position = Vector2(0, 3.8146973e-06)
+shape = SubResource("RectangleShape2D_ijoyi")
+debug_color = Color(0.6, 0, 0.009999848, 0.2509804)
+
+[node name="HitFX" type="AnimatedSprite2D" parent="." unique_id=412797897]
+unique_name_in_owner = true
+position = Vector2(-8, -59)
+sprite_frames = SubResource("SpriteFrames_br5sg")
+animation = &"spark"
+
+[node name="StunTimer" type="Timer" parent="." unique_id=1531450062]
+unique_name_in_owner = true
+wait_time = 1.5
+one_shot = true
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=399063419]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("14_0k3au")
+audio = ExtResource("15_4pdme")
+metadata/_custom_type_script = "uid://eoeuaqth3pva"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1763192894]
+position = Vector2(-8, -59)
+shape = SubResource("RectangleShape2D_t34re")
+debug_color = Color(0.10455588, 0, 0.9667674, 0.41960785)

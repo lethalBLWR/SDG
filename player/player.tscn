@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://dt1s5eh4n7thr" path="res://Player/states/attack.gd" id="8_yllr7"]
 [ext_resource type="Script" uid="uid://bylfy2x7753nr" path="res://Player/scripts/input_hints.gd" id="9_8t03j"]
 [ext_resource type="Texture2D" uid="uid://dibpo7ccpuelh" path="res://Assets/Sprites/hero_sword_attack.png" id="9_ebec5"]
-[ext_resource type="Texture2D" uid="uid://bx8wv4r20m32f" path="res://Assets/icons/input_icons.png" id="9_hg6s5"]
+[ext_resource type="Texture2D" uid="uid://dmcmidtbkgjv8" path="res://Assets/icons/input_icons_tutorial.png" id="9_hg6s5"]
 [ext_resource type="Script" uid="uid://c2bq550gdqiwd" path="res://Player/states/take_damage.gd" id="9_wodsf"]
 [ext_resource type="Script" uid="uid://cfeabu5rvxdmo" path="res://Player/states/death.gd" id="10_tqiix"]
 [ext_resource type="Script" uid="uid://vu4k4yb0yeny" path="res://General/AttackArea/attack_area.gd" id="11_2ieo8"]
@@ -207,6 +207,10 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 metadata/_snap_enabled = true
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_tutarrow"]
+atlas = ExtResource("9_hg6s5")
+region = Rect2(1023, 0, 13, 13)
+
 [node name="Player" type="CharacterBody2D" unique_id=1570350992 groups=["Player"]]
 collision_layer = 16
 collision_mask = 3
@@ -338,8 +342,35 @@ script = ExtResource("9_8t03j")
 [node name="Sprite2D" type="Sprite2D" parent="InputHints" unique_id=2116130641]
 position = Vector2(0.5, -139)
 texture = ExtResource("9_hg6s5")
-hframes = 16
+hframes = 36
 frame = 15
+
+[node name="TutorialRow" type="HBoxContainer" parent="InputHints"]
+visible = false
+offset_left = -200.0
+offset_top = -149.0
+offset_right = 201.0
+offset_bottom = -129.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Label" type="Label" parent="InputHints/TutorialRow"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "Dash"
+
+[node name="Arrow" type="TextureRect" parent="InputHints/TutorialRow"]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_tutarrow")
+stretch_mode = 3
+
+[node name="Icons" type="HBoxContainer" parent="InputHints/TutorialRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=165785295]
 collision_layer = 0
