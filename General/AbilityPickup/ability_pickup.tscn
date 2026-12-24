@@ -1,0 +1,253 @@
+[gd_scene format=3 uid="uid://rh71155v4no"]
+
+[ext_resource type="Texture2D" uid="uid://j3y8q5dinwh8" path="res://Assets/Sprites/abilities_v2.png" id="1_kuo3b"]
+[ext_resource type="Script" uid="uid://r4a8bt717uql" path="res://General/Breakables/breakable.gd" id="2_vi5ne"]
+[ext_resource type="Script" uid="uid://bqjvj2pqeo7n2" path="res://General/GlobalScripts/VisualEffects/hit_particle_settings.gd" id="3_fvhy2"]
+[ext_resource type="AudioStream" uid="uid://bq3qo62ofw5k2" path="res://Assets/audio/ui_audio/ability_crack.wav" id="4_1u52v"]
+[ext_resource type="AudioStream" uid="uid://dl3vdner2i88b" path="res://Assets/audio/ui_audio/ability_acquire.wav" id="5_8uy84"]
+[ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="6_o8npr"]
+
+[sub_resource type="Animation" id="Animation_wtlmj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AbiltySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_qemiu"]
+resource_name = "dash"
+length = 0.98
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AbiltySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_q4dw5"]
+resource_name = "double_jump"
+length = 1.185
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AbiltySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [5, 5, 6, 7, 8, 9]
+}
+
+[sub_resource type="Animation" id="Animation_iuuaq"]
+resource_name = "reflect"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AbiltySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8026604),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [15, 16, 17, 18, 19]
+}
+
+[sub_resource type="Animation" id="Animation_m0gqv"]
+resource_name = "wall_jump"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AbiltySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0026603788, 0.20266037, 0.3973396, 0.6, 0.80266035),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [10, 10, 12, 13, 14]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g5jrk"]
+_data = {
+&"RESET": SubResource("Animation_wtlmj"),
+&"dash": SubResource("Animation_qemiu"),
+&"double_jump": SubResource("Animation_q4dw5"),
+&"reflect": SubResource("Animation_iuuaq"),
+&"wall_jump": SubResource("Animation_m0gqv")
+}
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2bkmd"]
+load_path = "res://.godot/imported/abilities.png-f5f2e44aa5e74895850ca652fd1cae95.ctex"
+
+[sub_resource type="Animation" id="Animation_2laub"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [20]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_2t2ke"]
+resource_name = "default"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [20]
+}
+
+[sub_resource type="Animation" id="Animation_7jj0o"]
+resource_name = "destroy"
+length = 0.39999999999999997
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [23, 24]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hjwhs"]
+_data = {
+&"RESET": SubResource("Animation_2laub"),
+&"default": SubResource("Animation_2t2ke"),
+&"destroy": SubResource("Animation_7jj0o")
+}
+
+[sub_resource type="Resource" id="Resource_o72ha"]
+script = ExtResource("3_fvhy2")
+metadata/_custom_type_script = "uid://bqjvj2pqeo7n2"
+
+[sub_resource type="Resource" id="Resource_7wsi5"]
+script = ExtResource("3_fvhy2")
+color = Color(0, 1, 0.7058824, 1)
+metadata/_custom_type_script = "uid://bqjvj2pqeo7n2"
+
+[sub_resource type="Resource" id="Resource_47p27"]
+script = ExtResource("3_fvhy2")
+count = 12
+metadata/_custom_type_script = "uid://bqjvj2pqeo7n2"
+
+[sub_resource type="Resource" id="Resource_qj0tn"]
+script = ExtResource("3_fvhy2")
+count = 15
+color = Color(0, 1, 0.7058824, 1)
+metadata/_custom_type_script = "uid://bqjvj2pqeo7n2"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3bopu"]
+radius = 5.0990195
+
+[node name="AbilityPickup" type="Node2D" unique_id=214562247]
+
+[node name="AbiltySprite" type="Sprite2D" parent="." unique_id=1080047429]
+unique_name_in_owner = true
+position = Vector2(1, 1)
+scale = Vector2(0.585, 0.585)
+texture = ExtResource("1_kuo3b")
+hframes = 5
+vframes = 5
+
+[node name="AbilityAnim" type="AnimationPlayer" parent="AbiltySprite" unique_id=729798160]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_g5jrk")
+autoplay = &"dash"
+
+[node name="OrbSprite" type="Sprite2D" parent="." unique_id=1702137338]
+position = Vector2(1, 0)
+texture = SubResource("CompressedTexture2D_2bkmd")
+hframes = 5
+vframes = 5
+frame = 20
+
+[node name="OrbAnim" type="AnimationPlayer" parent="OrbSprite" unique_id=169874394]
+libraries/ = SubResource("AnimationLibrary_hjwhs")
+
+[node name="Breakable" type="Node2D" parent="." unique_id=1306128861]
+position = Vector2(212, 81)
+script = ExtResource("2_vi5ne")
+hit_particles = Array[ExtResource("3_fvhy2")]([SubResource("Resource_o72ha"), SubResource("Resource_7wsi5")])
+destroy_particles = Array[ExtResource("3_fvhy2")]([SubResource("Resource_47p27"), SubResource("Resource_qj0tn")])
+hit_audio = ExtResource("4_1u52v")
+destroy_audio = ExtResource("5_8uy84")
+metadata/_custom_type_script = "uid://r4a8bt717uql"
+
+[node name="DamageArea" type="Area2D" parent="Breakable" unique_id=255785487]
+position = Vector2(68, 64)
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("6_o8npr")
+metadata/_custom_type_script = "uid://eoeuaqth3pva"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Breakable/DamageArea" unique_id=951256691]
+position = Vector2(-279, -145)
+shape = SubResource("CircleShape2D_3bopu")
