@@ -44,6 +44,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func show_pause_screen() -> void:
 	pause_screen.visible = true
 	system.visible = false
+
+	# Controllers need a selected button to start from
+	system_menu_button.grab_focus()
 	pass
 
 
