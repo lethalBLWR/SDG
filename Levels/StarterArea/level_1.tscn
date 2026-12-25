@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://Assets/audio/music/music_auto_trigger.gd" id="10_3x510"]
 [ext_resource type="AudioStream" uid="uid://dgvbjccf1s565" path="res://Assets/audio/music/forest_01.ogg" id="11_4vkce"]
 [ext_resource type="Texture2D" uid="uid://xme34mhxqy4m" path="res://Assets/Tilesets/Sprites/light_stream.jpg" id="12_4vkce"]
+[ext_resource type="Script" uid="uid://cluhm4jj3paw" path="res://General/AbilityPickup/ability_pickup.gd" id="13_7agn0"]
+[ext_resource type="PackedScene" uid="uid://rh71155v4no" path="res://General/AbilityPickup/ability_pickup.tscn" id="14_hld0o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_am72d"]
 texture = ExtResource("7_7agn0")
@@ -9502,3 +9504,11 @@ preprocess = 5.0
 randomness = 0.51
 visibility_rect = Rect2(-2100, -900, 4200, 1800)
 process_material = SubResource("ParticleProcessMaterial_8dyvc")
+
+[node name="AbilityPickup" type="Node2D" parent="." unique_id=761500796]
+script = ExtResource("13_7agn0")
+metadata/_custom_type_script = "uid://cluhm4jj3paw"
+
+[node name="AbilityPickup" parent="AbilityPickup" unique_id=214562247 instance=ExtResource("14_hld0o")]
+position = Vector2(235, -235)
+type = 1

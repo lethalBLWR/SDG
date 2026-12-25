@@ -225,7 +225,7 @@ color = Color(0, 1, 0.7058824, 1)
 metadata/_custom_type_script = "uid://bqjvj2pqeo7n2"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3bopu"]
-radius = 5.0990195
+radius = 12.165525
 
 [node name="AbilityPickup" type="Node2D" unique_id=214562247]
 script = ExtResource("1_vi5ne")
