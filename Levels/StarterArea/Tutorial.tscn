@@ -1557,7 +1557,9 @@ metadata/_custom_type_script = "uid://b0wd5862hult6"
 
 [node name="Player" parent="." unique_id=1570350992 instance=ExtResource("5_vsryn")]
 position = Vector2(-1754, 37)
-rewind = true
+dash = false
+wall_jump = false
+double_jump = false
 
 [node name="Cannon" parent="." unique_id=270291374 instance=ExtResource("6_rv3xq")]
 position = Vector2(364.99982, 31.000004)
@@ -2122,3 +2124,5 @@ position = Vector2(-0.39920044, -118.163666)
 
 [node name="SpikedWood9" parent="WallOfSpikedWood" unique_id=715872108 instance=ExtResource("21_w3w7j")]
 position = Vector2(-0.39920044, -134.93013)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1144578473]
