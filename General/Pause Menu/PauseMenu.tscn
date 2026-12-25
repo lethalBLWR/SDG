@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bn28u1uj2dtmu" path="res://General/Pause Menu/Scripts/pause_menu.gd" id="1_20opc"]
 [ext_resource type="PackedScene" uid="uid://b6jgabj6d04fe" path="res://General/Pause Menu/map_node.tscn" id="2_2x7yg"]
+[ext_resource type="Texture2D" uid="uid://j3y8q5dinwh8" path="res://Assets/Sprites/abilities_v2.png" id="3_860ng"]
+[ext_resource type="Script" uid="uid://c675kdci6jfs4" path="res://General/Pause Menu/Scripts/abilities_list.gd" id="3_r8uss"]
 
 [sub_resource type="FontVariation" id="FontVariation_y7xip"]
 spacing_glyph = 1
@@ -58,6 +60,23 @@ _data = {
 &"RESET": SubResource("Animation_860ng"),
 &"default": SubResource("Animation_r8uss")
 }
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8uss"]
+atlas = ExtResource("3_860ng")
+region = Rect2(64, 96, 27.332642, 33.666992)
+margin = Rect2(-0.12, 3.67, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qi36s"]
+atlas = ExtResource("3_860ng")
+region = Rect2(0, 0, 27.332642, 33.666992)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpa6i"]
+atlas = ExtResource("3_860ng")
+region = Rect2(96, 64, 27.332642, 33.666992)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dof8b"]
+atlas = ExtResource("3_860ng")
+region = Rect2(96, 32, 27.332642, 33.666992)
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=627600530]
 process_mode = 3
@@ -162,6 +181,7 @@ offset_right = 170.0
 offset_bottom = 312.5
 linked_scene = "uid://llia643ud580"
 entrances_right = Array[float]([61.0])
+entrances_left = Array[float]([2.0])
 indicator_offset = Vector2(-409, -1055)
 
 [node name="Level2Node" parent="Control/PauseScreen/Map" unique_id=1294538144 instance=ExtResource("2_2x7yg")]
@@ -181,8 +201,8 @@ modulate = Color(0.4627451, 0.54901963, 0.50980395, 1)
 layout_mode = 0
 offset_left = 524.0
 offset_top = 272.0
-offset_right = 678.0
-offset_bottom = 300.0
+offset_right = 807.0
+offset_bottom = 311.0
 linked_scene = "uid://b3x03ibo40dja"
 entrances_right = Array[float]([15.3125])
 entrances_left = Array[float]([23.0])
@@ -220,6 +240,54 @@ offset_right = 1573.9637
 offset_bottom = 976.0
 scale = Vector2(4, 4)
 text = "System"
+
+[node name="AbilitiesList" type="VBoxContainer" parent="Control/PauseScreen" unique_id=1167008632]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 208.0
+offset_right = 247.0
+offset_bottom = 466.0
+theme_override_constants/separation = 23
+script = ExtResource("3_r8uss")
+
+[node name="Rewind" type="TextureRect" parent="Control/PauseScreen/AbilitiesList" unique_id=2022233911]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100.5, 100)
+custom_maximum_size = Vector2(80, 100)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 6.455)
+texture = SubResource("AtlasTexture_r8uss")
+
+[node name="Dash" type="TextureRect" parent="Control/PauseScreen/AbilitiesList" unique_id=57229977]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(112.195, 100)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-15.65, 0)
+offset_transform_scale = Vector2(1.365, 1.365)
+texture = SubResource("AtlasTexture_qi36s")
+
+[node name="WallJump" type="TextureRect" parent="Control/PauseScreen/AbilitiesList" unique_id=862638171]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(102.725, 100)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-2.7, 0)
+offset_transform_scale = Vector2(1.16, 1.16)
+texture = SubResource("AtlasTexture_qpa6i")
+
+[node name="DoubleJump" type="TextureRect" parent="Control/PauseScreen/AbilitiesList" unique_id=472300102]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(83.225, 100)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8.675, 0)
+offset_transform_scale = Vector2(1.715, 1.715)
+texture = SubResource("AtlasTexture_dof8b")
 
 [node name="System" type="Control" parent="Control" unique_id=2110362388]
 unique_name_in_owner = true

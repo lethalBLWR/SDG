@@ -4,7 +4,7 @@
 class_name Breakable extends Node2D
 
 signal destroyed
-
+signal damage_taken
 
 #region / export variables
 @export_range(1, 20, 1, "or_greater") var hits_to_break : int = 3
@@ -85,9 +85,11 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 		dir = Vector2.LEFT
 
 	if(hits_to_break > 0):
+		damage_taken.emit()
 		Audio.play_spatial_sound(hit_audio, pos)
 		_spawn_particles(hit_particles, pos, dir)
 	else:
+		destroyed.emit()
 		Audio.play_spatial_sound(destroy_audio, pos)
 		_spawn_particles(destroy_particles, pos, dir)
 
