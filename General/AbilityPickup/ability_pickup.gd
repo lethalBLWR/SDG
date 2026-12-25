@@ -15,6 +15,7 @@ enum Type{
 @onready var orb_sprite: Sprite2D = %OrbSprite
 @onready var ability_anim: AnimationPlayer = %AbilityAnim
 @onready var orb_anim: AnimationPlayer = %OrbAnim
+@onready var breakable: Breakable = %Breakable
 
 	
 		
@@ -32,8 +33,8 @@ func _ready() -> void:
 		return
 		
 	
-	Breakable.destroyed.connect(_on_destroyed)
-	Breakable.damage_taken.connect(_on_damage_taken)
+	breakable.destroyed.connect(_on_destroyed)
+	breakable.damage_taken.connect(_on_damage_taken)
 	pass
 
 func _on_destroyed() -> void:
@@ -55,13 +56,10 @@ func _reward_ability() -> void:
 			player.wall_jump = true
 		Type.REWIND:
 			player.rewind = true
-		Type.WALL_JUMP:
-			player.wall_jump = true
 	
 	
 	
 func _on_damage_taken() -> void:
-	SaveManager.persistent_data[get_ability_name()]
 	orb_sprite.frame += 1
 	
 	
@@ -70,16 +68,16 @@ func _on_damage_taken() -> void:
 func _set_animation() -> void: 
 	if(!ability_anim): 
 		ability_anim = %AbilityAnim
-	ability_anim.play("double_jump")
+	ability_anim.play(get_ability_name())
 	pass
 	
 	
 func get_ability_name() -> String:
 	match type: 
 		Type.DOUBLE_JUMP:
-			return "dash"
-		Type.DASH:
 			return "double_jump"
+		Type.DASH:
+			return "dash"
 		Type.WALL_JUMP:
 			return "wall_jump"
 		Type.REWIND:

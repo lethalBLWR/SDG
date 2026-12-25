@@ -9,6 +9,9 @@ signal damage_taken
 #region / export variables
 @export_range(1, 20, 1, "or_greater") var hits_to_break : int = 3
 
+# Turn off when the parent saves its own state, like AbilityPickup does
+@export var save_when_broken : bool = true
+
 # Any image, or an AtlasTexture to use one piece of a tileset
 @export var texture : Texture2D :
 	set(value):
@@ -58,7 +61,7 @@ func _ready() -> void:
 		return
 
 	# Broken earlier, so don't bring it back
-	if(SaveManager.persistent_data.get(unique_name(), "") == "broken"):
+	if(save_when_broken && SaveManager.persistent_data.get(unique_name(), "") == "broken"):
 		queue_free()
 		return
 
@@ -89,14 +92,15 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 		Audio.play_spatial_sound(hit_audio, pos)
 		_spawn_particles(hit_particles, pos, dir)
 	else:
-		destroyed.emit()
 		Audio.play_spatial_sound(destroy_audio, pos)
 		_spawn_particles(destroy_particles, pos, dir)
 
 		clear_collision()
 
 		# Kept in the save file the next time the player uses a save point
-		SaveManager.persistent_data[unique_name()] = "broken"
+		if(save_when_broken):
+			SaveManager.persistent_data[unique_name()] = "broken"
+
 		destroyed.emit()
 
 		var tween : Tween = create_tween()

@@ -7,7 +7,8 @@ const AUDIO_ATTACK = preload("res://Assets/audio/ui_audio/whoosh_sword.wav")
 
 
 #region / export variables
-@export var combo_time_window : float = 0.2
+# How early attack can be pressed before a swing ends and still start the next one
+@export var combo_time_window : float = 0.4
 @export var speed : float = 150
 #endregion
 

@@ -9186,6 +9186,9 @@ turbulence_influence_max = 0.28300002
 [node name="Player" parent="." unique_id=1570350992 instance=ExtResource("1_6554g")]
 z_index = 1
 position = Vector2(-219, -28)
+dash = false
+wall_jump = false
+double_jump = false
 
 [node name="TreeParallaxLayers" type="Node2D" parent="." unique_id=543407601]
 

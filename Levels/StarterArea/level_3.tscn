@@ -114,10 +114,10 @@ collision_visibility_mode = 1
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=260332992]
 z_index = 256
-position = Vector2(-104, -571)
+position = Vector2(-104, -595)
 script = ExtResource("3_mxnym")
 width = 4532
-height = 616
+height = 640
 metadata/_custom_type_script = "uid://b0wd5862hult6"
 
 [node name="Player" parent="." unique_id=1570350992 instance=ExtResource("4_qarj8")]
