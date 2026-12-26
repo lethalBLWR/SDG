@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="18_bevt7"]
 [ext_resource type="PackedScene" uid="uid://b5mxj5b2yccu6" path="res://SavePoint/save_point.tscn" id="19_1pjtb"]
 [ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="20_mxpxk"]
+[ext_resource type="PackedScene" uid="uid://dm3x8kq5wn2vt" path="res://General/CameraZone/camera_zone.tscn" id="21_oyeh1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6pu3m"]
 texture = ExtResource("3_4view")
@@ -1531,7 +1532,7 @@ tile_set = SubResource("TileSet_o8mma")
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=765113276]
 z_index = 256
-position = Vector2(-2093, -1361)
+position = Vector2(-2091, -1152)
 script = ExtResource("4_ggtpu")
 width = 6992
 height = 1560
@@ -1842,5 +1843,10 @@ frame_progress = 0.020449921
 position = Vector2(2998.9998, 69)
 scale = Vector2(6.25, 6.25)
 frame_progress = 0.020449921
+
+[node name="CameraZone" parent="." unique_id=1286403957 instance=ExtResource("21_oyeh1")]
+z_index = 256
+position = Vector2(-2080, -96)
+width = 612
 
 [editable path="MovingPlatformExample"]
