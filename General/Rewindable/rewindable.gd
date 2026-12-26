@@ -43,21 +43,22 @@ func _ready() -> void:
 
 
 # Called by the player's RewindArea. Returns true if it worked
-func rewind(direction : Vector2) -> bool:
+# aim = the direction the player is holding, or zero if they aren't holding one
+func rewind(direction : Vector2, aim : Vector2 = Vector2.ZERO) -> bool:
 	if(!can_be_rewound || is_rewound):
 		return false
 
 	is_rewound = true
 	update_tint()
 
-	_on_rewound(direction)
+	_on_rewound(direction, aim)
 	rewound.emit(direction)
 
 	return true
 
 
 # What the rewind does to this object. Override this in classes that extend Rewindable
-func _on_rewound(_direction : Vector2) -> void:
+func _on_rewound(_direction : Vector2, _aim : Vector2) -> void:
 	pass
 
 

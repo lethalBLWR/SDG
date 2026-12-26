@@ -27,6 +27,11 @@ const PLAYER_CENTER : Vector2 = Vector2(0, -59)
 
 # Follow the player instead of always using Aim Angle
 @export var aim_at_player : bool = false
+
+# How far it can turn away from Aim Angle to follow the player. 180 = all the way
+# around. Lower it for cannons on a wall, so they never turn into the wall
+@export_range(0.0, 180.0, 1.0, "suffix:°") var turn_limit : float = 180.0
+
 @export_range(0.2, 10.0, 0.1, "suffix:s") var fire_delay : float = 2.0
 
 # The barrel glows for this long before a shot. The aim is locked during it, so
@@ -85,6 +90,7 @@ func _physics_process(delta: float) -> void:
 		if(aim_at_player):
 			var target : Vector2 = player.global_position + PLAYER_CENTER
 			barrel.global_rotation = (target - barrel.global_position).angle()
+			limit_turn()
 
 	timer += delta
 	update_warning()
@@ -112,6 +118,10 @@ func fire() -> void:
 
 	# A sibling and not a child, so shots stay when the cannon is destroyed
 	add_sibling(projectile)
+
+	# Ignore the parent's movement and rotation, so shots fly straight even when the
+	# cannon is attached to something like a moving platform
+	projectile.top_level = true
 	projectile.global_position = muzzle.global_position
 
 	projectile.attack_area.damage = damage
@@ -133,6 +143,14 @@ func update_barrel() -> void:
 	if(!is_node_ready()):
 		return
 	barrel.rotation_degrees = aim_angle
+
+
+# Turns the barrel back if it went further than Turn Limit
+func limit_turn() -> void:
+	var middle : float = deg_to_rad(aim_angle)
+	var limit : float = deg_to_rad(turn_limit)
+	var turn : float = clampf(angle_difference(middle, barrel.rotation), -limit, limit)
+	barrel.rotation = middle + turn
 
 
 # Fades the barrel to the same color as the shot

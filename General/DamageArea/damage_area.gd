@@ -15,11 +15,18 @@ var _invulnerable : bool = false
 
 # Counts down the current invulnerability
 var _invulnerable_timer : SceneTreeTimer
+
+# The player's reflect barrier, which sets this itself. Empty on everything else
+var barrier : RewindArea
 #endregion
 
 
 func take_damage(attack_area : AttackArea) -> void:
 	if(_invulnerable):
+		return
+
+	# Reflected instead of hurt
+	if(barrier && barrier.blocks(attack_area)):
 		return
 
 	damage_taken.emit(attack_area)

@@ -19,7 +19,7 @@ const MIN_COLLISION_HEIGHT : float = 6.0
 
 
 #region / export variables
-@export_range(40, 1000, 1, "or_greater", "suffix:px") var height : float = 114.0 :
+@export_range(40, 20000, 1, "or_greater", "suffix:px") var height : float = 114.0 :
 	set(value):
 		height = value
 		_update_size()

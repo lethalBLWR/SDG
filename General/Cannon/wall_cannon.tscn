@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://c4wq7n2kd8mxr"]
+
+[ext_resource type="Script" uid="uid://d0mpsckshk8y1" path="res://General/Cannon/cannon.gd" id="1_cannon"]
+[ext_resource type="PackedScene" path="res://General/Rewindable/rewindable_projectile.tscn" id="2_proj"]
+[ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="3_damage"]
+[ext_resource type="AudioStream" uid="uid://dq3x5oquoh1u1" path="res://Assets/audio/ui_audio/boom.wav" id="4_boom"]
+[ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://Assets/audio/ui_audio/hit.wav" id="5_hit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_cannon"]
+size = Vector2(60, 60)
+
+[node name="WallCannon" type="Node2D" unique_id=618204773]
+script = ExtResource("1_cannon")
+projectile_scene = ExtResource("2_proj")
+aim_angle = 0.0
+turn_limit = 75.0
+fire_audio = ExtResource("4_boom")
+
+[node name="Barrel" type="Node2D" parent="." unique_id=1450938261]
+position = Vector2(28, 0)
+
+[node name="Art" type="Node2D" parent="Barrel" unique_id=902716458]
+
+[node name="Body" type="Polygon2D" parent="Barrel/Art" unique_id=377150926]
+color = Color(0.522, 0.349, 0.22, 1)
+polygon = PackedVector2Array(-4, -19, 40, -16, 40, 16, -4, 19)
+
+[node name="Rim" type="Polygon2D" parent="Barrel/Art" unique_id=1283640517]
+color = Color(0.839, 0.722, 0.447, 1)
+polygon = PackedVector2Array(40, -21, 54, -21, 54, 21, 40, 21)
+
+[node name="Muzzle" type="Marker2D" parent="Barrel" unique_id=741925083]
+position = Vector2(60, 0)
+
+[node name="Base" type="Polygon2D" parent="." unique_id=1690372845]
+color = Color(0.349, 0.267, 0.22, 1)
+polygon = PackedVector2Array(0, -34, 10, -34, 10, -24, 28, -22, 39, -19, 47, -11, 50, 0, 47, 11, 39, 19, 28, 22, 10, 24, 10, 34, 0, 34)
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=2019463758]
+position = Vector2(34, 0)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_damage")
+audio = ExtResource("5_hit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=563018294]
+shape = SubResource("RectangleShape2D_wall_cannon")

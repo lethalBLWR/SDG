@@ -1,6 +1,6 @@
 class_name RewindableProjectile extends Rewindable
-# Flies in a straight line and hurts the player. A rewind sends it back the way
-# it came, and from then on it hurts enemies instead
+# Flies in a straight line and hurts the player. A rewind sends it where the player
+# aims, or back the way it came, and from then on it hurts enemies instead
 
 
 #region / export variables
@@ -14,6 +14,10 @@ class_name RewindableProjectile extends Rewindable
 
 # 1 = same speed as before, 2 = twice as fast
 @export var rewound_speed_multiplier : float = 1.0
+
+# Aiming this close to the way it came sends it exactly back, so running towards a
+# cannon still hits it. Keep it under 22.5, or it covers the diagonals too
+@export_range(0.0, 22.0, 0.5, "suffix:°") var return_assist : float = 20.0
 
 # What it can hurt after being sent back. Layer 6 is Enemy
 @export_flags_2d_physics var rewound_targets : int = 32
@@ -59,8 +63,8 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 
-func _on_rewound(_direction : Vector2) -> void:
-	velocity = -velocity * rewound_speed_multiplier
+func _on_rewound(_direction : Vector2, aim : Vector2) -> void:
+	velocity = get_rewound_direction(aim) * velocity.length() * rewound_speed_multiplier
 	time_left = lifetime
 
 	attack_area.damage = rewound_damage
@@ -68,7 +72,20 @@ func _on_rewound(_direction : Vector2) -> void:
 	queue_redraw()
 
 
+func get_rewound_direction(aim : Vector2) -> Vector2:
+	var way_back : Vector2 = -velocity.normalized()
+
+	if(aim == Vector2.ZERO || absf(aim.angle_to(way_back)) <= deg_to_rad(return_assist)):
+		return way_back
+
+	return aim.normalized()
+
+
 func _on_attack_area_entered(area : Area2D) -> void:
+	# Just reflected off the player, so it isn't after them anymore
+	if(is_rewound && !(area.collision_layer & rewound_targets)):
+		return
+
 	if(area is DamageArea):
 		queue_free()
 

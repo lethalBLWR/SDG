@@ -22,7 +22,7 @@
 [ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="20_kqcpv"]
 [ext_resource type="PackedScene" uid="uid://cj1ft150rf47r" path="res://Assets/Sprites/TestDummy/spiked_wood.tscn" id="21_w3w7j"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5gqs2"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3sb8e"]
 texture = ExtResource("3_y34mh")
 margins = Vector2i(0, 5)
 0:0/0 = 0
@@ -1474,7 +1474,7 @@ margins = Vector2i(0, 5)
 
 [sub_resource type="TileSet" id="TileSet_qhdw0"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_5gqs2")
+sources/0 = SubResource("TileSetAtlasSource_3sb8e")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_un8pd"]
 atlas = ExtResource("3_y34mh")
@@ -1558,6 +1558,7 @@ metadata/_custom_type_script = "uid://b0wd5862hult6"
 [node name="Player" parent="." unique_id=1570350992 instance=ExtResource("5_vsryn")]
 position = Vector2(-1754, 37)
 dash = false
+rewind = true
 wall_jump = false
 double_jump = false
 

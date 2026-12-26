@@ -4,6 +4,11 @@ class_name Switch extends Node2D
 
 signal activated
 
+enum Trigger {
+	INTERACT,        # the player stands on it and presses the interact button
+	REFLECTED_SHOT,  # a projectile that the player reflected hits it
+}
+
 
 #region / constant variables
 const DOOR_SWITCH_AUDIO = preload("uid://g588udh57jly")
@@ -11,6 +16,8 @@ const DOOR_SWITCH_AUDIO = preload("uid://g588udh57jly")
 
 
 #region / export variables
+@export var trigger : Trigger = Trigger.INTERACT
+
 @export var flip_horizontal : bool = false :
 	set(value):
 		flip_horizontal = value
@@ -44,6 +51,10 @@ func _ready() -> void:
 
 	if(SaveManager.persistent_data.get_or_add(unique_name(), "closed") == "open"):
 		set_open()
+	elif(trigger == Trigger.REFLECTED_SHOT):
+		# Look for Rewindable objects too, projectiles are on that layer
+		area_2d.set_collision_mask_value(Rewindable.REWINDABLE_LAYER, true)
+		area_2d.area_entered.connect(_on_shot_entered)
 	else:
 		area_2d.body_entered.connect(_on_player_entered)
 		area_2d.body_exited.connect(_on_player_exited)
@@ -65,10 +76,29 @@ func _on_player_exited(node : Node2D) -> void:
 
 
 func _on_player_interacted(_player : Player) -> void:
+	activate()
+
+
+# Shots that weren't reflected fly past, so a cannon can't open it by itself
+func _on_shot_entered(area : Area2D) -> void:
+	if(area is not RewindableProjectile || !area.is_rewound):
+		return
+
+	area.queue_free()
+	activate()
+
+
+func activate() -> void:
+	# Two shots can hit in the same frame
+	if(is_open):
+		return
+
 	Audio.play_spatial_sound(DOOR_SWITCH_AUDIO, global_position)
 	SaveManager.persistent_data[unique_name()] = "open"
-	activated.emit()
+
+	# Open first, so anything listening to the signal already sees is_open as true
 	set_open()
+	activated.emit()
 
 
 func set_open() -> void:
