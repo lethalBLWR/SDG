@@ -1846,7 +1846,15 @@ frame_progress = 0.020449921
 
 [node name="CameraZone" parent="." unique_id=1286403957 instance=ExtResource("21_oyeh1")]
 z_index = 256
-position = Vector2(-2080, -96)
-width = 612
+position = Vector2(-2080, -1152)
+width = 1600
+height = 1192
+extra_bottom = -276
+
+[node name="CameraZone2" parent="." unique_id=168206489 instance=ExtResource("21_oyeh1")]
+z_index = 256
+position = Vector2(-2080, -276)
+width = 768
+height = 304
 
 [editable path="MovingPlatformExample"]
