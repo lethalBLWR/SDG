@@ -96,6 +96,7 @@ var previous_state : PlayerState :
 # Here is a variable named sprite that holds
 # the character sprite
 @onready var sprite: PlayerSprite = $Sprite2D
+@onready var burn: Burn = Burn.new()
 @onready var attack_sprite: Sprite2D = %AttackSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -189,6 +190,7 @@ func _ready() -> void:
 	Messages.player_healed.connect(_on_player_healed)
 	Messages.back_to_title_screen.connect(queue_free)
 	damage_area.damage_taken.connect(_on_damage_taken)
+	add_child(burn)
 	hp = max_hp
 	pass
 
@@ -272,6 +274,8 @@ func check_death() -> void:
 # Called after a save is loaded. The player survives scene changes, so without
 # this they would still be in the Death state
 func revive() -> void:
+	burn.stop()
+
 	if(current_state is PlayerStateDeath):
 		velocity = Vector2.ZERO
 		change_state(%Idle)
@@ -409,6 +413,9 @@ func _on_damage_taken(incoming_attack : AttackArea) -> void:
 		return
 	hp -= incoming_attack.damage
 	damage_taken.emit()
+
+	if(incoming_attack.burn_hits > 0):
+		burn.start(incoming_attack.burn_damage, incoming_attack.burn_hits)
 
 
 func _can_dash() -> bool:

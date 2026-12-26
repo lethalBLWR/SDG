@@ -5,6 +5,13 @@ class_name AttackArea extends Area2D
 #region / export variables
 @export var damage : float = 1
 
+# Sets the player on fire after the hit. 0 hits = doesn't burn
+@export_group("Burn")
+@export_range(0, 20) var burn_hits : int = 0
+
+# How much hp each burn hit takes
+@export var burn_damage : float = 1.0
+
 @export_group("Hitbox")
 @export var hitbox_size : Vector2 = Vector2(127.75, 42.25) :
 	set(value):

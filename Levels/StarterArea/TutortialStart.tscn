@@ -1479,6 +1479,9 @@ sources/0 = SubResource("TileSetAtlasSource_6pu3m")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oyeh1"]
 size = Vector2(1604, 14)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f04am"]
+size = Vector2(517, 14)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_b2dpa"]
 atlas = ExtResource("3_4view")
 region = Rect2(224, 416, 32, 32)
@@ -1576,88 +1579,111 @@ position = Vector2(927, -529)
 location = 3
 target_area_name = ""
 
-[node name="SecondFire" type="Node2D" parent="." unique_id=1428397953]
+[node name="FirstFire" type="Node2D" parent="." unique_id=1428397953]
 position = Vector2(-2605, 222)
 
-[node name="Fire45" parent="SecondFire" unique_id=1479105080 instance=ExtResource("8_3n60a")]
+[node name="Fire45" parent="FirstFire" unique_id=1479105080 instance=ExtResource("8_3n60a")]
 position = Vector2(2931, 77)
 scale = Vector2(6.25, 6.25)
 frame_progress = 0.020449921
 
-[node name="Fire46" parent="SecondFire" unique_id=1351986422 instance=ExtResource("8_3n60a")]
+[node name="Fire46" parent="FirstFire" unique_id=1351986422 instance=ExtResource("8_3n60a")]
 position = Vector2(2763, 78)
 scale = Vector2(6.25, 6.25)
 frame_progress = 0.020449921
 
-[node name="Fire49" parent="SecondFire" unique_id=1615942764 instance=ExtResource("8_3n60a")]
+[node name="Fire49" parent="FirstFire" unique_id=1615942764 instance=ExtResource("8_3n60a")]
 position = Vector2(2716.9998, 63)
 scale = Vector2(6.25, 6.25)
 frame_progress = 0.020449921
 
-[node name="Fire50" parent="SecondFire" unique_id=1470637192 instance=ExtResource("8_3n60a")]
+[node name="Fire50" parent="FirstFire" unique_id=1470637192 instance=ExtResource("8_3n60a")]
 position = Vector2(2658, 68)
 scale = Vector2(6.25, 6.25)
 frame_progress = 0.020449921
 
-[node name="Fire51" parent="SecondFire" unique_id=1646602871 instance=ExtResource("8_3n60a")]
+[node name="Fire51" parent="FirstFire" unique_id=1646602871 instance=ExtResource("8_3n60a")]
 position = Vector2(2828.1357, 71.625)
 scale = Vector2(6.25, 6.25)
 frame_progress = 0.020449921
 
-[node name="Fire52" parent="SecondFire" unique_id=1677507477 instance=ExtResource("8_3n60a")]
+[node name="Fire52" parent="FirstFire" unique_id=1677507477 instance=ExtResource("8_3n60a")]
 position = Vector2(2788.1362, 71.625)
 scale = Vector2(6.25, 6.25)
 frame_progress = 0.020449921
 
-[node name="Fire53" parent="SecondFire" unique_id=1867179946 instance=ExtResource("8_3n60a")]
+[node name="Fire53" parent="FirstFire" unique_id=1867179946 instance=ExtResource("8_3n60a")]
 position = Vector2(2822.0005, 78.625)
 scale = Vector2(6.25, 6.25)
 frame_progress = 0.020449921
 
-[node name="Fire54" parent="SecondFire" unique_id=1597546242 instance=ExtResource("8_3n60a")]
+[node name="Fire54" parent="FirstFire" unique_id=1597546242 instance=ExtResource("8_3n60a")]
 position = Vector2(2873, 53)
 scale = Vector2(6.25, 6.25)
 frame_progress = 0.020449921
 
-[node name="ThirdFire" type="Node2D" parent="." unique_id=353984950]
-position = Vector2(3260, 173)
-scale = Vector2(6.25, 6.25)
+[node name="OutOfBounds" type="Area2D" parent="FirstFire" unique_id=703311862]
+position = Vector2(2787, 59)
+collision_layer = 256
+collision_mask = 16
+script = ExtResource("20_mxpxk")
+damage_type = 2
+heavy_damage = 15.0
+size = Vector2(448.295, 64)
+metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
 
-[node name="Fire53" parent="ThirdFire" unique_id=1806296575 instance=ExtResource("8_3n60a")]
-position = Vector2(159.97818, -15.78)
+[node name="FirstFire2" type="Node2D" parent="." unique_id=2067301442]
+position = Vector2(-4338, 31)
+
+[node name="Fire45" parent="FirstFire2" unique_id=653806444 instance=ExtResource("8_3n60a")]
+position = Vector2(2931, 77)
+scale = Vector2(6.25, 6.25)
 frame_progress = 0.020449921
 
-[node name="Fire54" parent="ThirdFire" unique_id=1820961730 instance=ExtResource("8_3n60a")]
-position = Vector2(110.69821, -14.72)
-frame_progress = 0.0844152
+[node name="Fire46" parent="FirstFire2" unique_id=124701851 instance=ExtResource("8_3n60a")]
+position = Vector2(2763, 78)
+scale = Vector2(6.25, 6.25)
+frame_progress = 0.020449921
 
-[node name="Fire55" parent="ThirdFire" unique_id=1374269242 instance=ExtResource("8_3n60a")]
-position = Vector2(120.29813, -14.72)
-frame_progress = 0.0844152
+[node name="Fire49" parent="FirstFire2" unique_id=384909727 instance=ExtResource("8_3n60a")]
+position = Vector2(2716.9998, 63)
+scale = Vector2(6.25, 6.25)
+frame_progress = 0.020449921
 
-[node name="Fire56" parent="ThirdFire" unique_id=846992633 instance=ExtResource("8_3n60a")]
-position = Vector2(126.69815, -14.72)
-frame_progress = 0.0844152
+[node name="Fire50" parent="FirstFire2" unique_id=1225151971 instance=ExtResource("8_3n60a")]
+position = Vector2(2658, 68)
+scale = Vector2(6.25, 6.25)
+frame_progress = 0.020449921
 
-[node name="Fire57" parent="ThirdFire" unique_id=2008833881 instance=ExtResource("8_3n60a")]
-position = Vector2(136.29819, -17.92)
-frame_progress = 0.0844152
+[node name="Fire51" parent="FirstFire2" unique_id=1912395288 instance=ExtResource("8_3n60a")]
+position = Vector2(2828.1357, 71.625)
+scale = Vector2(6.25, 6.25)
+frame_progress = 0.020449921
 
-[node name="Fire58" parent="ThirdFire" unique_id=569520088 instance=ExtResource("8_3n60a")]
-position = Vector2(142.69821, -14.72)
-frame_progress = 0.0844152
+[node name="Fire52" parent="FirstFire2" unique_id=671501330 instance=ExtResource("8_3n60a")]
+position = Vector2(2788.1362, 71.625)
+scale = Vector2(6.25, 6.25)
+frame_progress = 0.020449921
 
-[node name="Fire59" parent="ThirdFire" unique_id=1454850704 instance=ExtResource("8_3n60a")]
-position = Vector2(152.29813, -17.92)
-frame_progress = 0.0844152
+[node name="Fire53" parent="FirstFire2" unique_id=1230705746 instance=ExtResource("8_3n60a")]
+position = Vector2(2822.0005, 78.625)
+scale = Vector2(6.25, 6.25)
+frame_progress = 0.020449921
 
-[node name="Fire60" parent="ThirdFire" unique_id=1122990246 instance=ExtResource("8_3n60a")]
-position = Vector2(145.89816, -14.71999)
-frame_progress = 0.0844152
+[node name="Fire54" parent="FirstFire2" unique_id=2016314304 instance=ExtResource("8_3n60a")]
+position = Vector2(2873, 53)
+scale = Vector2(6.25, 6.25)
+frame_progress = 0.020449921
 
-[node name="Fire61" parent="ThirdFire" unique_id=1824365190 instance=ExtResource("8_3n60a")]
-position = Vector2(102.72004, -16.64)
-frame_progress = 0.0844152
+[node name="OutOfBounds" type="Area2D" parent="FirstFire2" unique_id=1353878735]
+position = Vector2(2787, 59)
+collision_layer = 256
+collision_mask = 16
+script = ExtResource("20_mxpxk")
+damage_type = 2
+heavy_damage = 15.0
+size = Vector2(466.725, 64)
+metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=285007359]
 script = ExtResource("9_gk3vm")
@@ -1727,7 +1753,7 @@ icon_scale = 1.5
 size = Vector2(90.255, 200)
 
 [node name="MovingPlatformExample" parent="." unique_id=1046511995 instance=ExtResource("16_8wky2")]
-position = Vector2(1470, -422)
+position = Vector2(1460, -260)
 direction = 1
 travel_distance = 1478.0
 speed = 250.0
@@ -1738,6 +1764,21 @@ position = Vector2(-739, 0)
 shape = SubResource("RectangleShape2D_oyeh1")
 
 [node name="WallCannon" parent="MovingPlatformExample/Platform" index="0" unique_id=618204773 instance=ExtResource("15_vbp3h")]
+rotation = 1.5533937
+
+[node name="MovingPlatformExample2" parent="." unique_id=1656601098 instance=ExtResource("16_8wky2")]
+position = Vector2(737, 763)
+rotation = 3.1415927
+direction = 1
+travel_distance = 391.0
+speed = 250.0
+wait_time = 1.0
+
+[node name="CollisionShape2D" parent="MovingPlatformExample2/RangeArea" index="0"]
+position = Vector2(-195.5, 0)
+shape = SubResource("RectangleShape2D_f04am")
+
+[node name="WallCannon" parent="MovingPlatformExample2/Platform" index="0" unique_id=921444801 instance=ExtResource("15_vbp3h")]
 rotation = 1.5533937
 
 [node name="BreakWall2" type="Node2D" parent="." unique_id=928706057]
@@ -1765,28 +1806,8 @@ position = Vector2(0, -155)
 shape = SubResource("RectangleShape2D_dy8sk")
 
 [node name="SavePoint" parent="." unique_id=147672349 instance=ExtResource("19_1pjtb")]
-position = Vector2(2002, -234.99998)
+position = Vector2(1267, 123.000015)
 scale = Vector2(0.705, 0.705)
-
-[node name="OutOfBounds" type="Area2D" parent="." unique_id=703311862]
-position = Vector2(182, 281)
-collision_layer = 256
-collision_mask = 16
-script = ExtResource("20_mxpxk")
-damage_type = 2
-heavy_damage = 15.0
-size = Vector2(325, 64)
-metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
-
-[node name="OutOfBounds2" type="Area2D" parent="." unique_id=1314818062]
-position = Vector2(906, 331)
-collision_layer = 256
-collision_mask = 16
-script = ExtResource("20_mxpxk")
-damage_type = 2
-heavy_damage = 15.0
-size = Vector2(420, 64)
-metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1253351071]
 
@@ -1799,7 +1820,7 @@ position = Vector2(21, 140)
 [node name="SecondFire2" type="Node2D" parent="." unique_id=42047591]
 position = Vector2(-1913, 228)
 
-[node name="Fire45" parent="SecondFire2" unique_id=653806444 instance=ExtResource("8_3n60a")]
+[node name="Fire45" parent="SecondFire2" unique_id=926043835 instance=ExtResource("8_3n60a")]
 position = Vector2(2931, 77)
 scale = Vector2(6.25, 6.25)
 frame_progress = 0.020449921
@@ -1844,17 +1865,30 @@ position = Vector2(2998.9998, 69)
 scale = Vector2(6.25, 6.25)
 frame_progress = 0.020449921
 
+[node name="OutOfBounds2" type="Area2D" parent="SecondFire2" unique_id=1314818062]
+position = Vector2(2819, 103)
+collision_layer = 256
+collision_mask = 16
+script = ExtResource("20_mxpxk")
+damage_type = 2
+heavy_damage = 15.0
+size = Vector2(420, 64)
+metadata/_custom_type_script = "uid://dl4i7ppjc2ggb"
+
 [node name="CameraZone" parent="." unique_id=1286403957 instance=ExtResource("21_oyeh1")]
 z_index = 256
 position = Vector2(-2080, -1152)
-width = 1600
+width = 2100
 height = 1192
 extra_bottom = -276
+move_time = 1.5
 
 [node name="CameraZone2" parent="." unique_id=168206489 instance=ExtResource("21_oyeh1")]
 z_index = 256
-position = Vector2(-2080, -276)
-width = 768
-height = 304
+position = Vector2(-2080, 60)
+width = 2100
+height = 348
+move_time = 0.6
 
 [editable path="MovingPlatformExample"]
+[editable path="MovingPlatformExample2"]

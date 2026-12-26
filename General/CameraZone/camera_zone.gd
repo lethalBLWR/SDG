@@ -46,13 +46,16 @@ const LINE_WIDTH : float = 8.0
 # Moves the view. Negative y looks up, positive y looks down
 @export var camera_shift : Vector2 = Vector2.ZERO
 
-# How long the change takes
-@export_range(0.05, 3.0, 0.05, "suffix:s") var move_time : float = 0.6
+# How long the camera takes to move here, or back to normal when the player leaves
+@export_range(0.05, 5.0, 0.05, "suffix:s") var move_time : float = 1.0
 #endregion
 
 
 #region / standard variables
 var level_bounds : LevelBounds
+
+# True just after the level starts, see get_move_time()
+var is_new : bool = true
 #endregion
 
 
@@ -82,6 +85,9 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
+	# Doesn't count while the game is paused, like during a level change
+	get_tree().create_timer(0.25, false).timeout.connect(_on_start_over)
+
 
 func _process(_delta : float) -> void:
 	queue_redraw()
@@ -110,6 +116,15 @@ func _on_body_exited(body : Node2D) -> void:
 	var camera : PlayerCamera = _get_camera()
 	if(body is Player && camera):
 		camera.exit_zone(self)
+
+
+func _on_start_over() -> void:
+	is_new = false
+
+
+# A player who starts the level inside a zone should see its view right away
+func get_move_time() -> float:
+	return 0.0 if is_new else move_time
 
 
 func _get_camera() -> PlayerCamera:
