@@ -1548,6 +1548,7 @@ metadata/_custom_type_script = "uid://b0wd5862hult6"
 [node name="Player" parent="." unique_id=1570350992 instance=ExtResource("5_v4g3m")]
 position = Vector2(-1964, 29)
 dash = false
+rewind = true
 wall_jump = false
 double_jump = false
 
@@ -1720,6 +1721,7 @@ flip_vertical = true
 position = Vector2(3813, -112)
 rotation = 1.5707964
 height = 770.0
+is_bridge = true
 
 [node name="Switch" parent="DoorL4" unique_id=1264180764 instance=ExtResource("12_5arax")]
 position = Vector2(-48.000034, -818)

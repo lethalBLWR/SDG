@@ -18,13 +18,19 @@ const MIN_COLLISION_HEIGHT : float = 6.0
 #endregion
 
 
+
 #region / export variables
 @export_range(40, 20000, 1, "or_greater", "suffix:px") var height : float = 114.0 :
 	set(value):
 		height = value
 		_update_size()
 
-# 0 = fully closed, 1 = fully open. The AnimationPlayer animates this.
+@export var is_bridge : bool = false :
+	set(value):
+		is_bridge = value
+		_update_size()
+
+# 0 = before the switch is hit, 1 = after. The AnimationPlayer animates this.
 @export_range(0.0, 1.0, 0.01) var open_amount : float = 0.0 :
 	set(value):
 		open_amount = value
