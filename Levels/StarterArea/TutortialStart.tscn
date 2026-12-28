@@ -1481,9 +1481,6 @@ size = Vector2(1604, 14)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oyeh1"]
 size = Vector2(506, 14)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_f04am"]
-size = Vector2(260, 14)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4view"]
 size = Vector2(456, 14)
 
@@ -1794,22 +1791,6 @@ shape = SubResource("RectangleShape2D_oyeh1")
 [node name="WallCannon" parent="MovingPlatformExample2/Platform" index="0" unique_id=921444801 instance=ExtResource("15_vbp3h")]
 rotation = 1.5533937
 projectile_scene = ExtResource("17_f04am")
-
-[node name="MovingPlatformExample3" parent="." unique_id=1904000503 instance=ExtResource("16_8wky2")]
-position = Vector2(4734, -190)
-rotation = -4.712389
-direction = 1
-travel_distance = 134.0
-speed = 356.0
-wait_time = 0.7
-return_delay = 0.7
-
-[node name="CollisionShape2D" parent="MovingPlatformExample3/RangeArea" index="0"]
-position = Vector2(-67, 0)
-shape = SubResource("RectangleShape2D_f04am")
-
-[node name="WallCannon" parent="MovingPlatformExample3/Platform" index="0" unique_id=1733315207 instance=ExtResource("15_vbp3h")]
-rotation = 1.5533937
 
 [node name="MovingPlatformExample4" parent="." unique_id=166437241 instance=ExtResource("16_8wky2")]
 position = Vector2(1497, 826)
@@ -2176,9 +2157,12 @@ width = 2100
 height = 348
 move_time = 0.6
 
+[node name="WallCannon2" parent="." unique_id=868725768 instance=ExtResource("15_vbp3h")]
+position = Vector2(4750, -162)
+rotation = 3.1415927
+
 [editable path="MovingPlatformExample"]
 [editable path="MovingPlatformExample2"]
-[editable path="MovingPlatformExample3"]
 [editable path="MovingPlatformExample4"]
 [editable path="MovingPlatformExample5"]
 [editable path="MovingPlatformExample6"]
