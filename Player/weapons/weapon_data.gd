@@ -1,0 +1,26 @@
+class_name WeaponData extends Resource
+# What one weapon looks like and how it hits. Make a new one by right clicking the
+# FileSystem > Create New > Resource > WeaponData.
+# It doesn't say if hits give sand or ephemera, that depends on the slot it's
+# equipped in (see player_weapons.gd). That way a weapon can be paired with itself
+
+
+#region / export variables
+@export var weapon_name : String = ""
+@export_multiline var description : String = ""
+
+@export_group("Attack")
+@export var damage : float = 1.0
+
+# 1 = normal speed, 2 = twice as fast
+@export_range(0.25, 4.0, 0.05) var swing_speed : float = 1.0
+
+@export_group("Hitbox")
+@export var hitbox_size : Vector2 = Vector2(127.75, 42.25)
+@export var hitbox_offset : Vector2 = Vector2(61.125, -58.125)
+
+@export_group("Look")
+# The swing animation goes through the frames of this sprite sheet
+@export var texture : Texture2D
+@export var hframes : int = 9
+#endregion

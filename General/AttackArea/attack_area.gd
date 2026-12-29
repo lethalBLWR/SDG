@@ -15,6 +15,10 @@ signal hit_landed(damage_area : DamageArea)
 # How much hp each burn hit takes
 @export var burn_damage : float = 1.0
 
+# Makes enemies take extra damage from the hits after this one (see paralysis.gd)
+@export_group("Paralysis")
+@export_range(0, 10) var paralysis_stacks : int = 0
+
 @export_group("Hitbox")
 @export var hitbox_size : Vector2 = Vector2(127.75, 42.25) :
 	set(value):

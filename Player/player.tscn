@@ -26,6 +26,11 @@
 [ext_resource type="AudioStream" uid="uid://dhhhcnl7qvjo5" path="res://Assets/audio/ui_audio/jump.wav" id="20_x7c3f"]
 [ext_resource type="AudioStream" uid="uid://bmamhi5ymt182" path="res://Assets/audio/ui_audio/land.wav" id="21_bjvpn"]
 [ext_resource type="Script" uid="uid://dc7wo0v364p3g" path="res://Player/player_sprite.gd" id="22_sprite"]
+[ext_resource type="Script" uid="uid://decrrx7jk8lt" path="res://Player/scripts/kairomancy.gd" id="23_kairomancy"]
+[ext_resource type="Script" path="res://Player/scripts/player_weapons.gd" id="24_weapons"]
+[ext_resource type="Resource" path="res://Player/weapons/idols_brand.tres" id="25_idols"]
+[ext_resource type="Resource" path="res://Player/spells/bask.tres" id="26_bask"]
+[ext_resource type="Resource" path="res://Player/spells/radiate.tres" id="27_radiate"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -406,6 +411,18 @@ shape = SubResource("CapsuleShape2D_yn11i")
 [node name="RespawnTracker" type="Node" parent="." unique_id=970843225]
 unique_name_in_owner = true
 script = ExtResource("17_respawn")
+
+[node name="Kairomancy" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("23_kairomancy")
+bask = ExtResource("26_bask")
+radiate = ExtResource("27_radiate")
+
+[node name="PlayerWeapons" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("24_weapons")
+sand_weapon = ExtResource("25_idols")
+ephemera_weapon = ExtResource("25_idols")
 
 [node name="AudioStreams" type="Node2D" parent="." unique_id=1125298781]
 

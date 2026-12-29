@@ -19,3 +19,12 @@ signal player_health_changed(hp : float, max_hp : float)
 
 @warning_ignore("unused_signal")
 signal back_to_title_screen()
+
+# locked = a spell is using it, so it can't be gained right now
+@warning_ignore("unused_signal")
+signal player_sand_changed(sand : float, max_sand : float, locked : bool)
+@warning_ignore("unused_signal")
+signal player_ephemera_changed(ephemera : float, max_ephemera : float, locked : bool)
+
+@warning_ignore("unused_signal")
+signal player_weapon_swapped(slot : PlayerWeapons.Slot)

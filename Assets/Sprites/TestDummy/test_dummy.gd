@@ -45,7 +45,7 @@ func _ready() -> void:
 
 # Runs once for every hit
 func _on_damage_taken(attack_area : AttackArea) -> void:
-	print("Dummy hit for ", attack_area.damage)
+	print("Dummy hit for ", damage_area.get_damage(attack_area))
 	wobble()
 	restart(body_sprite, "hit")
 

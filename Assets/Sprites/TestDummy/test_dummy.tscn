@@ -169,6 +169,7 @@ collision_layer = 32
 collision_mask = 0
 script = ExtResource("90_damage")
 audio = ExtResource("91_hit")
+gives_resources = true
 metadata/_custom_type_script = "uid://eoeuaqth3pva"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]

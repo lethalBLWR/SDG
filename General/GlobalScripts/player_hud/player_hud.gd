@@ -4,17 +4,34 @@ extends CanvasLayer
 #region / constant variables
 const SCREEN_FADE_TIME : float = 3.0
 const BUTTON_FADE_TIME : float = 1.0
+
+# How long the sand and ephemera bars take to reach a new amount
+const RESOURCE_FILL_TIME : float = 0.15
+
+# The bar of the weapon that isn't in hand is dimmed to this
+const UNUSED_COLOR : Color = Color(1, 1, 1, 0.45)
+
+# Border around a bar while a spell is using it
+const LOCKED_BORDER : Color = Color.WHITE
+const NORMAL_BORDER : Color = Color("#2A2430")
 #endregion
 
 
 #region / standard variables
 var game_over_tween : Tween
+var sand_tween : Tween
+var ephemera_tween : Tween
 #endregion
 
 
 #region / on-ready variables
 @onready var hp_margins: MarginContainer = %HpMargins
 @onready var hp_bar: TextureProgressBar = %HpBar
+
+@onready var sand_row: HBoxContainer = %SandRow
+@onready var sand_bar: ProgressBar = %SandBar
+@onready var ephemera_row: HBoxContainer = %EphemeraRow
+@onready var ephemera_bar: ProgressBar = %EphemeraBar
 
 @onready var game_over: Control = %GameOver
 @onready var load_button: Button = %LoadButton
@@ -26,6 +43,9 @@ var game_over_tween : Tween
 
 func _ready() -> void:
 	Messages.player_health_changed.connect(update_health_bar)
+	Messages.player_sand_changed.connect(update_sand_bar)
+	Messages.player_ephemera_changed.connect(update_ephemera_bar)
+	Messages.player_weapon_swapped.connect(update_weapon)
 
 	game_over.visible = false
 	load_button.pressed.connect(_on_load_pressed)
@@ -52,6 +72,40 @@ func update_health_bar(hp : float, max_hp : float) -> void:
 	var value : float = (hp / max_hp) * 100
 	hp_bar.value = value
 	hp_margins.size.x = max_hp + 22
+
+
+func update_sand_bar(sand : float, max_sand : float, locked : bool) -> void:
+	sand_tween = fill_bar(sand_bar, sand_tween, sand, max_sand)
+	set_bar_locked(sand_bar, locked)
+
+
+func update_ephemera_bar(ephemera : float, max_ephemera : float, locked : bool) -> void:
+	ephemera_tween = fill_bar(ephemera_bar, ephemera_tween, ephemera, max_ephemera)
+	set_bar_locked(ephemera_bar, locked)
+
+
+# Slides the bar to its new amount. Returns the tween, so the next change can stop it
+func fill_bar(bar : ProgressBar, old_tween : Tween, amount : float, max_amount : float) -> Tween:
+	if(old_tween):
+		old_tween.kill()
+
+	bar.max_value = max_amount
+
+	var tween : Tween = create_tween()
+	tween.tween_property(bar, "value", amount, RESOURCE_FILL_TIME)
+	return tween
+
+
+func set_bar_locked(bar : ProgressBar, locked : bool) -> void:
+	var background : StyleBoxFlat = bar.get_theme_stylebox("background")
+	background.border_color = LOCKED_BORDER if locked else NORMAL_BORDER
+
+
+# The bar that the weapon in hand fills is bright, the other one is dimmed
+func update_weapon(slot : PlayerWeapons.Slot) -> void:
+	var uses_sand : bool = slot == PlayerWeapons.Slot.SAND
+	sand_row.modulate = Color.WHITE if uses_sand else UNUSED_COLOR
+	ephemera_row.modulate = UNUSED_COLOR if uses_sand else Color.WHITE
 
 
 func show_game_over() -> void:

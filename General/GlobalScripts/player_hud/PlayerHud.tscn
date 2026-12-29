@@ -66,6 +66,46 @@ func _on_pressed() -> void:
 	VisualEffects.land_dust(pos)
 "
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sand_bg"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.06, 0.05, 0.08, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.165, 0.141, 0.188, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sand_fill"]
+bg_color = Color(1, 0.8235, 0.4784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eph_bg"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.06, 0.05, 0.08, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.165, 0.141, 0.188, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eph_fill"]
+bg_color = Color(0.7255, 0.6471, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 0)
+
 [node name="PlayerHud" type="CanvasLayer" unique_id=107019414]
 script = ExtResource("1_ujrf5")
 
@@ -113,6 +153,67 @@ rounded = true
 nine_patch_stretch = true
 texture_under = SubResource("GradientTexture2D_y7xip")
 texture_progress = SubResource("GradientTexture2D_mh5l1")
+
+[node name="ResourceBars" type="VBoxContainer" parent="Control"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 108.0
+offset_right = 384.0
+offset_bottom = 164.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="SandRow" type="HBoxContainer" parent="Control/ResourceBars"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Control/ResourceBars/SandRow"]
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Sand"
+
+[node name="SandBar" type="ProgressBar" parent="Control/ResourceBars/SandRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_sand_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sand_fill")
+max_value = 60.0
+step = 0.01
+show_percentage = false
+
+[node name="EphemeraRow" type="HBoxContainer" parent="Control/ResourceBars"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Control/ResourceBars/EphemeraRow"]
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Ephemera"
+
+[node name="EphemeraBar" type="ProgressBar" parent="Control/ResourceBars/EphemeraRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_eph_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_eph_fill")
+max_value = 60.0
+step = 0.01
+show_percentage = false
 
 [node name="GameOver" type="Control" parent="." unique_id=1675102928]
 unique_name_in_owner = true

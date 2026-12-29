@@ -61,7 +61,7 @@ func update_hazard_damage() -> void:
 
 # Runs once for every hit
 func _on_damage_taken(attack_area : AttackArea) -> void:
-	print("Dummy hit for ", attack_area.damage)
+	print("Dummy hit for ", damage_area.get_damage(attack_area))
 
 	# Pick one of the two sparks so repeated hits don't look identical
 	restart(hit_fx, ["spark", "burst"].pick_random())

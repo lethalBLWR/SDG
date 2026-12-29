@@ -116,6 +116,8 @@ var previous_state : PlayerState :
 @onready var one_way_platform_shape_cast: ShapeCast2D = $OneWayPlatformShapeCast
 
 @onready var attack_area: AttackArea = $AttackArea
+@onready var weapons: PlayerWeapons = %PlayerWeapons
+@onready var kairomancy: Kairomancy = %Kairomancy
 @onready var damage_area: DamageArea = %DamageArea
 @onready var da_stand: CollisionShape2D = %DAStand
 
@@ -228,6 +230,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		add_child(pause_menu)
 		return
 
+	if(event.is_action_pressed("swap_weapon")):
+		weapons.swap()
+
+	# Spells don't change the state, so the player can keep moving and attacking
+	if(event.is_action_pressed("heal")):
+		kairomancy.cast(kairomancy.bask)
+	elif(event.is_action_pressed("radiate")):
+		kairomancy.cast(kairomancy.radiate)
+
 	# Remember which way was pressed last (used by face_attack_direction)
 	if(event.is_action_pressed("left")):
 		last_pressed_x = -1.0
@@ -304,6 +315,7 @@ func check_death() -> void:
 # this they would still be in the Death state
 func revive() -> void:
 	burn.stop()
+	kairomancy.stop_spells()
 
 	if(current_state is PlayerStateDeath):
 		velocity = Vector2.ZERO

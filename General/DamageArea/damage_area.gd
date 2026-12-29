@@ -6,6 +6,10 @@ signal damage_taken(attack_area)
 
 #region / export variables
 @export var audio : AudioStream
+
+# Hitting this gives the player sand or ephemera. Turn it on for enemies, and leave it
+# off for objects like cannons, walls and pickups. Those can't be paralyzed either
+@export var gives_resources : bool = false
 #endregion
 
 
@@ -18,6 +22,9 @@ var _invulnerable_timer : SceneTreeTimer
 
 # The player's reflect barrier, which sets this itself. Empty on everything else
 var barrier : RewindArea
+
+# Empty until the first time this gets paralyzed
+var paralysis : Paralysis
 #endregion
 
 
@@ -34,7 +41,28 @@ func take_damage(attack_area : AttackArea) -> bool:
 	if(audio):
 		Audio.play_spatial_sound(audio,global_position)
 
+	# After the damage, so only the next hits are stronger
+	if(gives_resources && attack_area.paralysis_stacks > 0):
+		paralyze(attack_area.paralysis_stacks)
+
 	return true
+
+
+# How much damage an attack does to this, with the extra from paralysis.
+# Enemies should lose this much hp instead of attack_area.damage
+func get_damage(attack_area : AttackArea) -> float:
+	if(paralysis):
+		return attack_area.damage * paralysis.get_damage_multiplier()
+
+	return attack_area.damage
+
+
+func paralyze(stacks : int) -> void:
+	if(!paralysis):
+		paralysis = Paralysis.new()
+		add_child(paralysis)
+
+	paralysis.add_stacks(stacks)
 
 
 func make_invulnerable(duration : float = 1.0) -> void:

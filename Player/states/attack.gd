@@ -124,10 +124,12 @@ func do_attack() -> void:
 	if(combo > 0 && player.animation_player.has_animation("attack_2")):
 		anim_name = "attack_2"
 
-	attack_sprite_2d.visible = true
-	player.animation_player.play(anim_name)
+	var weapon : WeaponData = player.weapons.start_swing()
 
-	cooldown = player.animation_player.current_animation_length
+	attack_sprite_2d.visible = true
+	player.animation_player.play(anim_name, -1, weapon.swing_speed)
+
+	cooldown = player.animation_player.current_animation_length / weapon.swing_speed
 
 	#Activate attack area + activate audio
 	player.attack_area.activate()
