@@ -7,6 +7,7 @@ signal activated
 enum Trigger {
 	INTERACT,        # the player stands on it and presses the interact button
 	REFLECTED_SHOT,  # a projectile that the player reflected hits it
+	CANNONS_DEFEATED,  # every cannon in the level is destroyed. Invisible in the game
 }
 
 
@@ -32,6 +33,9 @@ const DOOR_SWITCH_AUDIO = preload("uid://g588udh57jly")
 
 #region / standard variables
 var is_open : bool = false
+
+# Cannons Defeated only: how many are still standing
+var cannons_left : int = 0
 #endregion
 
 
@@ -51,6 +55,14 @@ func _ready() -> void:
 
 	if(SaveManager.persistent_data.get_or_add(unique_name(), "closed") == "open"):
 		set_open()
+
+		# The room was already beaten, so its cannons don't come back
+		if(trigger == Trigger.CANNONS_DEFEATED):
+			for cannon in get_cannons():
+				cannon.queue_free()
+	elif(trigger == Trigger.CANNONS_DEFEATED):
+		switch_node.visible = false
+		watch_cannons()
 	elif(trigger == Trigger.REFLECTED_SHOT):
 		# Look for Rewindable objects too, projectiles are on that layer
 		area_2d.set_collision_mask_value(Rewindable.REWINDABLE_LAYER, true)
@@ -86,6 +98,35 @@ func _on_shot_entered(area : Area2D) -> void:
 
 	area.queue_free()
 	activate()
+
+
+# Every cannon in this level that can be destroyed, also the ones on moving platforms
+func get_cannons() -> Array[Cannon]:
+	var cannons : Array[Cannon] = []
+
+	for c in owner.find_children("*", "Cannon", true, false):
+		# 0 health = can't be destroyed, so waiting for it would lock the room forever
+		if(c.health > 0):
+			cannons.append(c)
+
+	return cannons
+
+
+func watch_cannons() -> void:
+	var cannons : Array[Cannon] = get_cannons()
+	cannons_left = cannons.size()
+
+	if(cannons_left == 0):
+		push_warning("Switch waits for cannons, but this level has none that can be destroyed")
+
+	for cannon in cannons:
+		cannon.destroyed.connect(_on_cannon_destroyed)
+
+
+func _on_cannon_destroyed() -> void:
+	cannons_left -= 1
+	if(cannons_left <= 0):
+		activate()
 
 
 func activate() -> void:

@@ -5,6 +5,9 @@ class_name Cannon extends Node2D
 # @tool runs this in the editor too, only so the barrel shows where it's aiming
 # and the purple circle shows how far it can see the player
 
+# Sent as soon as the health runs out, before the fade
+signal destroyed
+
 
 #region / constant variables
 # How far the barrel kicks back after a shot, in pixels
@@ -234,6 +237,8 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 
 func destroy() -> void:
 	is_destroyed = true
+	destroyed.emit()
+
 	if(hit_tween):
 		hit_tween.kill()
 
