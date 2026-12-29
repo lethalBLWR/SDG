@@ -34,10 +34,10 @@ size = Vector2(64, 128)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ynycs"]
 size = Vector2(64, 128)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxb40"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqxiy"]
 size = Vector2(446, 14)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ar4ar"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxb40"]
 size = Vector2(446, 14)
 
 [node name="TutorialStartScene2" type="Node2D" unique_id=845103141]
@@ -149,6 +149,7 @@ position = Vector2(1104, -576)
 rotation = 1.5707964
 damage = 2.0
 aim_at_player = true
+fire_delay = 1.2
 warning_time = 0.6
 fire_range = 700.0
 health = 2.0
@@ -158,6 +159,7 @@ position = Vector2(2048, -352)
 rotation = 3.1415927
 damage = 2.0
 aim_at_player = true
+fire_delay = 1.3
 warning_time = 0.6
 health = 2.0
 
@@ -171,7 +173,7 @@ wait_time = 4.0
 
 [node name="CollisionShape2D" parent="MovingCannons/MovingCannon1/RangeArea" index="0"]
 position = Vector2(160, 0)
-shape = SubResource("RectangleShape2D_wxb40")
+shape = SubResource("RectangleShape2D_yqxiy")
 
 [node name="WallCannon" parent="MovingCannons/MovingCannon1/Platform" index="0" unique_id=1462965051 instance=ExtResource("cannon")]
 position = Vector2(0, 8)
@@ -191,7 +193,7 @@ wait_time = 4.0
 
 [node name="CollisionShape2D" parent="MovingCannons/MovingCannon2/RangeArea" index="0"]
 position = Vector2(160, 0)
-shape = SubResource("RectangleShape2D_ar4ar")
+shape = SubResource("RectangleShape2D_wxb40")
 
 [node name="WallCannon" parent="MovingCannons/MovingCannon2/Platform" index="0" unique_id=924856010 instance=ExtResource("cannon")]
 position = Vector2(0, 8)
@@ -216,7 +218,7 @@ z_index = 256
 position = Vector2(0, -640)
 script = ExtResource("bounds")
 width = 2112
-height = 928
+height = 732
 
 [node name="Player" parent="." unique_id=1580483517 instance=ExtResource("player")]
 position = Vector2(112, 5)

@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://di6mjokpk0nrg"]
 
+[ext_resource type="PackedScene" uid="uid://c1twgw7cfrorl" path="res://General/TutorialPrompt/tutorial_prompt.tscn" id="12_k7ii1"]
+[ext_resource type="Texture2D" uid="uid://dmcmidtbkgjv8" path="res://Assets/icons/input_icons_tutorial.png" id="13_vjptv"]
 [ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="bounds"]
 [ext_resource type="PackedScene" uid="uid://c4wq7n2kd8mxr" path="res://General/Cannon/wall_cannon.tscn" id="cannon"]
 [ext_resource type="PackedScene" uid="uid://cqfnwyuroljhu" path="res://General/DoorAndSwitch/door.tscn" id="door"]
@@ -66,7 +68,7 @@ position = Vector2(672, -576)
 rotation = 1.5707964
 damage = 2.0
 aim_at_player = true
-fire_delay = 2.2
+fire_delay = 1.6
 warning_time = 0.6
 fire_range = 700.0
 health = 2.0
@@ -76,7 +78,7 @@ position = Vector2(1216, -576)
 rotation = 1.5707964
 damage = 2.0
 aim_at_player = true
-fire_delay = 2.2
+fire_delay = 1.2
 warning_time = 0.6
 fire_range = 700.0
 health = 2.0
@@ -86,6 +88,7 @@ position = Vector2(1856, -352)
 rotation = 3.1415927
 damage = 2.0
 aim_at_player = true
+fire_delay = 1.6
 warning_time = 0.6
 health = 2.0
 
@@ -103,7 +106,7 @@ trigger = 2
 z_index = 256
 position = Vector2(0, -640)
 script = ExtResource("bounds")
-height = 928
+height = 732
 
 [node name="Player" parent="." unique_id=965274706 instance=ExtResource("player")]
 position = Vector2(112, 5)
@@ -123,3 +126,12 @@ position = Vector2(0, -640)
 width = 1920
 height = 928
 zoom_amount = 0.7
+
+[node name="AimPrompt" parent="." unique_id=1628928439 instance=ExtResource("12_k7ii1")]
+position = Vector2(401, -221)
+text = "Aim"
+icon_sheet = ExtResource("13_vjptv")
+horizontal_frames = 44
+frames = Array[int]([45])
+combo_frames = Array[int]([23])
+size = Vector2(95.58, 192)

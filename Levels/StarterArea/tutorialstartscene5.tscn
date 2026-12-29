@@ -1,13 +1,13 @@
 [gd_scene format=4 uid="uid://c4hmcm5ksro6j"]
 
+[ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="bounds"]
+[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://Assets/audio/music/music_auto_trigger.gd" id="music"]
+[ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://Player/player.tscn" id="player"]
+[ext_resource type="PackedScene" uid="uid://b5mxj5b2yccu6" path="res://SavePoint/save_point.tscn" id="save"]
+[ext_resource type="AudioStream" uid="uid://bdr6lxiq776gf" path="res://Assets/audio/music/dungeon_01.ogg" id="song"]
 [ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="tiles"]
 [ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://Assets/Props/torch.tscn" id="torch"]
-[ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="bounds"]
-[ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://Player/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="trans"]
-[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://Assets/audio/music/music_auto_trigger.gd" id="music"]
-[ext_resource type="AudioStream" uid="uid://bdr6lxiq776gf" path="res://Assets/audio/music/dungeon_01.ogg" id="song"]
-[ext_resource type="PackedScene" uid="uid://b5mxj5b2yccu6" path="res://SavePoint/save_point.tscn" id="save"]
 
 [node name="TutorialStartScene5" type="Node2D" unique_id=1138251923]
 
@@ -27,17 +27,13 @@ collision_visibility_mode = 1
 
 [node name="Props" type="Node2D" parent="." unique_id=1337671203]
 
-[node name="Transitions" type="Node2D" parent="." unique_id=548563997]
-
 [node name="Torch1" parent="Props" unique_id=1592975437 instance=ExtResource("torch")]
 position = Vector2(256, 4)
 
 [node name="Torch2" parent="Props" unique_id=769949151 instance=ExtResource("torch")]
 position = Vector2(768, 4)
 
-[node name="SavePoint" parent="." unique_id=1707665180 instance=ExtResource("save")]
-position = Vector2(512, -64)
-scale = Vector2(0.705, 0.705)
+[node name="Transitions" type="Node2D" parent="." unique_id=548563997]
 
 [node name="TransitionLeft" parent="Transitions" unique_id=1482723312 instance=ExtResource("trans")]
 position = Vector2(32, 43)
@@ -53,18 +49,22 @@ target_level = "uid://llia643ud580"
 target_area_name = "TransitionL1Left"
 
 [node name="TransitionDown" parent="Transitions" unique_id=1807131033 instance=ExtResource("trans")]
-position = Vector2(896, 256)
+position = Vector2(896, 155)
 size = 5
 location = 3
 target_level = "uid://b4fbvwi6dd4l8"
 target_area_name = "TransitionTop"
 
+[node name="SavePoint" parent="." unique_id=1707665180 instance=ExtResource("save")]
+position = Vector2(512, -64)
+scale = Vector2(0.705, 0.705)
+
 [node name="LevelBounds" type="Node2D" parent="." unique_id=1588920085]
-script = ExtResource("bounds")
 z_index = 256
 position = Vector2(0, -448)
+script = ExtResource("bounds")
 width = 1216
-height = 704
+height = 528
 
 [node name="Player" parent="." unique_id=1400227408 instance=ExtResource("player")]
 position = Vector2(112, 5)

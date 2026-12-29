@@ -55,7 +55,7 @@ z_index = 256
 position = Vector2(0, -448)
 script = ExtResource("bounds")
 width = 1216
-height = 704
+height = 528
 
 [node name="Player" parent="." unique_id=970053 instance=ExtResource("player")]
 position = Vector2(960, 5)

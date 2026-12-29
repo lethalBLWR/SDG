@@ -1,28 +1,44 @@
 [gd_scene format=4 uid="uid://b8e4aglabwp63"]
 
-[ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="tiles"]
-[ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://Assets/Props/torch.tscn" id="torch"]
+[ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="8_w7oh5"]
 [ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="bounds"]
-[ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://Player/player.tscn" id="player"]
-[ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="trans"]
-[ext_resource type="PackedScene" uid="uid://bph0dlqh7c45e" path="res://Assets/Props/fire.tscn" id="fire"]
-[ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="oob"]
-[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://Assets/audio/music/music_auto_trigger.gd" id="music"]
-[ext_resource type="AudioStream" uid="uid://bdr6lxiq776gf" path="res://Assets/audio/music/dungeon_01.ogg" id="song"]
-[ext_resource type="PackedScene" uid="uid://cqfnwyuroljhu" path="res://General/DoorAndSwitch/door.tscn" id="door"]
-[ext_resource type="PackedScene" uid="uid://df6b2enmjxbht" path="res://General/DoorAndSwitch/switch.tscn" id="switch"]
-[ext_resource type="PackedScene" uid="uid://cm4lhqd0pdr1w" path="res://Assets/Props/MovingPlatform.tscn" id="plat"]
-[ext_resource type="PackedScene" uid="uid://c4wq7n2kd8mxr" path="res://General/Cannon/wall_cannon.tscn" id="cannon"]
-[ext_resource type="PackedScene" uid="uid://b6fj3r0balq8n" path="res://General/Rewindable/fire_ball.tscn" id="fireball"]
-[ext_resource type="PackedScene" uid="uid://dm3x8kq5wn2vt" path="res://General/CameraZone/camera_zone.tscn" id="zone"]
 [ext_resource type="Script" uid="uid://r4a8bt717uql" path="res://General/Breakables/breakable.gd" id="break"]
-[ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/forgotten_forest_example_tileset.png" id="tileset"]
+[ext_resource type="PackedScene" uid="uid://c4wq7n2kd8mxr" path="res://General/Cannon/wall_cannon.tscn" id="cannon"]
 [ext_resource type="Resource" uid="uid://b100ce4vfg3xu" path="res://General/GlobalScripts/HitParticleSettings/hit_wood_medium.tres" id="chips"]
 [ext_resource type="Script" uid="uid://bqjvj2pqeo7n2" path="res://General/GlobalScripts/VisualEffects/hit_particle_settings.gd" id="chips_script"]
+[ext_resource type="PackedScene" uid="uid://cqfnwyuroljhu" path="res://General/DoorAndSwitch/door.tscn" id="door"]
+[ext_resource type="PackedScene" uid="uid://bph0dlqh7c45e" path="res://Assets/Props/fire.tscn" id="fire"]
+[ext_resource type="PackedScene" uid="uid://b6fj3r0balq8n" path="res://General/Rewindable/fire_ball.tscn" id="fireball"]
+[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://Assets/audio/music/music_auto_trigger.gd" id="music"]
+[ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="oob"]
+[ext_resource type="PackedScene" uid="uid://cm4lhqd0pdr1w" path="res://Assets/Props/MovingPlatform.tscn" id="plat"]
+[ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://Player/player.tscn" id="player"]
+[ext_resource type="AudioStream" uid="uid://bdr6lxiq776gf" path="res://Assets/audio/music/dungeon_01.ogg" id="song"]
+[ext_resource type="PackedScene" uid="uid://df6b2enmjxbht" path="res://General/DoorAndSwitch/switch.tscn" id="switch"]
+[ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="tiles"]
+[ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/forgotten_forest_example_tileset.png" id="tileset"]
+[ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://Assets/Props/torch.tscn" id="torch"]
+[ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="trans"]
+[ext_resource type="PackedScene" uid="uid://dm3x8kq5wn2vt" path="res://General/CameraZone/camera_zone.tscn" id="zone"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cover"]
 atlas = ExtResource("tileset")
 region = Rect2(352, 288, 64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ed52u"]
+size = Vector2(64, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t2jb4"]
+size = Vector2(64, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lmc8t"]
+size = Vector2(64, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uth65"]
+size = Vector2(64, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7oh5"]
+size = Vector2(446, 14)
 
 [node name="TutorialStartScene3" type="Node2D" unique_id=1443197554]
 
@@ -42,13 +58,19 @@ collision_visibility_mode = 1
 
 [node name="Props" type="Node2D" parent="." unique_id=511025151]
 
+[node name="Torch1" parent="Props" unique_id=1007668781 instance=ExtResource("torch")]
+position = Vector2(160, 4)
+
+[node name="Torch2" parent="Props" unique_id=556958499 instance=ExtResource("torch")]
+position = Vector2(736, 4)
+
+[node name="Torch3" parent="Props" unique_id=1182801015 instance=ExtResource("torch")]
+position = Vector2(1344, 4)
+
+[node name="Torch4" parent="Props" unique_id=503221914 instance=ExtResource("torch")]
+position = Vector2(2144, 4)
+
 [node name="Transitions" type="Node2D" parent="." unique_id=1272686666]
-
-[node name="Cover" type="Node2D" parent="." unique_id=1168723366]
-
-[node name="Cannons" type="Node2D" parent="." unique_id=280080821]
-
-[node name="MovingCannons" type="Node2D" parent="." unique_id=794472659]
 
 [node name="TransitionLeft" parent="Transitions" unique_id=1966976507 instance=ExtResource("trans")]
 position = Vector2(32, 43)
@@ -63,6 +85,125 @@ location = 1
 target_level = "uid://dynxow40b052g"
 target_area_name = "TransitionLeft"
 
+[node name="Cover" type="Node2D" parent="." unique_id=1168723366]
+
+[node name="BreakableCover1" type="Node2D" parent="Cover" unique_id=1951672656]
+position = Vector2(1472, 5)
+script = ExtResource("break")
+save_when_broken = false
+texture = SubResource("AtlasTexture_cover")
+tile_count = Vector2(1, 2)
+emission_offset = Vector2(0, -64)
+hit_particles = Array[ExtResource("chips_script")]([ExtResource("chips")])
+destroy_particles = Array[ExtResource("chips_script")]([ExtResource("chips")])
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Cover/BreakableCover1" unique_id=465166781]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cover/BreakableCover1/StaticBody2D" unique_id=1799988708]
+position = Vector2(0, -64)
+shape = SubResource("RectangleShape2D_ed52u")
+
+[node name="DamageArea" type="Area2D" parent="Cover/BreakableCover1" unique_id=214673517]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("8_w7oh5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cover/BreakableCover1/DamageArea" unique_id=806782167]
+position = Vector2(0, -64)
+shape = SubResource("RectangleShape2D_t2jb4")
+
+[node name="BreakableCover2" type="Node2D" parent="Cover" unique_id=1798451157]
+position = Vector2(2016, 5)
+script = ExtResource("break")
+save_when_broken = false
+texture = SubResource("AtlasTexture_cover")
+tile_count = Vector2(1, 2)
+emission_offset = Vector2(0, -64)
+hit_particles = Array[ExtResource("chips_script")]([ExtResource("chips")])
+destroy_particles = Array[ExtResource("chips_script")]([ExtResource("chips")])
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Cover/BreakableCover2" unique_id=769054860]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cover/BreakableCover2/StaticBody2D" unique_id=1802769012]
+position = Vector2(0, -64)
+shape = SubResource("RectangleShape2D_lmc8t")
+
+[node name="DamageArea" type="Area2D" parent="Cover/BreakableCover2" unique_id=520659898]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("8_w7oh5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cover/BreakableCover2/DamageArea" unique_id=924299091]
+position = Vector2(0, -64)
+shape = SubResource("RectangleShape2D_uth65")
+
+[node name="Cannons" type="Node2D" parent="." unique_id=280080821]
+
+[node name="WallCannon1" parent="Cannons" unique_id=411767316 instance=ExtResource("cannon")]
+position = Vector2(672, -576)
+rotation = 1.5707964
+damage = 3.0
+aim_at_player = true
+fire_delay = 2.2
+warning_time = 0.6
+fire_range = 700.0
+health = 2.0
+
+[node name="FireCannon1" parent="Cannons" unique_id=2138131004 instance=ExtResource("cannon")]
+position = Vector2(1168, -576)
+rotation = 1.5707964
+projectile_scene = ExtResource("fireball")
+damage = 2.0
+aim_at_player = true
+fire_delay = 1.4
+warning_time = 0.55
+fire_range = 720.0
+health = 2.0
+
+[node name="FireCannon2" parent="Cannons" unique_id=1161732571 instance=ExtResource("cannon")]
+position = Vector2(2016, -576)
+rotation = 1.5707964
+projectile_scene = ExtResource("fireball")
+damage = 2.0
+aim_at_player = true
+fire_delay = 1.0
+warning_time = 0.45
+fire_range = 700.0
+health = 2.0
+
+[node name="WallCannon2" parent="Cannons" unique_id=1796287291 instance=ExtResource("cannon")]
+position = Vector2(2240, -352)
+rotation = 3.1415927
+damage = 3.0
+aim_at_player = true
+fire_delay = 0.7
+warning_time = 0.6
+health = 2.0
+
+[node name="MovingCannons" type="Node2D" parent="." unique_id=794472659]
+
+[node name="MovingCannon1" parent="MovingCannons" unique_id=1540063684 instance=ExtResource("plat")]
+position = Vector2(1344, -566.4)
+travel_distance = 320.0
+speed = 260.0
+wait_time = 4.0
+
+[node name="CollisionShape2D" parent="MovingCannons/MovingCannon1/RangeArea" index="0"]
+position = Vector2(160, 0)
+shape = SubResource("RectangleShape2D_w7oh5")
+
+[node name="WallCannon" parent="MovingCannons/MovingCannon1/Platform" index="0" unique_id=1009883195 instance=ExtResource("cannon")]
+position = Vector2(0, 8)
+rotation = 1.5707964
+damage = 3.0
+aim_at_player = true
+fire_delay = 1.2
+warning_time = 0.75
+fire_range = 720.0
+health = 2.0
+
 [node name="ExitDoor" parent="." unique_id=1018022224 instance=ExtResource("door")]
 position = Vector2(2248, -6)
 height = 260.0
@@ -72,11 +213,11 @@ position = Vector2(-48, 6)
 trigger = 2
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=1247370367]
-script = ExtResource("bounds")
 z_index = 256
 position = Vector2(0, -640)
+script = ExtResource("bounds")
 width = 2304
-height = 928
+height = 732
 
 [node name="Player" parent="." unique_id=140722157 instance=ExtResource("player")]
 position = Vector2(112, 5)
@@ -96,107 +237,10 @@ width = 2304
 height = 928
 zoom_amount = 0.7
 
-[node name="BreakableCover1" type="Node2D" parent="Cover" unique_id=1951672656]
-script = ExtResource("break")
-position = Vector2(1472, 5)
-hits_to_break = 3
-save_when_broken = false
-texture = SubResource("AtlasTexture_cover")
-tile_count = Vector2(1, 2)
-emission_offset = Vector2(0, -64)
-hit_particles = Array[ExtResource("chips_script")]([ExtResource("chips")])
-destroy_particles = Array[ExtResource("chips_script")]([ExtResource("chips")])
-
-[node name="BreakableCover2" type="Node2D" parent="Cover" unique_id=1798451157]
-script = ExtResource("break")
-position = Vector2(2016, 5)
-hits_to_break = 3
-save_when_broken = false
-texture = SubResource("AtlasTexture_cover")
-tile_count = Vector2(1, 2)
-emission_offset = Vector2(0, -64)
-hit_particles = Array[ExtResource("chips_script")]([ExtResource("chips")])
-destroy_particles = Array[ExtResource("chips_script")]([ExtResource("chips")])
-
-[node name="Torch1" parent="Props" unique_id=1007668781 instance=ExtResource("torch")]
-position = Vector2(160, 4)
-
-[node name="Torch2" parent="Props" unique_id=556958499 instance=ExtResource("torch")]
-position = Vector2(736, 4)
-
-[node name="Torch3" parent="Props" unique_id=1182801015 instance=ExtResource("torch")]
-position = Vector2(1344, 4)
-
-[node name="Torch4" parent="Props" unique_id=503221914 instance=ExtResource("torch")]
-position = Vector2(2144, 4)
-
-[node name="WallCannon1" parent="Cannons" unique_id=411767316 instance=ExtResource("cannon")]
-position = Vector2(672, -576)
-rotation = 1.5707964
-damage = 3.0
-aim_at_player = true
-turn_limit = 75.0
-fire_delay = 1.9
-warning_time = 0.6
-fire_range = 700.0
-health = 2.0
-
-[node name="FireCannon1" parent="Cannons" unique_id=2138131004 instance=ExtResource("cannon")]
-position = Vector2(1168.0, -576)
-rotation = 1.5707964
-projectile_scene = ExtResource("fireball")
-damage = 2.0
-aim_at_player = true
-turn_limit = 75.0
-fire_delay = 2.2
-warning_time = 0.6
-fire_range = 720.0
-health = 2.0
-
-[node name="MovingCannon1" parent="MovingCannons" unique_id=1540063684 instance=ExtResource("plat")]
-position = Vector2(1344, -566.4)
-travel_distance = 320.0
-speed = 260.0
-wait_time = 4.0
-
-[node name="WallCannon" parent="MovingCannons/MovingCannon1/Platform" index="0" unique_id=1009883195 instance=ExtResource("cannon")]
-position = Vector2(0, 8)
-rotation = 1.5707964
-damage = 3.0
-aim_at_player = true
-turn_limit = 75.0
-fire_delay = 1.2
-warning_time = 0.6
-fire_range = 720.0
-health = 2.0
-
-[node name="FireCannon2" parent="Cannons" unique_id=1161732571 instance=ExtResource("cannon")]
-position = Vector2(2016, -576)
-rotation = 1.5707964
-projectile_scene = ExtResource("fireball")
-damage = 2.0
-aim_at_player = true
-turn_limit = 75.0
-fire_delay = 2.2
-warning_time = 0.6
-fire_range = 700.0
-health = 2.0
-
-[node name="WallCannon2" parent="Cannons" unique_id=1796287291 instance=ExtResource("cannon")]
-position = Vector2(2240, -352)
-rotation = 3.1415927
-damage = 3.0
-aim_at_player = true
-turn_limit = 75.0
-fire_delay = 1.8
-warning_time = 0.6
-fire_range = 900.0
-health = 2.0
-
 [node name="FireEffects" type="Node2D" parent="." unique_id=1180323948]
 
 [node name="FirePit1" type="Node2D" parent="FireEffects" unique_id=1022960729]
-position = Vector2(560.0, 104)
+position = Vector2(560, 104)
 
 [node name="Fire1" parent="FireEffects/FirePit1" unique_id=323446307 instance=ExtResource("fire")]
 position = Vector2(-34, -2)
@@ -219,16 +263,15 @@ scale = Vector2(6.25, 6.25)
 frame_progress = 0.671
 
 [node name="OutOfBounds" type="Area2D" parent="FireEffects/FirePit1" unique_id=342308755]
-script = ExtResource("oob")
 position = Vector2(0, 16)
 collision_layer = 256
 collision_mask = 16
+script = ExtResource("oob")
 damage_type = 2
-heavy_damage = 10.0
 size = Vector2(144, 64)
 
 [node name="FirePit2" type="Node2D" parent="FireEffects" unique_id=1628287050]
-position = Vector2(1168.0, 104)
+position = Vector2(1168, 104)
 
 [node name="Fire1" parent="FireEffects/FirePit2" unique_id=1675201517 instance=ExtResource("fire")]
 position = Vector2(-34, 1)
@@ -251,16 +294,15 @@ scale = Vector2(6.25, 6.25)
 frame_progress = 0.388
 
 [node name="OutOfBounds" type="Area2D" parent="FireEffects/FirePit2" unique_id=1978044336]
-script = ExtResource("oob")
 position = Vector2(0, 16)
 collision_layer = 256
 collision_mask = 16
+script = ExtResource("oob")
 damage_type = 2
-heavy_damage = 10.0
 size = Vector2(144, 64)
 
 [node name="FirePit3" type="Node2D" parent="FireEffects" unique_id=916835694]
-position = Vector2(1776.0, 104)
+position = Vector2(1776, 104)
 
 [node name="Fire1" parent="FireEffects/FirePit3" unique_id=1238904067 instance=ExtResource("fire")]
 position = Vector2(-34, -2)
@@ -283,12 +325,11 @@ scale = Vector2(6.25, 6.25)
 frame_progress = 0.495
 
 [node name="OutOfBounds" type="Area2D" parent="FireEffects/FirePit3" unique_id=2073352805]
-script = ExtResource("oob")
 position = Vector2(0, 16)
 collision_layer = 256
 collision_mask = 16
+script = ExtResource("oob")
 damage_type = 2
-heavy_damage = 10.0
 size = Vector2(144, 64)
 
 [editable path="MovingCannons/MovingCannon1"]

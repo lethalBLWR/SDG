@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://vdryvomxjb33"]
 
+[ext_resource type="Script" uid="uid://d0mpsckshk8y1" path="res://General/Cannon/cannon.gd" id="7_lau6x"]
+[ext_resource type="PackedScene" uid="uid://b5mxj5b2yccu6" path="res://SavePoint/save_point.tscn" id="19_1pjtb"]
 [ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="bounds"]
 [ext_resource type="PackedScene" uid="uid://c4wq7n2kd8mxr" path="res://General/Cannon/wall_cannon.tscn" id="cannon"]
 [ext_resource type="PackedScene" uid="uid://cqfnwyuroljhu" path="res://General/DoorAndSwitch/door.tscn" id="door"]
@@ -53,7 +55,7 @@ position = Vector2(2080, 43)
 size = 6
 location = 1
 target_level = "uid://di6mjokpk0nrg"
-target_area_name = "TransitionStart"
+target_area_name = "TransitionLeft"
 
 [node name="Prompts" type="Node2D" parent="." unique_id=571603719]
 
@@ -85,10 +87,17 @@ size = Vector2(130, 200)
 position = Vector2(2048, -256)
 rotation = 3.1415927
 aim_at_player = true
-fire_delay = 3.0
-warning_time = 0.8
+fire_delay = 1.0
+warning_time = 0.7
 fire_range = 700.0
 health = 2.0
+
+[node name="Cannon" type="Node2D" parent="Cannons/WallCannon" unique_id=1281338280]
+script = ExtResource("7_lau6x")
+metadata/_custom_type_script = "uid://d0mpsckshk8y1"
+
+[node name="SavePoint" parent="." unique_id=147672349 instance=ExtResource("19_1pjtb")]
+position = Vector2(1328, -202)
 
 [node name="TestDummy" parent="." unique_id=2083781021 instance=ExtResource("dummy")]
 position = Vector2(928, 4)
