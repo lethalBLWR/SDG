@@ -1,6 +1,9 @@
 @icon("res://Assets/icons/attack_area.svg")
 class_name AttackArea extends Area2D
 
+# Only sent when the hit really landed, so not when it was blocked or reflected
+signal hit_landed(damage_area : DamageArea)
+
 
 #region / export variables
 @export var damage : float = 1
@@ -49,8 +52,8 @@ func _ready() -> void:
 
 func _on_body_entered(body : Node2D) -> void:
 	if(body is DamageArea):
-		body.take_damage(self)
-		pass
+		if(body.take_damage(self)):
+			hit_landed.emit(body)
 
 
 func activate(duration : float = 0.1) -> void:

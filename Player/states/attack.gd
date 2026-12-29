@@ -145,10 +145,13 @@ func _end_attack() -> void:
 	else:
 		# The swing finished on its own, so the next one can start right away
 		cooldown = 0
-		if(player.is_on_floor()):
-			next_state = idle
-		else:
+		if(!player.is_on_floor()):
 			next_state = fall
+		# Idle would stop the player for a frame if they are still moving
+		elif(player.direction.x != 0):
+			next_state = run
+		else:
+			next_state = idle
 
 	pass
 

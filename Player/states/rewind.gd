@@ -5,8 +5,11 @@ class_name PlayerStateRewind extends PlayerState
 # How long the barrier can rewind things
 @export_range(0.05, 2.0, 0.05, "suffix:s") var active_time : float = 0.5
 
-# How long the player is stuck afterwards if the rewind hit nothing
+# How long the player is slowed down afterwards if the rewind hit nothing
 @export_range(0.0, 2.0, 0.05, "suffix:s") var miss_end_lag : float = 0.35
+
+# How fast the player can walk during that. 0 = stands still, 1 = full speed
+@export_range(0.0, 1.0, 0.05) var end_lag_speed : float = 0.5
 #endregion
 
 
@@ -21,6 +24,9 @@ var is_running : bool = false
 
 # True while handing the rewind over to the wall, so exit() doesn't stop it
 var keep_running : bool = false
+
+# Attack was pressed too early, so do it as soon as the rewind ends
+var attack_queued : bool = false
 #endregion
 
 
@@ -49,6 +55,8 @@ func enter() -> void:
 #what happens when we exit this state?
 func exit() -> void:
 	player.gravity_multiplier = 1.0
+	attack_queued = false
+
 	if(keep_running):
 		keep_running = false
 	else:
@@ -64,6 +72,8 @@ func handle_input(_event : InputEvent) -> PlayerState:
 
 		if(_event.is_action_pressed("attack")):
 			return attack
+	elif(_event.is_action_pressed("attack")):
+		attack_queued = true
 
 	# Jumping happens inside this state, so the barrier stays up (see attack.gd)
 	if(_event.is_action_pressed("jump") && !is_in_end_lag()):
@@ -108,7 +118,7 @@ func physics_process(_delta: float) -> PlayerState:
 		player.velocity.x = wall_jump.jump_dir * wall_jump.push_speed
 		player.face(wall_jump.jump_dir)
 	elif(is_in_end_lag() && player.is_on_floor()):
-		player.velocity.x = 0
+		player.velocity.x = player.direction.x * player.move_speed * end_lag_speed
 	else:
 		player.velocity.x = player.direction.x * player.move_speed
 
@@ -118,8 +128,11 @@ func physics_process(_delta: float) -> PlayerState:
 	if(!tick(_delta)):
 		return next_state
 
+	if(attack_queued && attack.can_enter()):
+		return attack
+
 	if(player.is_on_floor()):
-		return idle
+		return run if player.direction.x != 0 else idle
 
 	return fall
 
@@ -178,7 +191,7 @@ func stop() -> void:
 	rewind_area.deactivate()
 
 
-# The barrier is gone and it hit nothing, so the player is stuck for a moment
+# The barrier is gone and it hit nothing, so the player is slowed for a moment
 func is_in_end_lag() -> bool:
 	return !success && time >= active_time && time < active_time + miss_end_lag
 
