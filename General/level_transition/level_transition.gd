@@ -7,6 +7,9 @@ class_name LevelTransition extends Node2D
 # technically easier
 enum SIDE{LEFT, RIGHT, TOP, BOTTOM}
 
+# Empty space left between the player and the Area2D when they arrive, in pixels
+const ARRIVAL_GAP : float = 8.0
+
 
 #region / export variables
 # "or greater variable tells Godot that of user inputs something larger than 16, just accept it
@@ -52,7 +55,35 @@ func _on_new_scene_ready(target_name : String, offset : Vector2) -> void:
 	if(target_name == name):
 		var player : Node = get_tree().get_first_node_in_group("Player")
 		player.global_position = global_position + offset
+		_move_out_of_area(player)
 	pass
+
+
+# Moves the player into the level until their whole body is outside of the Area2D.
+# If any part still touches it, they get sent straight back to the level they came from
+func _move_out_of_area(player : Node2D) -> void:
+	# This exit doesn't lead anywhere, so touching it does nothing
+	if(target_level == ""):
+		return
+
+	var area : Rect2 = _get_global_rect(area_2d.get_node("CollisionShape2D"))
+	var body : Rect2 = _get_global_rect(player.get_node("%CollisionStand"))
+
+	# maxf and minf with 0 = don't move if they are already far enough away
+	match location:
+		SIDE.LEFT:
+			player.global_position.x += maxf(area.end.x + ARRIVAL_GAP - body.position.x, 0.0)
+		SIDE.RIGHT:
+			player.global_position.x += minf(area.position.x - ARRIVAL_GAP - body.end.x, 0.0)
+		SIDE.TOP:
+			player.global_position.y += maxf(area.end.y + ARRIVAL_GAP - body.position.y, 0.0)
+		SIDE.BOTTOM:
+			player.global_position.y += minf(area.position.y - ARRIVAL_GAP - body.end.y, 0.0)
+
+
+# The box around a collision shape, measured in the level's pixels
+func _get_global_rect(shape_node : CollisionShape2D) -> Rect2:
+	return shape_node.global_transform * shape_node.shape.get_rect()
 
 
 func _on_load_scene_finished() -> void:

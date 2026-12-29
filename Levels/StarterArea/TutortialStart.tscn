@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://vdryvomxjb33"]
 
-[ext_resource type="Script" uid="uid://d0mpsckshk8y1" path="res://General/Cannon/cannon.gd" id="7_lau6x"]
 [ext_resource type="PackedScene" uid="uid://b5mxj5b2yccu6" path="res://SavePoint/save_point.tscn" id="19_1pjtb"]
 [ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="bounds"]
 [ext_resource type="PackedScene" uid="uid://c4wq7n2kd8mxr" path="res://General/Cannon/wall_cannon.tscn" id="cannon"]
@@ -91,10 +90,6 @@ fire_delay = 1.0
 warning_time = 0.7
 fire_range = 700.0
 health = 2.0
-
-[node name="Cannon" type="Node2D" parent="Cannons/WallCannon" unique_id=1281338280]
-script = ExtResource("7_lau6x")
-metadata/_custom_type_script = "uid://d0mpsckshk8y1"
 
 [node name="SavePoint" parent="." unique_id=147672349 instance=ExtResource("19_1pjtb")]
 position = Vector2(1328, -202)

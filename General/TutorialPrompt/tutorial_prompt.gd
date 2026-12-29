@@ -155,15 +155,15 @@ func _exit_tree() -> void:
 
 # Only shows the settings that are being used in the Inspector
 func _validate_property(property : Dictionary) -> void:
-	var hidden : bool = false
+	var should_hide : bool = false
 
 	if(property.name in ["actions", "combo_actions"]):
-		hidden = icon_sheet != null
+		should_hide = icon_sheet != null
 	elif(property.name in ["horizontal_frames", "vertical_frames", "frames", "combo_frames"]):
-		hidden = icon_sheet == null
+		should_hide = icon_sheet == null
 
 	# Still saved, so nothing is lost when the PNG is removed again
-	if(hidden):
+	if(should_hide):
 		property.usage &= ~PROPERTY_USAGE_EDITOR
 
 
