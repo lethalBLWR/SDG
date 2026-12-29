@@ -2,8 +2,7 @@
 class_name DamageArea extends Area2D
 
 signal damage_taken(attack_area)
-
-
+signal hit_landed(damage_area : DamageArea)
 #region / export variables
 @export var audio : AudioStream
 #endregion
@@ -21,13 +20,13 @@ var barrier : RewindArea
 #endregion
 
 
-func take_damage(attack_area : AttackArea) -> void:
+func take_damage(attack_area : AttackArea) -> bool:
 	if(_invulnerable):
-		return
+		return false
 
 	# Reflected instead of hurt
 	if(barrier && barrier.blocks(attack_area)):
-		return
+		return false
 
 	damage_taken.emit(attack_area)
 
@@ -35,6 +34,8 @@ func take_damage(attack_area : AttackArea) -> void:
 		Audio.play_spatial_sound(audio,global_position)
 
 	pass
+	
+	return true
 
 
 func make_invulnerable(duration : float = 1.0) -> void:
@@ -61,3 +62,11 @@ func _end_invulnerable() -> void:
 	# Turning the area back on makes hazards notice it again, so standing
 	# in spikes keeps hurting
 	process_mode = Node.PROCESS_MODE_INHERIT
+	
+
+func _on_body_entered(body : Node2D) -> void:
+	if(body is DamageArea):
+		if(body.take_damage(self)):
+			hit_landed.emit(body)
+			print("landed on ", body.get_parent().name)
+	
