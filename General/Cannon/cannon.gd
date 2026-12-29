@@ -2,6 +2,7 @@
 class_name Cannon extends Node2D
 # Shoots projectiles that the player can rewind back at it.
 # @tool runs this in the editor too, only so the barrel shows where it's aiming
+# and the purple circle shows how far it can see the player
 
 
 #region / constant variables
@@ -10,6 +11,11 @@ const RECOIL : float = 10.0
 
 # The player's position is at their feet, so aim this much higher
 const PLAYER_CENTER : Vector2 = Vector2(0, -59)
+
+# Dark purple, for the circle that shows Fire Range
+const RANGE_COLOR : Color = Color("#5A189A")
+const RANGE_FILL_ALPHA : float = 0.2
+const RANGE_LINE_WIDTH : float = 6.0
 #endregion
 
 
@@ -39,7 +45,17 @@ const PLAYER_CENTER : Vector2 = Vector2(0, -59)
 @export_range(0.0, 2.0, 0.05, "suffix:s") var warning_time : float = 0.5
 
 # Only fires while the player is this close. 0 = always fires
-@export_range(0.0, 3000.0, 10.0, "or_greater", "suffix:px") var fire_range : float = 900.0
+@export_range(0.0, 3000.0, 10.0, "or_greater", "suffix:px") var fire_range : float = 900.0 :
+	set(value):
+		fire_range = value
+		queue_redraw()
+
+# Shows Fire Range as a purple circle in the editor. To see it in the running
+# game too, turn on Debug > Visible Collision Shapes
+@export var show_range : bool = true :
+	set(value):
+		show_range = value
+		queue_redraw()
 
 # 0 = can't be destroyed
 @export var health : float = 3.0
@@ -70,8 +86,19 @@ var hit_tween : Tween
 func _ready() -> void:
 	update_barrel()
 	if(Engine.is_editor_hint()):
+		# Lets _notification() know when the cannon is scaled
+		set_notify_transform(true)
 		return
 	damage_area.damage_taken.connect(_on_damage_taken)
+
+
+func _notification(what : int) -> void:
+	if(what == NOTIFICATION_TRANSFORM_CHANGED):
+		queue_redraw()
+
+
+func _draw() -> void:
+	draw_range()
 
 
 func _physics_process(delta: float) -> void:
@@ -99,6 +126,22 @@ func _physics_process(delta: float) -> void:
 		timer = 0
 		update_warning()
 		fire()
+
+
+# Draws the area the player has to be in for the cannon to fire.
+# It matches the distance check in get_target()
+func draw_range() -> void:
+	# 0 = always fires, so there is no edge to show
+	if(!show_range || fire_range <= 0):
+		return
+
+	if(!Engine.is_editor_hint() && !get_tree().debug_collisions_hint):
+		return
+
+	# fire_range is measured in the level's pixels, so cancel out the cannon's scale
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE / global_scale)
+	draw_circle(Vector2.ZERO, fire_range, Color(RANGE_COLOR, RANGE_FILL_ALPHA))
+	draw_arc(Vector2.ZERO, fire_range, 0.0, TAU, 128, RANGE_COLOR, RANGE_LINE_WIDTH, true)
 
 
 # The player, or null if there is nobody to shoot at

@@ -25,6 +25,8 @@ const MIN_COLLISION_HEIGHT : float = 6.0
 		height = value
 		_update_size()
 
+# Off = door: starts solid, then retracts when the switch is hit
+# On = bridge: starts empty, then extends when the switch is hit
 @export var is_bridge : bool = false :
 	set(value):
 		is_bridge = value
@@ -62,7 +64,29 @@ func _ready() -> void:
 
 # Turns open_amount (0 to 1) into how tall the door currently is
 func _update_size() -> void:
-	_apply_size(lerpf(height, OPEN_HEIGHT, open_amount))
+	if(!is_bridge):
+		_apply_size(lerpf(height, OPEN_HEIGHT, open_amount))
+		_set_collision_disabled(false)
+		return
+
+	# In the editor a bridge always shows at full length, so it can be
+	# lined up with the level
+	if(Engine.is_editor_hint()):
+		_apply_size(height)
+		return
+
+	# A bridge is a door in reverse: it grows from OPEN_HEIGHT to full height
+	_apply_size(lerpf(OPEN_HEIGHT, height, open_amount))
+	_set_collision_disabled(open_amount <= 0.0)
+
+
+# Deferred, because the physics engine doesn't allow turning a shape on or
+# off in the middle of a collision callback (like a shot hitting the switch)
+func _set_collision_disabled(value : bool) -> void:
+	if(!is_node_ready()):
+		return
+
+	collision_shape_2d.set_deferred("disabled", value)
 
 
 # Sizes the art and the collision for a given visible height
