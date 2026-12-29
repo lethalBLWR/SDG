@@ -18,7 +18,7 @@ const HINT_MAP : Dictionary = {
 		"attack" : 22,     # left mouse button
 		"jump" : 16,       # Space
 		"dash" : 17,       # Shift
-		"rewind" : 15,     # E
+		"rewind" : 23,     # right mouse button (E works too)
 		"heal" : 21,       # Q
 		"left" : 18,       # A
 		"right" : 19,      # D

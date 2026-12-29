@@ -50,7 +50,8 @@ var actions : Array[String] = ["dash"] :
 		notify_property_list_changed()
 		queue_redraw()
 
-# How many icons the PNG has from left to right
+# How many icons the PNG has from left to right. Not used for input_icons_tutorial.png,
+# its icons are counted automatically (see get_frame_count)
 @export_range(1, 100, 1, "or_greater") var horizontal_frames : int = 1 :
 	set(value):
 		horizontal_frames = maxi(value, 1)
@@ -194,7 +195,8 @@ func get_sheet_icons(icon_frames : Array[int]) -> Array[AtlasTexture]:
 	if(icon_sheet == null):
 		return icons
 
-	var frame_size : Vector2 = icon_sheet.get_size() / Vector2(horizontal_frames, vertical_frames)
+	var frame_count : Vector2i = get_frame_count()
+	var frame_size : Vector2 = icon_sheet.get_size() / Vector2(frame_count)
 	frame_size = frame_size.floor()
 
 	var image : Image = icon_sheet.get_image()
@@ -203,12 +205,12 @@ func get_sheet_icons(icon_frames : Array[int]) -> Array[AtlasTexture]:
 
 	for frame in icon_frames:
 		# Skip numbers that aren't in the PNG
-		if(frame < 0 || frame >= horizontal_frames * vertical_frames):
+		if(frame < 0 || frame >= frame_count.x * frame_count.y):
 			continue
 
-		var column : int = frame % horizontal_frames
+		var column : int = frame % frame_count.x
 		@warning_ignore("integer_division")
-		var row : int = frame / horizontal_frames
+		var row : int = frame / frame_count.x
 
 		var icon : AtlasTexture = AtlasTexture.new()
 		icon.atlas = icon_sheet
@@ -225,6 +227,17 @@ func get_sheet_icons(icon_frames : Array[int]) -> Array[AtlasTexture]:
 		icons.append(icon)
 
 	return icons
+
+
+# How many icons the PNG has from left to right (x) and top to bottom (y).
+# The project's own sheet is counted by its slot width, so adding an icon at the end
+# never moves the icons of prompts that already exist
+func get_frame_count() -> Vector2i:
+	if(icon_sheet == PLUS_SHEET):
+		@warning_ignore("integer_division")
+		return Vector2i(icon_sheet.get_width() / InputHints.SLOT_WIDTH, 1)
+
+	return Vector2i(horizontal_frames, vertical_frames)
 
 
 # Cuts the [+] out of its sheet. Also used by input_hints.gd

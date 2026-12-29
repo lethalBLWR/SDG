@@ -1,4 +1,5 @@
 @tool
+@icon("res://Assets/icons/cannon.svg")
 class_name Cannon extends Node2D
 # Shoots projectiles that the player can rewind back at it.
 # @tool runs this in the editor too, only so the barrel shows where it's aiming
@@ -168,6 +169,12 @@ func fire() -> void:
 	projectile.global_position = muzzle.global_position
 
 	projectile.attack_area.damage = damage
+
+	# Until the player has learned to reflect, shots slow down near them.
+	# All cannons share this value, so it counts the first shots ever
+	projectile.is_tutorial_shot = !SaveManager.persistent_data.get(
+		RewindableProjectile.TUTORIAL_DONE_KEY, false)
+
 	projectile.launch(Vector2.from_angle(barrel.global_rotation))
 
 	if(fire_audio):

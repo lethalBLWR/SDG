@@ -1,6 +1,32 @@
 class_name RewindableProjectile extends Rewindable
 # Flies in a straight line and hurts the player. A rewind sends it where the player
 # aims, or back the way it came, and from then on it hurts enemies instead
+#
+# The first shots a player ever sees slow down near them and show the reflect button.
+# That stops after one successful reflect, or after TUTORIAL_MAX_SHOTS slowed shots
+
+
+#region / constant variables
+# Where the tutorial's progress is kept in SaveManager.persistent_data
+const TUTORIAL_DONE_KEY : String = "reflect_tutorial_done"
+const TUTORIAL_SHOTS_KEY : String = "reflect_tutorial_shots"
+
+const TUTORIAL_MAX_SHOTS : int = 5
+
+# 0.1 = 10% of the normal speed
+const TUTORIAL_SPEED : float = 0.1
+
+# How close to the player it slows down. Has to be close enough that the shot, back at
+# full speed, reaches the barrier before Active Time in rewind.gd runs out
+const TUTORIAL_DISTANCE : float = 150.0
+
+# Further away than this, the player ran from the shot, so it speeds up again
+const TUTORIAL_LEAVE_DISTANCE : float = 225.0
+
+# How far off a shot can be and still touch the barrier (half its size + the shot's
+# radius). Shots that will miss don't use up a try
+const TUTORIAL_HIT_SIZE : Vector2 = Vector2(40, 69)
+#endregion
 
 
 #region / export variables
@@ -27,6 +53,11 @@ class_name RewindableProjectile extends Rewindable
 #region / standard variables
 var velocity : Vector2 = Vector2.ZERO
 var time_left : float = 0.0
+
+# Set by the cannon. Turned off once this shot had its slow moment
+var is_tutorial_shot : bool = false
+var is_slowed : bool = false
+var tutorial_prompt : TutorialPrompt
 #endregion
 
 
@@ -56,6 +87,13 @@ func launch(direction : Vector2) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if(is_tutorial_shot):
+		update_tutorial()
+
+	# Only the shot slows down, the player and everything else keep their speed
+	if(is_slowed):
+		delta *= TUTORIAL_SPEED
+
 	position += velocity * delta
 
 	time_left -= delta
@@ -63,7 +101,87 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 
+# Also runs when the level changes, so the prompt never stays on the screen
+func _exit_tree() -> void:
+	stop_tutorial()
+
+
+# Decides when the shot slows down, and when it goes back to normal
+func update_tutorial() -> void:
+	var player : Player = get_tree().get_first_node_in_group("Player")
+	if(player == null || player.hp <= 0 || !player.rewind):
+		stop_tutorial()
+		return
+
+	var barrier : RewindArea = player.damage_area.barrier
+	var to_player : Vector2 = barrier.global_position - global_position
+
+	if(is_slowed):
+		# visible = the barrier is up. Full speed again, or the barrier would be gone
+		# before the slow shot gets there
+		var has_passed : bool = velocity.dot(to_player) < 0
+		if(barrier.visible || has_passed || to_player.length() > TUTORIAL_LEAVE_DISTANCE):
+			stop_tutorial()
+	elif(!barrier.visible && to_player.length() <= TUTORIAL_DISTANCE && will_hit(to_player)):
+		start_tutorial()
+
+
+# True if flying straight on brings it to the barrier
+func will_hit(to_player : Vector2) -> bool:
+	var flight : Vector2 = velocity.normalized()
+	var distance_ahead : float = flight.dot(to_player)
+	if(distance_ahead <= 0):
+		return false
+
+	# How far it is from the player at its closest point
+	var miss : Vector2 = (to_player - flight * distance_ahead).abs()
+	return miss.x <= TUTORIAL_HIT_SIZE.x && miss.y <= TUTORIAL_HIT_SIZE.y
+
+
+func start_tutorial() -> void:
+	# Another shot may have finished the tutorial while this one was flying
+	if(SaveManager.persistent_data.get(TUTORIAL_DONE_KEY, false)):
+		is_tutorial_shot = false
+		return
+
+	is_slowed = true
+
+	# int() because numbers come back from the save file as floats
+	var shots_seen : int = int(SaveManager.persistent_data.get(TUTORIAL_SHOTS_KEY, 0)) + 1
+	SaveManager.persistent_data[TUTORIAL_SHOTS_KEY] = shots_seen
+
+	# This was the last try. It still slows down, but no shot after it does
+	if(shots_seen >= TUTORIAL_MAX_SHOTS):
+		SaveManager.persistent_data[TUTORIAL_DONE_KEY] = true
+
+	# Never added to the level, it only tells input_hints.gd what to show
+	tutorial_prompt = TutorialPrompt.new()
+	tutorial_prompt.text = "Reflect"
+	tutorial_prompt.actions = ["rewind"]
+	tutorial_prompt.arrow_scale = 1.45
+	tutorial_prompt.icon_scale = 1.5
+	Messages.tutorial_prompt_entered.emit(tutorial_prompt)
+
+
+# Back to full speed. Does nothing if the shot isn't slowed
+func stop_tutorial() -> void:
+	if(!is_slowed):
+		return
+
+	# Each shot only slows down once
+	is_slowed = false
+	is_tutorial_shot = false
+
+	Messages.tutorial_prompt_exited.emit(tutorial_prompt)
+	tutorial_prompt.free()
+
+
 func _on_rewound(_direction : Vector2, aim : Vector2) -> void:
+	# The player knows how to reflect now, so no more slow shots
+	SaveManager.persistent_data[TUTORIAL_DONE_KEY] = true
+	stop_tutorial()
+	is_tutorial_shot = false
+
 	velocity = get_rewound_direction(aim) * velocity.length() * rewound_speed_multiplier
 	time_left = lifetime
 
