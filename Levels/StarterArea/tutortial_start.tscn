@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://b5mxj5b2yccu6" path="res://SavePoint/save_point.tscn" id="18_qso4c"]
 [ext_resource type="PackedScene" uid="uid://dm3x8kq5wn2vt" path="res://General/CameraZone/camera_zone.tscn" id="20_6qr4r"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6pu3m"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o3gcu"]
 texture = ExtResource("3_f4a5f")
 margins = Vector2i(0, 5)
 0:0/0 = 0
@@ -1472,7 +1472,7 @@ margins = Vector2i(0, 5)
 
 [sub_resource type="TileSet" id="TileSet_o8mma"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_6pu3m")
+sources/0 = SubResource("TileSetAtlasSource_o3gcu")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o3gcu"]
 size = Vector2(1604, 14)
