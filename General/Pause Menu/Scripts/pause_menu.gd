@@ -9,6 +9,8 @@ var player_position : Vector2
 #region / on-ready variables
 @onready var pause_screen: Control = %PauseScreen
 @onready var system: Control = %System
+@onready var map: Control = %Map
+@onready var no_map_label: Label = %NoMapLabel
 
 @onready var system_menu_button: Button = %SystemMenuButton
 @onready var back_to_map_button: Button = %BackToMapButton
@@ -23,6 +25,8 @@ var player_position : Vector2
 func _ready() -> void:
 	# Show map
 	show_pause_screen()
+	no_map_label.visible = !is_level_on_map()
+
 	system_menu_button.pressed.connect(show_system_menu)
 	Audio.setup_button_audio(self)
 	setup_system_menu()
@@ -48,6 +52,15 @@ func show_pause_screen() -> void:
 	# Controllers need a selected button to start from
 	system_menu_button.grab_focus()
 	pass
+
+
+# Some levels, like the tutorial rooms, have no box on the map
+func is_level_on_map() -> bool:
+	for c in map.get_children():
+		if(c is MapNode && c.linked_scene == SceneManager.current_scene_uid):
+			return true
+
+	return false
 
 
 func show_system_menu() -> void:

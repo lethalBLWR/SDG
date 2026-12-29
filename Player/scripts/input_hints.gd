@@ -237,9 +237,9 @@ func _fill_tutorial_row(prompt : TutorialPrompt) -> void:
 		for icon in _get_action_icons(prompt.actions):
 			_add_tutorial_icon(icon, icon.region.size * prompt.icon_scale)
 
-		for icon in _get_action_icons(prompt.combo_actions):
-			_add_tutorial_plus(prompt)
-			_add_tutorial_icon(icon, icon.region.size * prompt.icon_scale)
+	for icon in _get_action_icons(prompt.combo_actions):
+		_add_tutorial_plus(prompt)
+		_add_tutorial_icon(icon, icon.region.size * prompt.icon_scale)
 
 	for combo_text in prompt.combo_texts:
 		_add_tutorial_plus(prompt)

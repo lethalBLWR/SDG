@@ -8,6 +8,12 @@ const SAVE_SOUND_END   : float = 1.2    # seconds into the clip to stop
 #endregion
 
 
+#region / standard variables
+# Stops the save sound at SAVE_SOUND_END
+var save_sound_timer : Timer = Timer.new()
+#endregion
+
+
 #region / on-ready variables
 @onready var area_2d: Area2D = %Area2D
 @onready var animation_player: AnimationPlayer = $Node2D/AnimationPlayer
@@ -20,6 +26,10 @@ func _ready() -> void:
 	area_2d.body_entered.connect(_on_player_entered)
 	area_2d.body_exited.connect(_on_player_exited)
 	save_audio.volume_linear = 0.5
+
+	save_sound_timer.one_shot = true
+	save_sound_timer.timeout.connect(save_audio.stop)
+	add_child(save_sound_timer)
 
 
 func _on_player_entered(node: Node2D) -> void:
@@ -48,7 +58,9 @@ func _on_player_interacted(_player : Player) -> void:
 	Messages.player_healed.emit(999)
 
 	save_audio.play(SAVE_SOUND_START)
-	get_tree().create_timer(SAVE_SOUND_END - SAVE_SOUND_START).timeout.connect(save_audio.stop)
+
+	# Starting it again resets it, so saving twice never cuts the newer sound short
+	save_sound_timer.start(SAVE_SOUND_END - SAVE_SOUND_START)
 
 	SaveManager.save_game()
 

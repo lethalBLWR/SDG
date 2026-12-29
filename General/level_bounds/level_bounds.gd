@@ -27,6 +27,11 @@ func _ready() -> void:
 	var _camera : Camera2D = null
 	while!(_camera):
 		await get_tree().process_frame
+
+		# The level was removed while waiting
+		if(!is_inside_tree()):
+			return
+
 		_camera = get_viewport().get_camera_2d()
 
 	_camera.limit_left = int (global_position.x)

@@ -108,6 +108,7 @@ func process(delta: float) -> PlayerState:
 
 #what happens each physics_process tick of this state?
 func physics_process(_delta: float) -> PlayerState:
+	player.reset_air_moves()
 	player.velocity.x = player.direction.x * (player.move_speed - 50)
 
 	return null

@@ -51,7 +51,7 @@ func _show_main_menu() -> void:
 
 func _has_any_save() -> bool:
 	for slot in SaveManager.SAVE_SLOTS.size():
-		if(SaveManager.save_file_exists(slot)):
+		if(SaveManager.can_load(slot)):
 			return true
 
 	return false
@@ -80,10 +80,10 @@ func _show_load_game_menu() -> void:
 	new_game_menu.visible = false
 	load_game_menu.visible = true
 
-	# Disable the LOAD buttons for empty slots (not the new game buttons)
-	load_button.disabled = !SaveManager.save_file_exists(0)
-	load_button_2.disabled = !SaveManager.save_file_exists(1)
-	load_button_3.disabled = !SaveManager.save_file_exists(2)
+	# Disable the LOAD buttons for empty or corrupt slots (not the new game buttons)
+	load_button.disabled = !SaveManager.can_load(0)
+	load_button_2.disabled = !SaveManager.can_load(1)
+	load_button_3.disabled = !SaveManager.can_load(2)
 
 	# Focus the first slot that can actually be loaded
 	for b in [load_button, load_button_2, load_button_3]:

@@ -19,6 +19,9 @@ const DOOR_SWITCH_AUDIO = preload("uid://g588udh57jly")
 #region / export variables
 @export var trigger : Trigger = Trigger.INTERACT
 
+# Interact only: the player needs this ability before the switch works
+@export_enum("none", "dash", "rewind", "wall_jump", "double_jump") var needed_ability : String = "none"
+
 @export var flip_horizontal : bool = false :
 	set(value):
 		flip_horizontal = value
@@ -87,7 +90,11 @@ func _on_player_exited(node : Node2D) -> void:
 	_stop_listening()
 
 
-func _on_player_interacted(_player : Player) -> void:
+func _on_player_interacted(player : Player) -> void:
+	if(needed_ability != "none" && !player.get(needed_ability)):
+		Audio.ui_error()
+		return
+
 	activate()
 
 

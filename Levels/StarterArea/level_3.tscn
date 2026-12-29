@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://df6b2enmjxbht" path="res://General/DoorAndSwitch/switch.tscn" id="10_ebcoh"]
 [ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="11_ebcoh"]
 [ext_resource type="Script" uid="uid://dhve1hvqt238e" path="res://General/Spikes/spikes.gd" id="12_spikes"]
+[ext_resource type="PackedScene" uid="uid://rh71155v4no" path="res://General/AbilityPickup/ability_pickup.tscn" id="pickup"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8sv3b"]
 size = Vector2(325, 64)
@@ -354,6 +355,11 @@ frame_progress = 0.0844152
 position = Vector2(7606.5, 287.5)
 scale = Vector2(3.125, 3.125)
 frame_progress = 0.0844152
+
+[node name="AbilityPickup" parent="." unique_id=214562250 instance=ExtResource("pickup")]
+position = Vector2(210, 0)
+scale = Vector2(2.745, 2.745)
+type = 0
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=725619399]
 script = ExtResource("7_uctq5")

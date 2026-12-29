@@ -42,7 +42,7 @@ position = Vector2(896, -448)
 size = 5
 location = 2
 target_level = "uid://c4hmcm5ksro6j"
-target_area_name = ""
+target_area_name = "TransitionDown"
 
 [node name="TransitionLeft" parent="Transitions" unique_id=561827869 instance=ExtResource("trans")]
 position = Vector2(32, 43)

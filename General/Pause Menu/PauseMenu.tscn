@@ -200,13 +200,24 @@ indicator_offset = Vector2(-96, -472)
 modulate = Color(0.4627451, 0.54901963, 0.50980395, 1)
 layout_mode = 0
 offset_left = 524.0
-offset_top = 272.0
+offset_top = 260.0
 offset_right = 807.0
-offset_bottom = 311.0
+offset_bottom = 300.0
 linked_scene = "uid://b3x03ibo40dja"
-entrances_right = Array[float]([15.3125])
-entrances_left = Array[float]([23.0])
-indicator_offset = Vector2(-96, -440)
+entrances_right = Array[float]([24.5])
+entrances_left = Array[float]([35.0])
+indicator_offset = Vector2(-64, -595)
+
+[node name="NoMapLabel" type="Label" parent="Control/PauseScreen" unique_id=318094989]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 387.0
+offset_top = 210.0
+offset_right = 587.0
+offset_bottom = 233.0
+scale = Vector2(3, 3)
+text = "No map here"
 
 [node name="PlayerIndicator" type="Control" parent="Control/PauseScreen/Map" unique_id=147817703]
 unique_name_in_owner = true

@@ -6,10 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://cqfnwyuroljhu" path="res://General/DoorAndSwitch/door.tscn" id="door"]
 [ext_resource type="PackedScene" uid="uid://bqe2iisgadwlg" path="res://Assets/Sprites/TestDummy/test_dummy.tscn" id="dummy"]
 [ext_resource type="PackedScene" uid="uid://bph0dlqh7c45e" path="res://Assets/Props/fire.tscn" id="fire"]
-[ext_resource type="Texture2D" uid="uid://dmcmidtbkgjv8" path="res://Assets/icons/input_icons_tutorial.png" id="icons"]
 [ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://Assets/audio/music/music_auto_trigger.gd" id="music"]
 [ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="oob"]
 [ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://Player/player.tscn" id="player"]
+[ext_resource type="PackedScene" uid="uid://rh71155v4no" path="res://General/AbilityPickup/ability_pickup.tscn" id="pickup"]
 [ext_resource type="PackedScene" uid="uid://c1twgw7cfrorl" path="res://General/TutorialPrompt/tutorial_prompt.tscn" id="prompt"]
 [ext_resource type="AudioStream" uid="uid://bdr6lxiq776gf" path="res://Assets/audio/music/dungeon_01.ogg" id="song"]
 [ext_resource type="PackedScene" uid="uid://df6b2enmjxbht" path="res://General/DoorAndSwitch/switch.tscn" id="switch"]
@@ -56,15 +56,17 @@ location = 1
 target_level = "uid://di6mjokpk0nrg"
 target_area_name = "TransitionLeft"
 
+[node name="TransitionStart" parent="Transitions" unique_id=681566034 instance=ExtResource("trans")]
+position = Vector2(176, 43)
+location = 3
+target_area_name = ""
+
 [node name="Prompts" type="Node2D" parent="." unique_id=571603719]
 
 [node name="JumpPrompt" parent="Prompts" unique_id=1016121781 instance=ExtResource("prompt")]
 position = Vector2(304, -100)
 text = "Jump"
-actions = Array[String]([])
-icon_sheet = ExtResource("icons")
-horizontal_frames = 44
-frames = Array[int]([16])
+actions = Array[String](["jump"])
 arrow_scale = 1.45
 icon_scale = 1.5
 size = Vector2(130, 200)
@@ -72,10 +74,7 @@ size = Vector2(130, 200)
 [node name="AttackPrompt" parent="Prompts" unique_id=1646910616 instance=ExtResource("prompt")]
 position = Vector2(832, -100)
 text = "Attack"
-actions = Array[String]([])
-icon_sheet = ExtResource("icons")
-horizontal_frames = 44
-frames = Array[int]([23])
+actions = Array[String](["attack"])
 arrow_scale = 1.45
 icon_scale = 1.5
 size = Vector2(130, 200)
@@ -97,6 +96,11 @@ position = Vector2(1328, -202)
 [node name="TestDummy" parent="." unique_id=2083781021 instance=ExtResource("dummy")]
 position = Vector2(928, 4)
 
+[node name="AbilityPickup" parent="." unique_id=214562248 instance=ExtResource("pickup")]
+position = Vector2(1120, -32)
+scale = Vector2(2.745, 2.745)
+type = 3
+
 [node name="ExitDoor" parent="." unique_id=182939975 instance=ExtResource("door")]
 position = Vector2(2056, -6)
 height = 196.0
@@ -104,6 +108,7 @@ height = 196.0
 [node name="Switch" parent="ExitDoor" unique_id=1156403390 instance=ExtResource("switch")]
 position = Vector2(-256, -26)
 rotation = 3.1415927
+needed_ability = "rewind"
 flip_vertical = true
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=481880070]

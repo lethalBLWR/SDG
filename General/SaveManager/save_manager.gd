@@ -6,6 +6,10 @@ const CONFIG_FILE_PATH = "user://settings.cfg"
 const TITLE_SCREEN_PATH : String = "res://TitleScreen/TitleScreen.tscn"
 const PLAYER_PATH : String = "res://Player/player.tscn"
 
+# TutortialStart, where the player learns the basics
+const NEW_GAME_SCENE : String = "uid://vdryvomxjb33"
+const NEW_GAME_POSITION : Vector2 = Vector2(128, 5)
+
 const SAVE_SLOTS : Array [String] = [
 	"save_1", "save_2", "save_3"
 ]
@@ -46,13 +50,12 @@ func _create_new_game_save(slot  : int) -> void:
 	discovered_areas.clear()
 	persistent_data.clear()
 
-	var new_game_scene :String  =  "uid://llia643ud580"
-	discovered_areas.append(new_game_scene)
+	discovered_areas.append(NEW_GAME_SCENE)
 
 	save_data = {
-		"scene_path" : new_game_scene,
-		"x" : -295,
-		"y" : -25,
+		"scene_path" : NEW_GAME_SCENE,
+		"x" : NEW_GAME_POSITION.x,
+		"y" : NEW_GAME_POSITION.y,
 		"hp" : 40,
 		"max_hp" : 40,
 		"dash" : false,
@@ -110,24 +113,27 @@ func load_game(save : int) -> void:
 	if(SceneManager.is_transitioning):
 		return
 
+	# Read it before changing anything, so a broken save can't wipe the current progress
+	var loaded_data : Dictionary = read_save(save)
+	if(loaded_data.is_empty()):
+		return
+
 	current_slot = save
 	current_save_slot = save
-	if(!FileAccess.file_exists(get_file_name(save))):
-		return
-
-	var save_file = FileAccess.open(get_file_name(save), FileAccess.READ)
-	var parsed_data = JSON.parse_string(save_file.get_line())
-	if(parsed_data is not Dictionary):
-		push_error("Save file %d is corrupt" % save)   # was `slot`, which doesn't exist
-		return
-
-	save_data = parsed_data                             # missing: without this, the file you just read is ignored
+	save_data = loaded_data
 
 	persistent_data = save_data.get("persistent_data", {})
 	discovered_areas = save_data.get("discovered_areas", [])
 
-	var scene_path : String = save_data.get("scene_path",
-	"uid://llia643ud580")
+	var scene_path : String = save_data.get("scene_path", NEW_GAME_SCENE)
+
+	# The level was deleted or renamed since this save. Start at the beginning, but
+	# keep everything else the player had
+	if(!level_exists(scene_path)):
+		push_warning("Save %d is in a level that doesn't exist anymore" % save)
+		scene_path = NEW_GAME_SCENE
+		save_data["x"] = NEW_GAME_POSITION.x
+		save_data["y"] = NEW_GAME_POSITION.y
 
 	# Set up the player when the new scene is ready (before the fade out).
 	# If the scene change fails, new_scene_ready never fires, so remove the
@@ -181,6 +187,33 @@ func get_file_name(slot : int) -> String:
 
 func save_file_exists(current_save : int) -> bool:
 	return FileAccess.file_exists(get_file_name(current_save))
+
+
+# Everything in a save file, or an empty Dictionary if it's missing or corrupt
+func read_save(slot : int) -> Dictionary:
+	if(!save_file_exists(slot)):
+		return {}
+
+	var save_file : FileAccess = FileAccess.open(get_file_name(slot), FileAccess.READ)
+	if(save_file == null):
+		return {}
+
+	var json : JSON = JSON.new()
+	if(json.parse(save_file.get_line()) != OK || json.data is not Dictionary):
+		return {}
+
+	return json.data
+
+
+func can_load(slot : int) -> bool:
+	return !read_save(slot).is_empty()
+
+
+func level_exists(scene_path : String) -> bool:
+	if(scene_path.begins_with("uid://")):
+		return ResourceUID.has_id(ResourceUID.text_to_id(scene_path))
+
+	return ResourceLoader.exists(scene_path)
 
 
 func is_area_discovered(scene_uid : String) -> bool:

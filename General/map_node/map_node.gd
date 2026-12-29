@@ -66,12 +66,11 @@ func update_node() -> void:
 			if(instance):
 				update_node_label(instance)
 
-				for c in instance.get_children():
+				# The whole level, because exits are often grouped under another node
+				for c in instance.find_children("*", "", true, false):
 					if(c is LevelBounds):
 						new_size = Vector2(c.width, c.height)
-
-						# Some levels are moved as a whole, so count that too
-						indicator_offset = c.position + instance.position
+						indicator_offset = get_level_position(c)
 						pass
 					elif(c is LevelTransition):
 						transitions.append(c)
@@ -105,7 +104,7 @@ func create_entrance_data(transitions : Array[LevelTransition]) -> void:
 	entrances_bottom.clear()
 
 	for t in transitions:
-		var pos : Vector2 = (t.position + t.get_parent().position - indicator_offset) / SCALE_FACTOR
+		var pos : Vector2 = (get_level_position(t) - indicator_offset) / SCALE_FACTOR
 
 		if(t.location == LevelTransition.SIDE.LEFT):
 			var offset : float = clampf(pos.y - 3, 2.0, self.size.y - 5)
@@ -121,6 +120,19 @@ func create_entrance_data(transitions : Array[LevelTransition]) -> void:
 			entrances_bottom.append(offset)
 
 	pass
+
+
+# Where a node is in its level, counting every parent it is grouped under.
+# global_position only works for nodes that are in the scene tree
+func get_level_position(node : Node2D) -> Vector2:
+	var total : Transform2D = Transform2D.IDENTITY
+	var current : Node = node
+
+	while(current is Node2D):
+		total = current.transform * total
+		current = current.get_parent()
+
+	return total.origin
 
 
 func create_transition_blocks() -> void:

@@ -9444,6 +9444,9 @@ size = 16
 target_level = "uid://d26bwlxsp6eoq"
 target_area_name = "TransitionOrigin"
 
+[node name="ArrivalSpot" type="Marker2D" parent="TransitionL1Left" unique_id=681566036]
+position = Vector2(-54, 1062)
+
 [node name="TransitionL1Right" parent="." unique_id=595532736 instance=ExtResource("6_xsrem")]
 position = Vector2(2944, 8)
 size = 16

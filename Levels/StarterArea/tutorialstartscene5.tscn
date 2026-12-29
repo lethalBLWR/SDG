@@ -55,6 +55,9 @@ location = 3
 target_level = "uid://b4fbvwi6dd4l8"
 target_area_name = "TransitionTop"
 
+[node name="ArrivalSpot" type="Marker2D" parent="Transitions/TransitionDown" unique_id=681566035]
+position = Vector2(-60, -150)
+
 [node name="SavePoint" parent="." unique_id=1707665180 instance=ExtResource("save")]
 position = Vector2(512, -64)
 scale = Vector2(0.705, 0.705)

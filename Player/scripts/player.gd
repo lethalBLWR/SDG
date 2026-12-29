@@ -73,6 +73,9 @@ var gravity : float = 800
 var gravity_multiplier : float = 1.0
 
 var jump_count : int = 0
+
+# Was jump held when the game got paused? See _notification()
+var jump_held_at_pause : bool = false
 var dash_count : int = 0
 #endregion
 
@@ -195,10 +198,25 @@ func _ready() -> void:
 	pass
 
 
+# Letting go of jump while the game is paused sends no input to the player, so cut the
+# jump short here instead, same as jump.gd does
+func _notification(what : int) -> void:
+	if(what == NOTIFICATION_PAUSED):
+		jump_held_at_pause = Input.is_action_pressed("jump")
+	elif(what == NOTIFICATION_UNPAUSED):
+		if(jump_held_at_pause && !Input.is_action_pressed("jump") && velocity.y < 0):
+			velocity.y *= 0.5
+
+
 # Changes the state based on
 func _unhandled_input(event: InputEvent) -> void:
 	# No pausing, interacting or healing once the player is dead
 	if(current_state is PlayerStateDeath):
+		return
+
+	# A held stick or trigger sends an event for every tiny movement, and each one
+	# would count as a new press
+	if(event is InputEventJoypadMotion && !is_new_press(event)):
 		return
 
 	if(event.is_action_pressed("action")):
@@ -229,6 +247,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	change_state( current_state.handle_input( event ))
 
 	pass
+
+
+# True if this event pressed or let go of an action, instead of only moving a stick or
+# trigger that was already held
+func is_new_press(event : InputEvent) -> bool:
+	for action in InputMap.get_actions():
+		if(Input.is_action_just_pressed_by_event(action, event)
+			|| Input.is_action_just_released_by_event(action, event)):
+			return true
+
+	return false
 
 
 func _process(_delta: float) -> void:
@@ -416,6 +445,14 @@ func _on_damage_taken(incoming_attack : AttackArea) -> void:
 
 	if(incoming_attack.burn_hits > 0):
 		burn.start(incoming_attack.burn_damage, incoming_attack.burn_hits)
+
+
+# Gives the jumps and dash back when the player lands without leaving their state, like in
+# the middle of a swing
+func reset_air_moves() -> void:
+	if(is_on_floor()):
+		jump_count = 0
+		dash_count = 0
 
 
 func _can_dash() -> bool:

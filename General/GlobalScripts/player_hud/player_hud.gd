@@ -60,8 +60,8 @@ func show_game_over() -> void:
 	load_button.modulate.a = 0
 	quit_button.modulate.a = 0
 
-	# Nothing to load if this slot was never saved
-	load_button.disabled = !SaveManager.save_file_exists(SaveManager.current_slot)
+	# Nothing to load if this slot was never saved, or is corrupt
+	load_button.disabled = !SaveManager.can_load(SaveManager.current_slot)
 
 	game_over.modulate.a = 0
 	game_over.visible = true

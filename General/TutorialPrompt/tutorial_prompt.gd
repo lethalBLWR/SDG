@@ -70,7 +70,7 @@ var actions : Array[String] = ["dash"] :
 		queue_redraw()
 
 @export_group("Combo")
-# More buttons, each with a [+] in front of it. Used with the Actions list
+# More buttons, each with a [+] in front of it. They also work after an Icon Sheet
 @export_enum("interact", "attack", "jump", "dash", "rewind", "heal", "left", "right", "up", "down", "pause",
 	"ui_accept", "ui_select", "ui_cancel", "ui_focus_next", "ui_left", "ui_right", "ui_up", "ui_down")
 var combo_actions : Array[String] = [] :
@@ -157,7 +157,7 @@ func _exit_tree() -> void:
 func _validate_property(property : Dictionary) -> void:
 	var should_hide : bool = false
 
-	if(property.name in ["actions", "combo_actions"]):
+	if(property.name == "actions"):
 		should_hide = icon_sheet != null
 	elif(property.name in ["horizontal_frames", "vertical_frames", "frames", "combo_frames"]):
 		should_hide = icon_sheet == null
@@ -284,9 +284,6 @@ func _draw() -> void:
 	if(icon_sheet == null):
 		# These icons depend on the controller, so only show their names
 		pos.x += _draw_preview_text(", ".join(actions), pos, 16)
-		for action in combo_actions:
-			pos.x += _draw_preview_plus(pos)
-			pos.x += _draw_preview_text(action, pos, 16)
 	else:
 		var icons : Array[AtlasTexture] = get_sheet_icons(frames)
 		for i in icons.size():
@@ -297,6 +294,10 @@ func _draw() -> void:
 		for icon in get_sheet_icons(combo_frames):
 			pos.x += _draw_preview_plus(pos)
 			pos.x += _draw_preview_icon(icon, pos)
+
+	for action in combo_actions:
+		pos.x += _draw_preview_plus(pos)
+		pos.x += _draw_preview_text(action, pos, 16)
 
 	for combo_text in combo_texts:
 		pos.x += _draw_preview_plus(pos)

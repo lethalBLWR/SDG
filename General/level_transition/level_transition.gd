@@ -54,6 +54,14 @@ func _ready() -> void:
 func _on_new_scene_ready(target_name : String, offset : Vector2) -> void:
 	if(target_name == name):
 		var player : Node = get_tree().get_first_node_in_group("Player")
+
+		# An exit over a hole would drop the player straight back down. Give it a
+		# Marker2D child named "ArrivalSpot" to choose where they stand instead
+		var spot : Node2D = get_node_or_null("ArrivalSpot")
+		if(spot):
+			player.global_position = spot.global_position
+			return
+
 		player.global_position = global_position + offset
 		_move_out_of_area(player)
 	pass

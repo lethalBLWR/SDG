@@ -96,6 +96,8 @@ func process(_delta: float) -> PlayerState:
 
 #what happens each physics_process tick of this state?
 func physics_process(_delta: float) -> PlayerState:
+	player.reset_air_moves()
+
 	# Same check as fall.gd. The wall state carries on with this rewind
 	if(player.velocity.y >= 0 && wall_jump.can_enter()):
 		keep_running = true
