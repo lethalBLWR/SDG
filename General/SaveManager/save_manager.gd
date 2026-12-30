@@ -56,7 +56,8 @@ func _process(delta : float) -> void:
 
 	# There is no player on the title screen
 	var player : Player = get_tree().get_first_node_in_group("Player")
-	if(player && player.hp > 0):
+	# can_process() is false while a statue has frozen the player
+	if(player && player.hp > 0 && player.can_process()):
 		play_time += delta
 
 
@@ -68,12 +69,24 @@ func finish_tutorial() -> void:
 
 	is_tutorial_finished = true
 
-	var is_record : bool = is_full_run && (best_time < 0 || play_time < best_time)
-	if(is_record):
-		best_time = play_time
-		save_records()
-
+	var is_record : bool = update_best_time(play_time)
 	Messages.tutorial_finished.emit(best_time, is_record, is_full_run)
+
+
+# Compares a finished time with the best one ever, and saves it right away if it is faster.
+# Returns true if it is a new record
+func update_best_time(new_time : float) -> bool:
+	# Only runs that were timed from a new game are fair
+	if(!is_full_run):
+		return false
+
+	# -1 = no record yet, so the first time always counts
+	if(best_time >= 0 && new_time >= best_time):
+		return false
+
+	best_time = new_time
+	save_records()
+	return true
 
 
 func _unhandled_input(event: InputEvent) -> void:

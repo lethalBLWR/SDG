@@ -1,7 +1,11 @@
 class_name Inscription extends Area2D
 # Text that appears line by line while the player stands close, like the words on a statue.
-# It can also stop time in the level: fires freeze, the music winds down and everything
-# except the statue and the player goes dark. Time goes on when the player walks away.
+#
+# Put a | in the text to stop time there, like "he stopped time| itself." The letters slow
+# down until they reach it, while the fires freeze, the music dies and the level goes dark.
+# Then even the player can't move for a moment. They are let go once that line is finished,
+# but the room stays frozen until they walk away.
+#
 # Resize the CollisionShape2D to change how close they have to be
 
 
@@ -11,11 +15,22 @@ const FADE_OUT_TIME : float = 0.4
 
 const LETTERS_PER_SECOND : float = 20.0
 
-# How long it stays quiet before each line, and after the line that stops time
+# How long it stays quiet before each line
 const LINE_PAUSE : float = 0.7
-const STOPPED_PAUSE : float = 1.4
 
-const STOP_TIME : float = 1.1
+# Where time stops in the text. Never shown to the player
+const STOP_MARK : String = "|"
+
+# How long the letters and the room take to slow down to nothing
+const SLOW_DOWN_TIME : float = 2.6
+
+# The silence after that, and how slow the rest of the line is
+const STOPPED_PAUSE : float = 1.8
+const STOPPED_LETTERS_PER_SECOND : float = 9.0
+
+# From the last letter of that line until the player can move again
+const RELEASE_PAUSE : float = 0.5
+
 const RESUME_TIME : float = 0.8
 
 # What the rest of the level is dimmed to while time is stopped
@@ -29,11 +44,8 @@ const SLOWEST_MUSIC : float = 0.05
 #region / export variables
 @export var title : String = ""
 
-# Every line in this box is shown on its own, one after the other
+# Every line in this box is shown on its own, one after the other. | stops time
 @export_multiline var text : String = ""
-
-# Time stops right after this line. 1 = the first line, 0 = never
-@export_range(0, 10) var stop_time_after_line : int = 0
 #endregion
 
 
@@ -47,13 +59,18 @@ var stopped_amount : float = 0.0 :
 		stopped_amount = value
 		_update_frozen_things()
 
-# Collected once, when the player gets close for the first time
+# Collected once, when time stops for the first time
 var animations : Array[AnimatedSprite2D] = []
 var particles : Array[GPUParticles2D] = []
 var dimmed : Array[CanvasItem] = []
 var normal_colors : Array[Color] = []
 
 var music : AudioStreamPlayer
+
+# The player while they can't move. Only happens once per visit, so reading it again
+# doesn't hold them up
+var frozen_player : Player = null
+var was_player_frozen : bool = false
 #endregion
 
 
@@ -66,15 +83,17 @@ var music : AudioStreamPlayer
 
 func _ready() -> void:
 	title_label.text = title
-	text_label.text = text
+	text_label.text = text.replace(STOP_MARK, "")
 	words.modulate.a = 0.0
 
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
 
-# The music keeps playing in the next level, so never leave it paused
+# The music and the player go on to the next level, so never leave them frozen
 func _exit_tree() -> void:
+	_set_player_frozen(false)
+
 	if(stopped_amount > 0):
 		stopped_amount = 0.0
 
@@ -93,18 +112,44 @@ func _on_body_entered(body : Node2D) -> void:
 	var lines : PackedStringArray = text.split("\n")
 	var letters : int = 0
 
-	for i in lines.size():
-		letters += lines[i].length()
+	for line in lines:
 		words_tween.tween_interval(LINE_PAUSE)
-		words_tween.tween_property(text_label, "visible_characters", letters,
-			lines[i].length() / LETTERS_PER_SECOND)
+
+		# Everything before the mark is typed slower and slower until time stops
+		var parts : PackedStringArray = line.split(STOP_MARK, true, 1)
+		if(parts.size() == 1):
+			letters = _type(line, letters, LETTERS_PER_SECOND)
+		else:
+			letters = _type_and_stop_time(parts[0], letters)
+			letters = _type(parts[1], letters, STOPPED_LETTERS_PER_SECOND)
+
+			words_tween.tween_interval(RELEASE_PAUSE)
+			words_tween.tween_callback(_set_player_frozen.bind(false))
 
 		# Label counts the line break as a letter too
 		letters += 1
 
-		if(i + 1 == stop_time_after_line):
-			words_tween.tween_callback(_change_time.bind(1.0, STOP_TIME))
-			words_tween.tween_interval(STOPPED_PAUSE)
+
+# Both of these return how many letters are visible once they are done
+func _type(part : String, letters : int, speed : float) -> int:
+	letters += part.length()
+	words_tween.tween_property(text_label, "visible_characters", letters, part.length() / speed)
+	return letters
+
+
+func _type_and_stop_time(part : String, letters : int) -> int:
+	letters += part.length()
+
+	# EASE_OUT starts fast and ends slow, so the letters run out of time with the room
+	words_tween.tween_callback(_find_frozen_things)
+	words_tween.tween_property(text_label, "visible_characters", letters, SLOW_DOWN_TIME) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	words_tween.parallel().tween_property(self, "stopped_amount", 1.0, SLOW_DOWN_TIME) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	words_tween.tween_callback(_set_player_frozen.bind(true))
+	words_tween.tween_interval(STOPPED_PAUSE)
+	return letters
 
 
 func _on_body_exited(body : Node2D) -> void:
@@ -119,26 +164,49 @@ func _on_body_exited(body : Node2D) -> void:
 	words_tween.tween_property(words, "modulate:a", 0.0, FADE_OUT_TIME)
 
 	if(stopped_amount > 0):
-		_change_time(0.0, RESUME_TIME)
+		_resume_time()
 
 
 #region // Stopping time
-func _change_time(amount : float, duration : float) -> void:
-	if(dimmed.is_empty()):
-		_find_frozen_things()
-
-	if(amount > 0):
-		music = Audio.get_music_player(Audio.current_track)
-
+func _resume_time() -> void:
 	if(time_tween):
 		time_tween.kill()
 
 	time_tween = create_tween()
-	time_tween.tween_property(self, "stopped_amount", amount, duration)
+	time_tween.tween_property(self, "stopped_amount", 0.0, RESUME_TIME)
 
 
-# The player isn't part of the level, so they are the only one who can still move
+# Turns the whole player off: movement, buttons and animations. They even hang in the air
+func _set_player_frozen(value : bool) -> void:
+	if(!value):
+		if(is_instance_valid(frozen_player)):
+			frozen_player.process_mode = Node.PROCESS_MODE_INHERIT
+			frozen_player.disable_mode = CollisionObject2D.DISABLE_MODE_REMOVE
+
+		frozen_player = null
+		return
+
+	if(was_player_frozen):
+		return
+
+	was_player_frozen = true
+	frozen_player = get_tree().get_first_node_in_group("Player")
+
+	# Without this the player would count as gone, and the words would fade away
+	frozen_player.disable_mode = CollisionObject2D.DISABLE_MODE_KEEP_ACTIVE
+	frozen_player.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+# Everything in the level. The player isn't a part of it, see _set_player_frozen()
 func _find_frozen_things() -> void:
+	# Still speeding up again from the last time
+	if(time_tween):
+		time_tween.kill()
+
+	music = Audio.get_music_player(Audio.current_track)
+	if(!dimmed.is_empty()):
+		return
+
 	for node in owner.find_children("*", "AnimatedSprite2D", true, false):
 		animations.append(node)
 
