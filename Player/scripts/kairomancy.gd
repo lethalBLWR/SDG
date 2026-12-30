@@ -31,6 +31,9 @@ var selected_spell : SpellData
 var is_holding : bool = false
 var held_for : float = 0.0
 
+# The spell that was selected when the button went down, so swapping can't change it
+var held_spell : SpellData
+
 # Every spell that is running, and how many seconds each one has left
 var active_spells : Dictionary[SpellData, float] = {}
 
@@ -106,6 +109,7 @@ func press_cast() -> void:
 
 	is_holding = true
 	held_for = 0.0
+	held_spell = selected_spell
 
 
 func update_hold(delta : float) -> void:
@@ -114,18 +118,26 @@ func update_hold(delta : float) -> void:
 
 	if(!Input.is_action_pressed("heal")):
 		is_holding = false
-		cast(selected_spell)
+		cast(held_spell)
 		return
 
 	held_for += delta
 	if(held_for >= hold_time):
 		is_holding = false
-		cast(selected_spell.attuned)
+		cast(held_spell.attuned)
 
 
 # A spell that is already running keeps going
 func swap_spell() -> void:
-	selected_spell = radiate if selected_spell == bask else bask
+	if(selected_spell == bask):
+		select_spell(radiate)
+	else:
+		select_spell(bask)
+
+
+# Also used when a save is loaded
+func select_spell(spell : SpellData) -> void:
+	selected_spell = spell
 	Messages.player_spell_swapped.emit(selected_spell)
 
 

@@ -4,8 +4,12 @@
 class_name AbilityPickup extends Node2D
 
 enum Type{
-	DOUBLE_JUMP, DASH, WALL_JUMP, REWIND
+	DOUBLE_JUMP, DASH, WALL_JUMP, REWIND, WEAPON_SWAP
 }
+
+# Weapon swap borrows the rewind icon until it has its own art, so tint it to tell them apart
+const WEAPON_SWAP_TINT : Color = Color("#B9A5FF")
+
 @export var type : Type = Type.DOUBLE_JUMP :
 	set(value):
 		type = value
@@ -56,6 +60,8 @@ func _reward_ability() -> void:
 			player.wall_jump = true
 		Type.REWIND:
 			player.rewind = true
+		Type.WEAPON_SWAP:
+			player.weapon_swap = true
 	
 	
 	
@@ -69,6 +75,13 @@ func _set_animation() -> void:
 	if(!ability_anim): 
 		ability_anim = %AbilityAnim
 	ability_anim.play(get_ability_name())
+
+	if(!abilty_sprite):
+		abilty_sprite = %AbiltySprite
+	if(type == Type.WEAPON_SWAP):
+		abilty_sprite.modulate = WEAPON_SWAP_TINT
+	else:
+		abilty_sprite.modulate = Color.WHITE
 	pass
 	
 	
@@ -82,5 +95,7 @@ func get_ability_name() -> String:
 			return "wall_jump"
 		Type.REWIND:
 			return "rewind"
+		Type.WEAPON_SWAP:
+			return "weapon_swap"
 	
 	return ""

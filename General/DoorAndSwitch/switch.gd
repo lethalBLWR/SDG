@@ -176,9 +176,8 @@ func _apply_flip() -> void:
 	switch_node.scale.y = absf(switch_node.scale.y) * (-1 if flip_vertical else 1)
 
 
-# Builds an ID like "uid://abc123/Doors/Switch" that's unique to this
-# switch, so its open/closed state can be saved
+# Builds an ID like "uid://abc123/Doors/Door/Switch" from the level and where this
+# switch sits in it, so its open/closed state can be saved.
+# Renaming or re-parenting a switch gives it a new ID
 func unique_name() -> String:
-	var u_name : String = ResourceUID.path_to_uid(owner.scene_file_path)
-	u_name += "/" + get_parent().name + "/" + name
-	return u_name
+	return ResourceUID.path_to_uid(owner.scene_file_path) + "/" + str(owner.get_path_to(self))

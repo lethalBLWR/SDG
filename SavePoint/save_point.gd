@@ -55,8 +55,9 @@ func _on_player_exited(node : Node2D) -> void:
 
 
 func _on_player_interacted(player : Player) -> void:
-	# First, because crimson would stop the healing
+	# First, because crimson would stop the healing and a fire would undo it
 	player.debuffs.remove_all()
+	player.burn.stop()
 	Messages.player_healed.emit(999)
 
 	save_audio.play(SAVE_SOUND_START)

@@ -64,14 +64,16 @@ func _create_new_game_save(slot  : int) -> void:
 		"pocket_anchor" : false,
 		"double_jump" : false,
 		"wall_jump" : false,
+		"sand" : 0,
+		"ephemera" : 0,
+		"weapon_slot" : PlayerWeapons.Slot.SAND,
+		"radiate_selected" : false,
 		"discovered_areas" : discovered_areas,
 		"persistent_data" : persistent_data,
 	}
 
-	# Saving game data
-	var save_file = FileAccess.open(get_file_name(current_slot), FileAccess.WRITE)
-	save_file.store_line(JSON.stringify(save_data))
-	save_file.close()
+	if(!write_save()):
+		return
 
 	load_game(slot)
 
@@ -100,13 +102,28 @@ func save_game() -> void:
 		"pocket_anchor" : player.pocket_anchor,
 		"double_jump" : player.double_jump,
 		"wall_jump" : player.wall_jump,
+		"sand" : player.kairomancy.sand,
+		"ephemera" : player.kairomancy.ephemera,
+		"weapon_slot" : player.weapons.current_slot,
+		"radiate_selected" : player.kairomancy.selected_spell == player.kairomancy.radiate,
 		"discovered_areas" : discovered_areas,
 		"persistent_data" : persistent_data,
 	}
 
-	var save_file = FileAccess.open(get_file_name(current_slot), FileAccess.WRITE)
+	write_save()
+
+
+# Writes save_data to the current slot. Returns false if the file can't be opened, like
+# on a full disk, so the game keeps running instead of crashing
+func write_save() -> bool:
+	var save_file : FileAccess = FileAccess.open(get_file_name(current_slot), FileAccess.WRITE)
+	if(save_file == null):
+		push_error("Couldn't save the game: %s" % error_string(FileAccess.get_open_error()))
+		return false
+
 	save_file.store_line(JSON.stringify(save_data))
-	pass
+	save_file.close()
+	return true
 
 
 func load_game(save : int) -> void:
@@ -177,6 +194,23 @@ func set_up_player() -> void:
 	)
 
 	player.revive()
+
+	# After revive(), because that stops the spells that were still using these up.
+	# Saves from before these were added start empty
+	player.kairomancy.sand = save_data.get("sand", 0)
+	player.kairomancy.ephemera = save_data.get("ephemera", 0)
+
+	if(save_data.get("radiate_selected", false)):
+		player.kairomancy.select_spell(player.kairomancy.radiate)
+	else:
+		player.kairomancy.select_spell(player.kairomancy.bask)
+
+	# Without the ability the player couldn't swap back, so always give them the sand weapon.
+	# int() because numbers come back from the save file as floats
+	if(player.weapon_swap):
+		player.weapons.equip(int(save_data.get("weapon_slot", PlayerWeapons.Slot.SAND)) as PlayerWeapons.Slot)
+	else:
+		player.weapons.equip(PlayerWeapons.Slot.SAND)
 
 	pass
 

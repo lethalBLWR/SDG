@@ -132,7 +132,10 @@ func physics_process(_delta: float) -> PlayerState:
 		return attack
 
 	if(player.is_on_floor()):
-		return run if player.direction.x != 0 else idle
+		if(player.direction.x != 0):
+			return run
+
+		return idle
 
 	return fall
 

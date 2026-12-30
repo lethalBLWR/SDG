@@ -58,6 +58,10 @@ var time_left : float = 0.0
 var is_tutorial_shot : bool = false
 var is_slowed : bool = false
 var tutorial_prompt : TutorialPrompt
+
+# The one shot that is slowed right now, or null. static = every shot shares it, so
+# shots that arrive together can't use up all the tries at once
+static var slowed_shot : RewindableProjectile
 #endregion
 
 
@@ -122,7 +126,8 @@ func update_tutorial() -> void:
 		var has_passed : bool = velocity.dot(to_player) < 0
 		if(barrier.visible || has_passed || to_player.length() > TUTORIAL_LEAVE_DISTANCE):
 			stop_tutorial()
-	elif(!barrier.visible && to_player.length() <= TUTORIAL_DISTANCE && will_hit(to_player)):
+	elif(slowed_shot == null && !barrier.visible
+		&& to_player.length() <= TUTORIAL_DISTANCE && will_hit(to_player)):
 		start_tutorial()
 
 
@@ -145,6 +150,7 @@ func start_tutorial() -> void:
 		return
 
 	is_slowed = true
+	slowed_shot = self
 
 	# int() because numbers come back from the save file as floats
 	var shots_seen : int = int(SaveManager.persistent_data.get(TUTORIAL_SHOTS_KEY, 0)) + 1
@@ -171,6 +177,7 @@ func stop_tutorial() -> void:
 	# Each shot only slows down once
 	is_slowed = false
 	is_tutorial_shot = false
+	slowed_shot = null
 
 	Messages.tutorial_prompt_exited.emit(tutorial_prompt)
 	tutorial_prompt.free()

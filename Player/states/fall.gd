@@ -81,6 +81,10 @@ func handle_input(_event : InputEvent) -> PlayerState:
 		else:
 			buffer_timer = jump_buffer_time
 
+	# Same short hop rule as jump.gd, for when a swing or rewind ended on the way up
+	if(_event.is_action_released("jump") && player.velocity.y < 0):
+		player.velocity.y *= 0.5
+
 	return next_state
 
 

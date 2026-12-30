@@ -44,7 +44,15 @@ func _ready() -> void:
 
 
 func swap() -> void:
-	current_slot = Slot.EPHEMERA if current_slot == Slot.SAND else Slot.SAND
+	if(current_slot == Slot.SAND):
+		equip(Slot.EPHEMERA)
+	else:
+		equip(Slot.SAND)
+
+
+# Puts the weapon of this slot in hand. Also used when a save is loaded
+func equip(slot : Slot) -> void:
+	current_slot = slot
 	Messages.player_weapon_swapped.emit(current_slot)
 	update_player_look()
 

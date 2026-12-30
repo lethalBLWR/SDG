@@ -93,6 +93,10 @@ func handle_input(_event : InputEvent) -> PlayerState:
 				VisualEffects.jump_dust(player.global_position)
 				jump.do_jump()
 
+	# Same rule as jump.gd: a new press gives the steering back after a wall jump
+	if(_event.is_action_pressed("left") || _event.is_action_pressed("right")):
+		wall_jump.cancel_push()
+
 	# Same short hop rule as jump.gd, for when jump is released during an air attack
 	if(_event.is_action_released("jump") && player.velocity.y < 0):
 		player.velocity.y *= 0.5
@@ -109,7 +113,12 @@ func process(delta: float) -> PlayerState:
 #what happens each physics_process tick of this state?
 func physics_process(_delta: float) -> PlayerState:
 	player.reset_air_moves()
-	player.velocity.x = player.direction.x * (player.move_speed - 50)
+
+	# Just jumped off a wall, see jump.gd. The swing still goes the way the player is holding
+	if(wall_jump.is_pushing()):
+		player.velocity.x = wall_jump.jump_dir * wall_jump.push_speed
+	else:
+		player.velocity.x = player.direction.x * (player.move_speed - 50)
 
 	return null
 

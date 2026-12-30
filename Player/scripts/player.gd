@@ -231,7 +231,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		add_child(pause_menu)
 		return
 
-	if(event.is_action_pressed("swap_weapon")):
+	# Needs the ability
+	if(event.is_action_pressed("swap_weapon") && weapon_swap):
 		weapons.swap()
 
 	# Spells don't change the state, so the player can keep moving and attacking
