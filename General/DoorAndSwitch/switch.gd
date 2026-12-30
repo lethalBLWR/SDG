@@ -8,6 +8,7 @@ enum Trigger {
 	INTERACT,        # the player stands on it and presses the interact button
 	REFLECTED_SHOT,  # a projectile that the player reflected hits it
 	CANNONS_DEFEATED,  # every cannon in the level is destroyed. Invisible in the game
+	ABILITY,         # the player comes in with Needed Ability. Invisible in the game
 }
 
 
@@ -19,8 +20,11 @@ const DOOR_SWITCH_AUDIO = preload("uid://g588udh57jly")
 #region / export variables
 @export var trigger : Trigger = Trigger.INTERACT
 
-# Interact only: the player needs this ability before the switch works
+# Interact and Ability only: the player needs this ability before the switch works
 @export_enum("none", "dash", "rewind", "wall_jump", "double_jump") var needed_ability : String = "none"
+
+# The last switch of a challenge. Turns on one of the lights of the ThreeWayDoor
+@export_enum("none", "reflect", "dash", "jump") var finishes_challenge : String = "none"
 
 @export var flip_horizontal : bool = false :
 	set(value):
@@ -66,6 +70,11 @@ func _ready() -> void:
 	elif(trigger == Trigger.CANNONS_DEFEATED):
 		switch_node.visible = false
 		watch_cannons()
+	elif(trigger == Trigger.ABILITY):
+		switch_node.visible = false
+
+		# The player doesn't have the abilities from the save before this
+		SceneManager.load_scene_finished.connect(_check_ability)
 	elif(trigger == Trigger.REFLECTED_SHOT):
 		# Look for Rewindable objects too, projectiles are on that layer
 		area_2d.set_collision_mask_value(Rewindable.REWINDABLE_LAYER, true)
@@ -73,6 +82,12 @@ func _ready() -> void:
 	else:
 		area_2d.body_entered.connect(_on_player_entered)
 		area_2d.body_exited.connect(_on_player_exited)
+
+
+func _check_ability() -> void:
+	var player : Player = get_tree().get_first_node_in_group("Player")
+	if(player && player.get(needed_ability)):
+		activate()
 
 
 func _on_player_entered(node : Node2D) -> void:
@@ -143,6 +158,9 @@ func activate() -> void:
 
 	Audio.play_spatial_sound(DOOR_SWITCH_AUDIO, global_position)
 	SaveManager.persistent_data[unique_name()] = "open"
+
+	if(finishes_challenge != "none"):
+		SaveManager.finish_challenge(finishes_challenge)
 
 	# Open first, so anything listening to the signal already sees is_open as true
 	set_open()

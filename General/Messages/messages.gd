@@ -43,3 +43,7 @@ signal red_coins_changed()
 # best_time is -1 when there is no record yet. is_full_run = started from a new game
 @warning_ignore("unused_signal")
 signal tutorial_finished(best_time : float, is_record : bool, is_full_run : bool)
+
+# "reflect", "dash" or "jump", see three_way_door.gd
+@warning_ignore("unused_signal")
+signal challenge_finished(challenge : String)

@@ -45,8 +45,8 @@ position = Vector2(1728, 4)
 [node name="TransitionLeft" parent="Transitions" unique_id=489375607 instance=ExtResource("trans")]
 position = Vector2(32, 43)
 size = 6
-target_level = "uid://c4hmcm5ksro6j"
-target_area_name = "TransitionRight"
+target_level = "uid://vdryvomxjb33"
+target_area_name = "TransitionDash"
 
 [node name="TransitionRight" parent="Transitions" unique_id=947720911 instance=ExtResource("trans")]
 position = Vector2(1888, 43)

@@ -63,6 +63,9 @@ const RANGE_LINE_WIDTH : float = 6.0
 
 # 0 = can't be destroyed
 @export var health : float = 3.0
+
+# Once destroyed, it doesn't come back when the player returns to the level
+@export var stays_destroyed : bool = false
 @export var fire_audio : AudioStream
 #endregion
 
@@ -93,6 +96,11 @@ func _ready() -> void:
 		# Lets _notification() know when the cannon is scaled
 		set_notify_transform(true)
 		return
+
+	if(stays_destroyed && SaveManager.persistent_data.get(unique_name(), "") == "destroyed"):
+		queue_free()
+		return
+
 	damage_area.damage_taken.connect(_on_damage_taken)
 
 
@@ -238,6 +246,9 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 func destroy() -> void:
 	is_destroyed = true
 	damage_area.remove_from_group(DamageArea.TARGET_GROUP)
+	if(stays_destroyed):
+		SaveManager.persistent_data[unique_name()] = "destroyed"
+
 	destroyed.emit()
 
 	if(hit_tween):
@@ -246,3 +257,9 @@ func destroy() -> void:
 	var tween : Tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.4)
 	tween.tween_callback(queue_free)
+
+
+# An ID for the save file, made from the level and where this cannon sits in it.
+# Renaming or re-parenting a cannon gives it a new ID
+func unique_name() -> String:
+	return ResourceUID.path_to_uid(owner.scene_file_path) + "/" + str(owner.get_path_to(self))

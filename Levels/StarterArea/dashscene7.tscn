@@ -9,6 +9,14 @@
 [ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="tiles"]
 [ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://Assets/Props/torch.tscn" id="torch"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="trans"]
+[ext_resource type="PackedScene" uid="uid://cqfnwyuroljhu" path="res://General/DoorAndSwitch/door.tscn" id="door"]
+[ext_resource type="PackedScene" uid="uid://df6b2enmjxbht" path="res://General/DoorAndSwitch/switch.tscn" id="switch"]
+[ext_resource type="Script" uid="uid://dtqnhr0k5w31e" path="res://General/ThreeWayDoor/challenge_sign.gd" id="sign"]
+[ext_resource type="Texture2D" uid="uid://j3y8q5dinwh8" path="res://Assets/Sprites/abilities_v2.png" id="abilities"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dash"]
+atlas = ExtResource("abilities")
+region = Rect2(4, 5, 21, 21)
 
 [node name="DashScene7" type="Node2D" unique_id=721065285]
 
@@ -46,8 +54,8 @@ target_area_name = "TransitionRight"
 position = Vector2(1184, 43)
 size = 6
 location = 1
-target_level = "uid://bvh8ucmmwcytd"
-target_area_name = "TransitionLeft"
+target_level = "uid://vdryvomxjb33"
+target_area_name = "ThreeWayDoorArrival"
 
 [node name="SavePoint" parent="." unique_id=1585015498 instance=ExtResource("save")]
 position = Vector2(512, -64)
@@ -75,3 +83,21 @@ double_jump = false
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1176957601]
 script = ExtResource("music")
 track = ExtResource("song")
+
+[node name="ExitDoor" parent="." instance=ExtResource("door")]
+position = Vector2(1160, -6)
+height = 260.0
+
+[node name="ChallengeSwitch" parent="ExitDoor" instance=ExtResource("switch")]
+position = Vector2(-56, -26)
+rotation = 3.1415927
+needed_ability = "wall_jump"
+finishes_challenge = "dash"
+flip_vertical = true
+
+[node name="ChallengeSign" type="Sprite2D" parent="."]
+position = Vector2(1104, -190)
+scale = Vector2(2.2, 2.2)
+texture = SubResource("AtlasTexture_dash")
+script = ExtResource("sign")
+challenge = "dash"

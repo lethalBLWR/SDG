@@ -9,6 +9,14 @@
 [ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://Assets/Props/torch.tscn" id="torch"]
 [ext_resource type="PackedScene" uid="uid://rh71155v4no" path="res://General/AbilityPickup/ability_pickup.tscn" id="pickup"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="trans"]
+[ext_resource type="PackedScene" uid="uid://cqfnwyuroljhu" path="res://General/DoorAndSwitch/door.tscn" id="door"]
+[ext_resource type="PackedScene" uid="uid://df6b2enmjxbht" path="res://General/DoorAndSwitch/switch.tscn" id="switch"]
+[ext_resource type="Script" uid="uid://dtqnhr0k5w31e" path="res://General/ThreeWayDoor/challenge_sign.gd" id="sign"]
+[ext_resource type="Texture2D" uid="uid://j3y8q5dinwh8" path="res://Assets/Sprites/abilities_v2.png" id="abilities"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_reflect"]
+atlas = ExtResource("abilities")
+region = Rect2(64, 97, 28, 28)
 
 [node name="TutorialStartScene5" type="Node2D" unique_id=1138251923]
 
@@ -46,8 +54,8 @@ target_area_name = "TransitionRight"
 position = Vector2(1184, 43)
 size = 6
 location = 1
-target_level = "uid://b4ltnosisso8n"
-target_area_name = "TransitionLeft"
+target_level = "uid://vdryvomxjb33"
+target_area_name = "ThreeWayDoorArrival"
 
 [node name="TransitionDown" parent="Transitions" unique_id=1807131033 instance=ExtResource("trans")]
 position = Vector2(896, 155)
@@ -85,3 +93,21 @@ double_jump = false
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1980677841]
 script = ExtResource("music")
 track = ExtResource("song")
+
+[node name="ExitDoor" parent="." instance=ExtResource("door")]
+position = Vector2(1160, -6)
+height = 260.0
+
+[node name="ChallengeSwitch" parent="ExitDoor" instance=ExtResource("switch")]
+position = Vector2(-56, -26)
+rotation = 3.1415927
+needed_ability = "dash"
+finishes_challenge = "reflect"
+flip_vertical = true
+
+[node name="ChallengeSign" type="Sprite2D" parent="."]
+position = Vector2(1104, -190)
+scale = Vector2(2.2, 2.2)
+texture = SubResource("AtlasTexture_reflect")
+script = ExtResource("sign")
+challenge = "reflect"

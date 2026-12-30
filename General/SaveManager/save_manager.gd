@@ -73,6 +73,16 @@ func finish_tutorial() -> void:
 	Messages.tutorial_finished.emit(best_time, is_record, is_full_run)
 
 
+# Called by the switch at the end of a challenge (see finishes_challenge in switch.gd)
+func finish_challenge(challenge : String) -> void:
+	persistent_data["challenge_" + challenge] = "done"
+	Messages.challenge_finished.emit(challenge)
+
+
+func is_challenge_done(challenge : String) -> bool:
+	return persistent_data.get("challenge_" + challenge, "") == "done"
+
+
 # Compares a finished time with the best one ever, and saves it right away if it is faster.
 # Returns true if it is a new record
 func update_best_time(new_time : float) -> bool:

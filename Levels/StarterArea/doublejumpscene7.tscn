@@ -12,6 +12,10 @@
 [ext_resource type="Script" uid="uid://bqjvj2pqeo7n2" path="res://General/GlobalScripts/VisualEffects/hit_particle_settings.gd" id="chips_script"]
 [ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/forgotten_forest_example_tileset.png" id="tileset"]
 [ext_resource type="PackedScene" uid="uid://b5cxbppn37hcn" path="res://General/BackwardsBridge/coin_seal.tscn" id="seal"]
+[ext_resource type="PackedScene" uid="uid://cqfnwyuroljhu" path="res://General/DoorAndSwitch/door.tscn" id="door"]
+[ext_resource type="PackedScene" uid="uid://df6b2enmjxbht" path="res://General/DoorAndSwitch/switch.tscn" id="switch"]
+[ext_resource type="Script" uid="uid://dtqnhr0k5w31e" path="res://General/ThreeWayDoor/challenge_sign.gd" id="sign"]
+[ext_resource type="Texture2D" uid="uid://j3y8q5dinwh8" path="res://Assets/Sprites/abilities_v2.png" id="abilities"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rubble"]
 atlas = ExtResource("tileset")
@@ -21,6 +25,10 @@ region = Rect2(296, 330, 8, 8)
 script = ExtResource("chips_script")
 count = 10
 texture = SubResource("AtlasTexture_rubble")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jump"]
+atlas = ExtResource("abilities")
+region = Rect2(101, 37, 21, 21)
 
 [node name="DoubleJumpScene7" type="Node2D" unique_id=246026581]
 
@@ -58,12 +66,8 @@ target_area_name = "TransitionRight"
 position = Vector2(1184, 43)
 size = 6
 location = 1
-target_level = "uid://llia643ud580"
-target_area_name = "TransitionL1Left"
-finishes_tutorial = true
-
-[node name="ArrivalSpot" type="Marker2D" parent="Transitions/TransitionRight"]
-position = Vector2(-60, -38)
+target_level = "uid://vdryvomxjb33"
+target_area_name = "ThreeWayDoorArrival"
 
 [node name="TransitionSecret" parent="Transitions" instance=ExtResource("trans")]
 position = Vector2(576, 155)
@@ -116,3 +120,20 @@ tile_set = ExtResource("tiles")
 
 [node name="CoinSeal" parent="BackwardsBridge" instance=ExtResource("seal")]
 position = Vector2(656, 34)
+
+[node name="ExitDoor" parent="." instance=ExtResource("door")]
+position = Vector2(1160, -6)
+height = 260.0
+
+[node name="ChallengeSwitch" parent="ExitDoor" instance=ExtResource("switch")]
+position = Vector2(-56, -26)
+rotation = 3.1415927
+finishes_challenge = "jump"
+flip_vertical = true
+
+[node name="ChallengeSign" type="Sprite2D" parent="."]
+position = Vector2(1104, -190)
+scale = Vector2(3.2, 3.2)
+texture = SubResource("AtlasTexture_jump")
+script = ExtResource("sign")
+challenge = "jump"
