@@ -120,10 +120,6 @@ height = 584
 
 [node name="Player" parent="." unique_id=1452652323 instance=ExtResource("player")]
 position = Vector2(128, 5)
-dash = false
-rewind = true
-wall_jump = false
-double_jump = false
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1195495859]
 script = ExtResource("music")

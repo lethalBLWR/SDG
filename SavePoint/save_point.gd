@@ -5,6 +5,10 @@ class_name SavePoint extends Node2D
 #region / constant variables
 const SAVE_SOUND_START : float = 0.56   # seconds into the clip to start
 const SAVE_SOUND_END   : float = 1.2    # seconds into the clip to stop
+
+const SAVED_TEXT : String = "Game Saved"
+const FAILED_TEXT : String = "Saving failed,\nplease try again"
+const FAILED_COLOR : Color = Color("#FF7A6B")
 #endregion
 
 
@@ -17,6 +21,7 @@ var save_sound_timer : Timer = Timer.new()
 #region / on-ready variables
 @onready var area_2d: Area2D = %Area2D
 @onready var animation_player: AnimationPlayer = $Node2D/AnimationPlayer
+@onready var save_label: Label = $Node2D/Label
 
 @onready var save_audio: AudioStreamPlayer2D = $SaveAudio
 #endregion
@@ -60,12 +65,20 @@ func _on_player_interacted(player : Player) -> void:
 	player.burn.stop()
 	Messages.player_healed.emit(999)
 
-	save_audio.play(SAVE_SOUND_START)
+	if(SaveManager.save_game()):
+		save_label.text = SAVED_TEXT
+		save_label.self_modulate = Color.WHITE
 
-	# Starting it again resets it, so saving twice never cuts the newer sound short
-	save_sound_timer.start(SAVE_SOUND_END - SAVE_SOUND_START)
+		save_audio.play(SAVE_SOUND_START)
 
-	SaveManager.save_game()
+		# Starting it again resets it, so saving twice never cuts the newer sound short
+		save_sound_timer.start(SAVE_SOUND_END - SAVE_SOUND_START)
+	else:
+		# self_modulate and not modulate, because the animation fades that one
+		save_label.text = FAILED_TEXT
+		save_label.self_modulate = FAILED_COLOR
+
+		Audio.ui_error()
 
 	animation_player.play("game_saved")
 	animation_player.seek(0, true)

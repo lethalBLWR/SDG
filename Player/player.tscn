@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://s3n4bmoyig6y" path="res://Player/states/ground.gd" id="7_rgyib"]
 [ext_resource type="Script" uid="uid://dt1s5eh4n7thr" path="res://Player/states/attack.gd" id="8_yllr7"]
 [ext_resource type="Script" uid="uid://bylfy2x7753nr" path="res://Player/scripts/input_hints.gd" id="9_8t03j"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/weapons.png" id="9_ebec5"]
+[ext_resource type="Texture2D" uid="uid://d02w6qr8by1fd" path="res://Assets/Sprites/weapons.png" id="9_ebec5"]
 [ext_resource type="Texture2D" uid="uid://dmcmidtbkgjv8" path="res://Assets/icons/input_icons_tutorial.png" id="9_hg6s5"]
 [ext_resource type="Script" uid="uid://c2bq550gdqiwd" path="res://Player/states/take_damage.gd" id="9_wodsf"]
 [ext_resource type="Script" uid="uid://cfeabu5rvxdmo" path="res://Player/states/death.gd" id="10_tqiix"]
@@ -27,11 +27,11 @@
 [ext_resource type="AudioStream" uid="uid://bmamhi5ymt182" path="res://Assets/audio/ui_audio/land.wav" id="21_bjvpn"]
 [ext_resource type="Script" uid="uid://dc7wo0v364p3g" path="res://Player/player_sprite.gd" id="22_sprite"]
 [ext_resource type="Script" uid="uid://decrrx7jk8lt" path="res://Player/scripts/kairomancy.gd" id="23_kairomancy"]
-[ext_resource type="Script" path="res://Player/scripts/player_weapons.gd" id="24_weapons"]
-[ext_resource type="Resource" path="res://Player/weapons/idols_brand.tres" id="25_idols"]
-[ext_resource type="Resource" path="res://Player/spells/bask.tres" id="26_bask"]
-[ext_resource type="Resource" path="res://Player/spells/radiate.tres" id="27_radiate"]
-[ext_resource type="Script" path="res://Player/scripts/player_debuffs.gd" id="28_debuffs"]
+[ext_resource type="Script" uid="uid://dc0nlg8h8e26t" path="res://Player/scripts/player_weapons.gd" id="24_weapons"]
+[ext_resource type="Resource" uid="uid://dqm10vqves1v1" path="res://Player/weapons/idols_brand.tres" id="25_idols"]
+[ext_resource type="Resource" uid="uid://dgbice8at3hcf" path="res://Player/spells/bask.tres" id="26_bask"]
+[ext_resource type="Resource" uid="uid://b6qnhfqcojxut" path="res://Player/spells/radiate.tres" id="27_radiate"]
+[ext_resource type="Script" uid="uid://bnggx37w637g3" path="res://Player/scripts/player_debuffs.gd" id="28_debuffs"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -225,9 +225,6 @@ script = ExtResource("1_oul6g")
 move_speed = 400.0
 max_fall_velocity = 500.0
 fall_ease_power = 1.0
-dash = true
-wall_jump = true
-double_jump = true
 
 [node name="States" type="Node" parent="." unique_id=902293031]
 
@@ -258,8 +255,6 @@ script = ExtResource("7_rgyib")
 [node name="Attack" type="Node" parent="States" unique_id=190301639]
 unique_name_in_owner = true
 script = ExtResource("8_yllr7")
-combo_time_window = null
-speed = null
 
 [node name="TakeDamage" type="Node" parent="States" unique_id=1644772072]
 unique_name_in_owner = true
@@ -415,17 +410,17 @@ shape = SubResource("CapsuleShape2D_yn11i")
 unique_name_in_owner = true
 script = ExtResource("17_respawn")
 
-[node name="Kairomancy" type="Node" parent="."]
+[node name="Kairomancy" type="Node" parent="." unique_id=1749675198]
 unique_name_in_owner = true
 script = ExtResource("23_kairomancy")
 bask = ExtResource("26_bask")
 radiate = ExtResource("27_radiate")
 
-[node name="PlayerDebuffs" type="Node" parent="."]
+[node name="PlayerDebuffs" type="Node" parent="." unique_id=1626449962]
 unique_name_in_owner = true
 script = ExtResource("28_debuffs")
 
-[node name="PlayerWeapons" type="Node" parent="."]
+[node name="PlayerWeapons" type="Node" parent="." unique_id=1047334712]
 unique_name_in_owner = true
 script = ExtResource("24_weapons")
 sand_weapon = ExtResource("25_idols")

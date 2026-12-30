@@ -25,6 +25,10 @@ var game_over_tween : Tween
 var sand_tween : Tween
 var ephemera_tween : Tween
 var thorns_tween : Tween
+
+# Turned on and off with a button in the pause menu. Off hides everything that is only for
+# testing. Always starts on, and does nothing in an exported game
+var test_tools : bool = true
 #endregion
 
 
@@ -72,7 +76,21 @@ func _ready() -> void:
 # Only for testing, so players never see them in an exported game
 func _show_debug_buttons(value : bool) -> void:
 	for b in debug_buttons:
-		b.visible = value && OS.is_debug_build()
+		b.visible = value && has_test_tools()
+
+
+func has_test_tools() -> bool:
+	return test_tools && OS.is_debug_build()
+
+
+# Also takes away the abilities the player never picked up, or gives them back
+func toggle_test_tools() -> void:
+	test_tools = !test_tools
+	_show_debug_buttons(true)
+
+	var player : Player = get_tree().get_first_node_in_group("Player")
+	if(player):
+		player.update_test_tools()
 
 
 # No health bar or test buttons on the title screen

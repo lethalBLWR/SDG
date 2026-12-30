@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="SpellData" format=3]
+[gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://b6qnhfqcojxut"]
 
-[ext_resource type="Script" path="res://Player/spells/spell_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://dusbqbq37iii4" path="res://Player/spells/spell_data.gd" id="1_data"]
 [ext_resource type="Resource" path="res://Player/spells/attuned_radiate.tres" id="2_attuned"]
 
 [resource]

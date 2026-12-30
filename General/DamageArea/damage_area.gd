@@ -3,6 +3,9 @@ class_name DamageArea extends Area2D
 
 signal damage_taken(attack_area)
 
+# Everything the player's rewind can lock on to (see rewind_area.gd)
+const TARGET_GROUP : StringName = &"rewind_targets"
+
 
 #region / export variables
 @export var audio : AudioStream
@@ -10,6 +13,9 @@ signal damage_taken(attack_area)
 # Hitting this gives the player sand or ephemera. Turn it on for enemies, and leave it
 # off for objects like cannons, walls and pickups. Those can't be paralyzed either
 @export var gives_resources : bool = false
+
+# Turn off for things on the Enemy layer that rewound shots shouldn't lock on to
+@export var can_be_locked_on : bool = true
 #endregion
 
 
@@ -26,6 +32,12 @@ var barrier : RewindArea
 # Empty until the first time this gets paralyzed
 var paralysis : Paralysis
 #endregion
+
+
+func _ready() -> void:
+	# Layer 6 is Enemy, which also has the cannons
+	if(can_be_locked_on && get_collision_layer_value(6)):
+		add_to_group(TARGET_GROUP)
 
 
 func take_damage(attack_area : AttackArea) -> bool:

@@ -31,6 +31,10 @@ const REWINDABLE_LAYER : int = 10
 #region / standard variables
 # True after a rewind, until reset() is called. Stops it from being rewound twice
 var is_rewound : bool = false
+
+# Set by RewindArea when the player aims with the mouse, which is precise enough to
+# not need any help (see return_assist in rewindable_projectile.gd)
+var has_exact_aim : bool = false
 #endregion
 
 

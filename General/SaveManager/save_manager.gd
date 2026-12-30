@@ -80,15 +80,16 @@ func _create_new_game_save(slot  : int) -> void:
 	pass
 
 
-func save_game() -> void:
+# Returns true only if the game really was saved, so the save point can tell the player
+func save_game() -> bool:
 	var player : Player = get_tree().get_first_node_in_group("Player")
 	if(player == null):
 		push_warning("save_game() called with no Player in the scene")
-		return
+		return false
 
 	# Loading a save with 0 hp would kill the player right away
 	if(player.hp <= 0):
-		return
+		return false
 
 	save_data = {
 		"scene_path" : SceneManager.current_scene_uid,
@@ -110,11 +111,11 @@ func save_game() -> void:
 		"persistent_data" : persistent_data,
 	}
 
-	write_save()
+	return write_save()
 
 
-# Writes save_data to the current slot. Returns false if the file can't be opened, like
-# on a full disk, so the game keeps running instead of crashing
+# Writes save_data to the current slot. Returns false if the file can't be opened or
+# written, like on a full disk, so the game keeps running instead of crashing
 func write_save() -> bool:
 	var save_file : FileAccess = FileAccess.open(get_file_name(current_slot), FileAccess.WRITE)
 	if(save_file == null):
@@ -122,7 +123,16 @@ func write_save() -> bool:
 		return false
 
 	save_file.store_line(JSON.stringify(save_data))
+
+	# A full disk only shows up once the text is really written, which flush() does
+	save_file.flush()
+	var error : Error = save_file.get_error()
 	save_file.close()
+
+	if(error != OK):
+		push_error("Couldn't save the game: %s" % error_string(error))
+		return false
+
 	return true
 
 
@@ -187,6 +197,10 @@ func set_up_player() -> void:
 	player.wall_jump = save_data.get("wall_jump", false)
 	player.pocket_anchor = save_data.get("pocket_anchor", false)
 	player.double_jump = save_data.get("double_jump",false)
+
+	# The save decides which abilities there are, so forget the ones from before
+	player.removed_abilities.clear()
+	player.update_test_tools()
 
 	player.global_position = Vector2(
 		save_data.get("x", 0),

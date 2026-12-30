@@ -19,6 +19,7 @@ const HINT_MAP : Dictionary = {
 		"jump" : 16,       # Space
 		"dash" : 17,       # Shift
 		"rewind" : 23,     # right mouse button (E works too)
+		"aim" : 49,        # moving the mouse
 		"heal" : 21,       # Q
 		"left" : 18,       # A
 		"right" : 19,      # D
@@ -41,6 +42,7 @@ const HINT_MAP : Dictionary = {
 		"jump" : 1,
 		"dash" : 47,
 		"rewind" : 29,
+		"aim" : 45,        # every direction
 		"heal" : 3,
 		"left" : 24,
 		"right" : 25,
@@ -62,6 +64,7 @@ const HINT_MAP : Dictionary = {
 		"jump" : 5,
 		"dash" : 46,
 		"rewind" : 27,
+		"aim" : 45,        # every direction
 		"heal" : 6,
 		"left" : 24,
 		"right" : 25,
@@ -83,6 +86,7 @@ const HINT_MAP : Dictionary = {
 		"jump" : 6,
 		"dash" : 48,
 		"rewind" : 31,
+		"aim" : 45,        # every direction
 		"heal" : 5,
 		"left" : 24,
 		"right" : 25,
@@ -225,21 +229,30 @@ func _fill_tutorial_row(prompt : TutorialPrompt) -> void:
 		tutorial_icons.remove_child(old_icon)
 		old_icon.queue_free()
 
+	# Which entry of Combo Icon Sizes comes next
+	var combo_index : int = 0
+
 	if(prompt.icon_sheet):
 		# The prompt has its own PNG
-		for icon in prompt.get_sheet_icons(prompt.frames):
-			_add_tutorial_icon(icon, prompt.get_icon_size(icon) * prompt.icon_scale)
+		var icons : Array[AtlasTexture] = prompt.get_sheet_icons(prompt.frames)
+		for i in icons.size():
+			_add_tutorial_icon(icons[i], prompt.get_icon_size(icons[i]) * prompt.get_icon_scale(i))
 
 		for icon in prompt.get_sheet_icons(prompt.combo_frames):
 			_add_tutorial_plus(prompt)
-			_add_tutorial_icon(icon, prompt.get_icon_size(icon) * prompt.icon_scale)
+			_add_tutorial_icon(icon, prompt.get_icon_size(icon) * prompt.get_combo_icon_scale(combo_index))
+			combo_index += 1
 	else:
-		for icon in _get_action_icons(prompt.actions):
-			_add_tutorial_icon(icon, icon.region.size * prompt.icon_scale)
+		for i in prompt.actions.size():
+			_add_action_icon(prompt.actions[i], prompt.get_icon_scale(i))
 
-	for icon in _get_action_icons(prompt.combo_actions):
-		_add_tutorial_plus(prompt)
-		_add_tutorial_icon(icon, icon.region.size * prompt.icon_scale)
+	for action in prompt.combo_actions:
+		if(_has_icon(action)):
+			_add_tutorial_plus(prompt)
+			_add_action_icon(action, prompt.get_combo_icon_scale(combo_index))
+
+		# Also counts the ones without an icon, so the sizes match on every controller
+		combo_index += 1
 
 	for combo_text in prompt.combo_texts:
 		_add_tutorial_plus(prompt)
@@ -248,17 +261,17 @@ func _fill_tutorial_row(prompt : TutorialPrompt) -> void:
 	tutorial_arrow.visible = prompt.text != "" && tutorial_icons.get_child_count() > 0
 
 
-func _get_action_icons(actions : Array[String]) -> Array[AtlasTexture]:
-	var icons : Array[AtlasTexture] = []
+# Some actions have no button on a controller, like ui_focus_next
+func _has_icon(action : String) -> bool:
+	return HINT_MAP[controller_type].has(action)
 
-	for action in actions:
-		# Some actions have no button on a controller, like ui_focus_next
-		if(!HINT_MAP[controller_type].has(action)):
-			continue
 
-		icons.append(_get_icon(HINT_MAP[controller_type][action]))
+func _add_action_icon(action : String, icon_scale : float) -> void:
+	if(!_has_icon(action)):
+		return
 
-	return icons
+	var icon : AtlasTexture = _get_icon(HINT_MAP[controller_type][action])
+	_add_tutorial_icon(icon, icon.region.size * icon_scale)
 
 
 func _add_tutorial_icon(texture : Texture2D, icon_size : Vector2) -> void:

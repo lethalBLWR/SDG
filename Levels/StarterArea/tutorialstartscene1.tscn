@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://di6mjokpk0nrg"]
 
 [ext_resource type="PackedScene" uid="uid://c1twgw7cfrorl" path="res://General/TutorialPrompt/tutorial_prompt.tscn" id="12_k7ii1"]
-[ext_resource type="Texture2D" uid="uid://dmcmidtbkgjv8" path="res://Assets/icons/input_icons_tutorial.png" id="13_vjptv"]
 [ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="bounds"]
 [ext_resource type="PackedScene" uid="uid://c4wq7n2kd8mxr" path="res://General/Cannon/wall_cannon.tscn" id="cannon"]
 [ext_resource type="PackedScene" uid="uid://cqfnwyuroljhu" path="res://General/DoorAndSwitch/door.tscn" id="door"]
@@ -110,10 +109,7 @@ height = 732
 
 [node name="Player" parent="." unique_id=965274706 instance=ExtResource("player")]
 position = Vector2(112, 5)
-dash = false
 rewind = true
-wall_jump = false
-double_jump = false
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1014138929]
 script = ExtResource("music")
@@ -130,8 +126,7 @@ zoom_amount = 0.7
 [node name="AimPrompt" parent="." unique_id=1628928439 instance=ExtResource("12_k7ii1")]
 position = Vector2(401, -221)
 text = "Aim"
-icon_sheet = ExtResource("13_vjptv")
-horizontal_frames = 44
-frames = Array[int]([45])
+actions = Array[String](["aim"])
 combo_actions = Array[String](["rewind"])
-size = Vector2(95.58, 192)
+text_size = 18
+size = Vector2(95.98, 192)

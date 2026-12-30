@@ -200,7 +200,11 @@ func _on_rewound(_direction : Vector2, aim : Vector2) -> void:
 func get_rewound_direction(aim : Vector2) -> Vector2:
 	var way_back : Vector2 = -velocity.normalized()
 
-	if(aim == Vector2.ZERO || absf(aim.angle_to(way_back)) <= deg_to_rad(return_assist)):
+	if(aim == Vector2.ZERO):
+		return way_back
+
+	# Keys and sticks only. The mouse always goes where the cursor is
+	if(!has_exact_aim && absf(aim.angle_to(way_back)) <= deg_to_rad(return_assist)):
 		return way_back
 
 	return aim.normalized()

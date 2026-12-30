@@ -237,6 +237,7 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 
 func destroy() -> void:
 	is_destroyed = true
+	damage_area.remove_from_group(DamageArea.TARGET_GROUP)
 	destroyed.emit()
 
 	if(hit_tween):

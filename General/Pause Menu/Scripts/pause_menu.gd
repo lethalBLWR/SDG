@@ -12,6 +12,8 @@ var player_position : Vector2
 @onready var map: Control = %Map
 @onready var no_map_label: Label = %NoMapLabel
 
+@onready var abilities_list: VBoxContainer = %AbilitiesList
+@onready var test_tools_button: Button = %TestToolsButton
 @onready var system_menu_button: Button = %SystemMenuButton
 @onready var back_to_map_button: Button = %BackToMapButton
 @onready var back_to_title_button: Button = %BackToTitleButton
@@ -28,6 +30,12 @@ func _ready() -> void:
 	no_map_label.visible = !is_level_on_map()
 
 	system_menu_button.pressed.connect(show_system_menu)
+
+	# Only for testing, so players never see it in an exported game
+	test_tools_button.visible = OS.is_debug_build()
+	test_tools_button.pressed.connect(_on_test_tools_pressed)
+	update_test_tools_text()
+
 	Audio.setup_button_audio(self)
 	setup_system_menu()
 
@@ -81,6 +89,19 @@ func setup_system_menu() -> void:
 
 	back_to_title_button.pressed.connect(_on_back_to_title_pressed)
 	back_to_map_button.pressed.connect(show_pause_screen)
+
+
+func _on_test_tools_pressed() -> void:
+	PlayerHud.toggle_test_tools()
+	update_test_tools_text()
+	abilities_list.update_list()
+
+
+func update_test_tools_text() -> void:
+	if(PlayerHud.test_tools):
+		test_tools_button.text = "Test Tools: On"
+	else:
+		test_tools_button.text = "Test Tools: Off"
 
 
 func _on_back_to_title_pressed() -> void:

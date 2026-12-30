@@ -20,6 +20,12 @@ class_name Player extends CharacterBody2D
 # Tiles are roughly 28 pixels
 
 
+#region / constant variables
+# The names of the ability variables below. Pickups save themselves under the same names
+const ABILITIES : Array[String] = ["dash", "rewind", "weapon_swap", "wall_jump", "double_jump"]
+#endregion
+
+
 #region / signals
 signal damage_taken
 #endregion
@@ -77,6 +83,9 @@ var jump_count : int = 0
 # Was jump held when the game got paused? See _notification()
 var jump_held_at_pause : bool = false
 var dash_count : int = 0
+
+# Abilities that were taken away with the test tools, so they can be given back
+var removed_abilities : Array[String] = []
 #endregion
 
 
@@ -181,7 +190,7 @@ func _ready() -> void:
 	hp = max_hp
 
 	# The state name above the player is only for testing
-	$Label.visible = OS.is_debug_build()
+	$Label.visible = PlayerHud.has_test_tools()
 
 	# Creates the player's states
 	initialize_states()
@@ -249,7 +258,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	# Debug code:
 	# - and = change the hp by 3, or by 10 while holding Shift. 0 gives the crimson debuff
-	if(OS.is_debug_build() && event is InputEventKey && event.pressed):
+	if(PlayerHud.has_test_tools() && event is InputEventKey && event.pressed):
 		var amount : float = 10.0 if event.shift_pressed else 3.0
 
 		if(event.keycode == KEY_MINUS):
@@ -473,6 +482,31 @@ func reset_air_moves() -> void:
 	if(is_on_floor()):
 		jump_count = 0
 		dash_count = 0
+
+
+# Called when the test tools are turned on or off, and after a save is loaded
+func update_test_tools() -> void:
+	$Label.visible = PlayerHud.has_test_tools()
+
+	if(PlayerHud.test_tools):
+		for ability in removed_abilities:
+			set(ability, true)
+
+		removed_abilities.clear()
+		return
+
+	for ability in ABILITIES:
+		# Picked up for real, so the player keeps it
+		if(SaveManager.persistent_data.get(ability, "") == "acquired"):
+			continue
+
+		if(get(ability)):
+			set(ability, false)
+			removed_abilities.append(ability)
+
+	# Without the swap the player would be stuck with the second weapon
+	if(!weapon_swap):
+		weapons.equip(PlayerWeapons.Slot.SAND)
 
 
 func _can_dash() -> bool:

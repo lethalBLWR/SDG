@@ -35,7 +35,7 @@ const PREVIEW_ARROW_REGION : Rect2 = Rect2(1023, 0, 13, 13)
 
 # One icon is shown for each entry, so "left" and "right" together can teach walking.
 # A new action needs an entry in this list and in HINT_MAP in input_hints.gd
-@export_enum("interact", "attack", "jump", "dash", "rewind", "heal", "left", "right", "up", "down", "pause",
+@export_enum("interact", "attack", "jump", "dash", "rewind", "aim", "heal", "left", "right", "up", "down", "pause",
 	"ui_accept", "ui_select", "ui_cancel", "ui_focus_next", "ui_left", "ui_right", "ui_up", "ui_down")
 var actions : Array[String] = ["dash"] :
 	set(value):
@@ -71,7 +71,7 @@ var actions : Array[String] = ["dash"] :
 
 @export_group("Combo")
 # More buttons, each with a [+] in front of it. They also work after an Icon Sheet
-@export_enum("interact", "attack", "jump", "dash", "rewind", "heal", "left", "right", "up", "down", "pause",
+@export_enum("interact", "attack", "jump", "dash", "rewind", "aim", "heal", "left", "right", "up", "down", "pause",
 	"ui_accept", "ui_select", "ui_cancel", "ui_focus_next", "ui_left", "ui_right", "ui_up", "ui_down")
 var combo_actions : Array[String] = [] :
 	set(value):
@@ -90,7 +90,7 @@ var combo_actions : Array[String] = [] :
 		combo_texts = value
 		queue_redraw()
 
-@export_range(0.25, 4.0, 0.05) var plus_scale : float = 1.0 :
+@export_range(0.25, 8.0, 0.05, "or_greater") var plus_scale : float = 1.0 :
 	set(value):
 		plus_scale = value
 		queue_redraw()
@@ -108,14 +108,28 @@ var combo_actions : Array[String] = [] :
 		text_size = maxi(value, 1)
 		queue_redraw()
 
-@export_range(0.25, 4.0, 0.05) var arrow_scale : float = 1.0 :
+@export_range(0.25, 8.0, 0.05, "or_greater") var arrow_scale : float = 1.0 :
 	set(value):
 		arrow_scale = value
 		queue_redraw()
 
-@export_range(0.25, 4.0, 0.05) var icon_scale : float = 1.0 :
+# Every icon at once. To change only one of them, use the two lists below
+@export_range(0.25, 8.0, 0.05, "or_greater") var icon_scale : float = 1.0 :
 	set(value):
 		icon_scale = value
+		queue_redraw()
+
+# One size for each icon in Actions (or Frames), in the same order. 1 = normal,
+# 2 = twice as big. Multiplied by Icon Scale. Icons without an entry stay normal
+@export_range(0.25, 8.0, 0.05, "or_greater") var icon_sizes : Array[float] = [] :
+	set(value):
+		icon_sizes = _fill_new_sizes(value)
+		queue_redraw()
+
+# The same for the icons after a [+]: first Combo Frames, then Combo Actions
+@export_range(0.25, 8.0, 0.05, "or_greater") var combo_icon_sizes : Array[float] = [] :
+	set(value):
+		combo_icon_sizes = _fill_new_sizes(value)
 		queue_redraw()
 
 # Moves the icons and the combo. Negative x = left, negative y = up
@@ -248,7 +262,33 @@ func get_plus_icon() -> AtlasTexture:
 	return plus
 
 
-# How big an icon is drawn, before Icon Scale. Also used by input_hints.gd
+# Add Element makes a new entry with 0, which would hide the icon, so start it at 1
+func _fill_new_sizes(sizes : Array[float]) -> Array[float]:
+	var filled : Array[float] = sizes.duplicate()
+
+	for i in filled.size():
+		if(filled[i] <= 0):
+			filled[i] = 1.0
+
+	return filled
+
+
+# How much bigger one icon is drawn. index = its place in the list. Also used by input_hints.gd
+func get_icon_scale(index : int) -> float:
+	if(index < icon_sizes.size()):
+		return icon_scale * icon_sizes[index]
+
+	return icon_scale
+
+
+func get_combo_icon_scale(index : int) -> float:
+	if(index < combo_icon_sizes.size()):
+		return icon_scale * combo_icon_sizes[index]
+
+	return icon_scale
+
+
+# How big an icon is drawn, before the scales above. Also used by input_hints.gd
 func get_icon_size(icon : AtlasTexture) -> Vector2:
 	var icon_size : Vector2 = icon.region.size
 	if(icon_size.y > MAX_ICON_HEIGHT):
@@ -281,23 +321,30 @@ func _draw() -> void:
 
 	pos += icon_offset
 
+	var combo_index : int = 0
+
 	if(icon_sheet == null):
-		# These icons depend on the controller, so only show their names
-		pos.x += _draw_preview_text(", ".join(actions), pos, 16)
+		# The game shows the buttons of the controller being used, this is the keyboard
+		for i in actions.size():
+			if(i > 0):
+				pos.x += PREVIEW_ICON_SPACING
+			pos.x += _draw_preview_action(actions[i], pos, get_icon_scale(i))
 	else:
 		var icons : Array[AtlasTexture] = get_sheet_icons(frames)
 		for i in icons.size():
 			if(i > 0):
 				pos.x += PREVIEW_ICON_SPACING
-			pos.x += _draw_preview_icon(icons[i], pos)
+			pos.x += _draw_preview_icon(icons[i], pos, get_icon_scale(i))
 
 		for icon in get_sheet_icons(combo_frames):
 			pos.x += _draw_preview_plus(pos)
-			pos.x += _draw_preview_icon(icon, pos)
+			pos.x += _draw_preview_icon(icon, pos, get_combo_icon_scale(combo_index))
+			combo_index += 1
 
 	for action in combo_actions:
 		pos.x += _draw_preview_plus(pos)
-		pos.x += _draw_preview_text(action, pos, 16)
+		pos.x += _draw_preview_action(action, pos, get_combo_icon_scale(combo_index))
+		combo_index += 1
 
 	for combo_text in combo_texts:
 		pos.x += _draw_preview_plus(pos)
@@ -313,8 +360,25 @@ func _draw_preview_text(words : String, pos : Vector2, font_size : int) -> float
 	return font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 
 
-func _draw_preview_icon(icon : AtlasTexture, pos : Vector2) -> float:
-	var icon_size : Vector2 = get_icon_size(icon) * icon_scale
+# The keyboard icon of an action, cut out the same way as in input_hints.gd
+func _draw_preview_action(action : String, pos : Vector2, icon_size_scale : float) -> float:
+	var frame : int = InputHints.HINT_MAP["keyboard"].get(action, 0)
+	var width : int = InputHints.ICON_WIDTH
+
+	if(InputHints.WIDE_FRAMES.has(frame)):
+		width = InputHints.SLOT_WIDTH
+
+	@warning_ignore("integer_division")
+	var margin : int = (InputHints.SLOT_WIDTH - width) / 2
+	var region : Rect2 = Rect2(frame * InputHints.SLOT_WIDTH + margin, 0, width, InputHints.ICON_HEIGHT)
+	var icon_size : Vector2 = region.size * icon_size_scale
+
+	draw_texture_rect_region(PLUS_SHEET, Rect2(pos - Vector2(0, icon_size.y / 2), icon_size), region)
+	return icon_size.x
+
+
+func _draw_preview_icon(icon : AtlasTexture, pos : Vector2, icon_size_scale : float) -> float:
+	var icon_size : Vector2 = get_icon_size(icon) * icon_size_scale
 	draw_texture_rect(icon, Rect2(pos - Vector2(0, icon_size.y / 2), icon_size), false)
 	return icon_size.x
 
