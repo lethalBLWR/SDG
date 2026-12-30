@@ -38,6 +38,12 @@ signal hit_landed(damage_area : DamageArea)
 
 #region / standard variables
 var _attack_id : int = 0
+
+# Lets the player dash through this. The Dashable node sets it. Empty = can't be dashed
+var dashable : Dashable
+
+# Lets the player reflect this. The Rewindable node sets it. Empty = can't be reflected
+var rewindable : Rewindable
 #endregion
 
 
@@ -60,8 +66,12 @@ func _ready() -> void:
 
 func _on_body_entered(body : Node2D) -> void:
 	if(body is DamageArea):
-		if(body.take_damage(self)):
-			hit_landed.emit(body)
+		hit(body)
+
+
+func hit(damage_area : DamageArea) -> void:
+	if(damage_area.take_damage(self)):
+		hit_landed.emit(damage_area)
 
 
 func activate(duration : float = 0.1) -> void:

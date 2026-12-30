@@ -3,9 +3,6 @@ class_name DamageArea extends Area2D
 
 signal damage_taken(attack_area)
 
-# Everything the player's rewind can lock on to (see rewind_area.gd)
-const TARGET_GROUP : StringName = &"rewind_targets"
-
 
 #region / export variables
 @export var audio : AudioStream
@@ -13,9 +10,6 @@ const TARGET_GROUP : StringName = &"rewind_targets"
 # Hitting this gives the player sand or ephemera. Turn it on for enemies, and leave it
 # off for objects like cannons, walls and pickups. Those can't be paralyzed either
 @export var gives_resources : bool = false
-
-# Turn off for things on the Enemy layer that rewound shots shouldn't lock on to
-@export var can_be_locked_on : bool = true
 #endregion
 
 
@@ -29,19 +23,20 @@ var _invulnerable_timer : SceneTreeTimer
 # The player's reflect barrier, which sets this itself. Empty on everything else
 var barrier : RewindArea
 
+# True while the player is dashing (see dash.gd). Always false on everything else
+var is_dashing : bool = false
+
 # Empty until the first time this gets paralyzed
 var paralysis : Paralysis
 #endregion
 
 
-func _ready() -> void:
-	# Layer 6 is Enemy, which also has the cannons
-	if(can_be_locked_on && get_collision_layer_value(6)):
-		add_to_group(TARGET_GROUP)
-
-
 func take_damage(attack_area : AttackArea) -> bool:
 	if(_invulnerable):
+		return false
+
+	# Dashed through instead of hurt
+	if(attack_area.dashable && attack_area.dashable.dodge(attack_area, self)):
 		return false
 
 	# Reflected instead of hurt
@@ -69,6 +64,15 @@ func get_damage(attack_area : AttackArea) -> float:
 	return attack_area.damage
 
 
+# The middle of its collision shape. Some have their shape far away from their own position
+func get_middle() -> Vector2:
+	for c in get_children():
+		if(c is CollisionShape2D):
+			return c.global_position
+
+	return global_position
+
+
 func paralyze(stacks : int) -> void:
 	if(!paralysis):
 		paralysis = Paralysis.new()
@@ -79,7 +83,7 @@ func paralyze(stacks : int) -> void:
 
 func make_invulnerable(duration : float = 1.0) -> void:
 	if(_invulnerable && _invulnerable_timer):
-		# The one already running lasts longer, so a dash can't cut it short
+		# The one already running lasts longer, so a new one can't cut it short
 		if(_invulnerable_timer.time_left >= duration):
 			return
 

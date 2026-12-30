@@ -19,22 +19,13 @@ func _ready() -> void:
 	flame.frame = randi_range(0, 4)
 
 
-func launch(direction : Vector2) -> void:
-	super(direction)
-	point_flame()
-
-
-func _on_rewound(direction : Vector2, aim : Vector2) -> void:
-	super(direction, aim)
-	point_flame()
-
-
-# The flame is drawn pointing up, so turn it to trail behind the ball
-func point_flame() -> void:
+# The flame is drawn pointing up, so turn it to trail behind the ball. Every frame,
+# because a reflected ball can keep turning
+func _process(_delta : float) -> void:
 	flame_pivot.rotation = velocity.angle() - PI / 2.0
 
 
-# The ring keeps the same colors as every other shot, so players know it can be reflected
+# The ring keeps the same colors as every other shot, so players know if it can be reflected
 func _draw() -> void:
 	draw_circle(Vector2.ZERO, 12.0, BALL_COLOR)
 	draw_arc(Vector2.ZERO, 12.0, 0.0, TAU, 24, current_color(), 3.0, true)

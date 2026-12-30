@@ -5,24 +5,30 @@ class_name PlayerStateWallJump extends PlayerState
 # How far the player is held off the wall, in pixels. This is the gap for the hands
 @export var wall_offset : float = 8.0
 
-# Sideways speed of the jump away from the wall
-@export var push_speed : float = 300.0
+# Sideways speed of the jump away from the wall, compared to running.
+# 1 = as fast as running, 1.5 = half as fast again
+@export_range(0.5, 3.0, 0.05) var push_multiplier : float = 1.0
 
-# How long the push lasts before the player can steer again
-@export_range(0.0, 0.5, 0.01, "seconds") var push_time : float = 0.18
+# How long the push lasts before the player can start to steer again
+@export_range(0.0, 0.5, 0.01, "seconds") var push_time : float = 0.1
+
+# How long the push takes to fade into the held direction after that, so the speed
+# doesn't suddenly change. 0 = switches at once
+@export_range(0.0, 1.0, 0.01, "seconds") var blend_time : float = 0.25
 
 # How long after letting go before the player can grab a wall again
 @export_range(0.0, 1.0, 0.01, "seconds") var regrab_delay : float = 0.2
 
 @export_group("Slip")
-# How long the player can hang on before they start slipping
-@export_range(0.0, 10.0, 0.1, "or_greater", "suffix:s") var slip_delay : float = 1.0
+# How long the player hangs still before they start slipping
+@export_range(0.0, 10.0, 0.01, "or_greater", "suffix:s") var slip_delay : float = 0.15
 
-# Top speed of the slip, in pixels per second
-@export var slip_speed : float = 120.0
+# The slip starts as fast as the player was falling, and eases to this speed.
+# In pixels per second
+@export var slip_speed : float = 220.0
 
-# How quickly the slip builds up to that speed
-@export var slip_acceleration : float = 300.0
+# How quickly it eases to that speed
+@export var slip_acceleration : float = 900.0
 
 @export_group("Grab Look")
 # These only change how the grab looks, never how the player moves
@@ -40,6 +46,8 @@ class_name PlayerStateWallJump extends PlayerState
 #region / standard variables
 # The direction the player will jump in, away from the wall: -1 = left, 1 = right
 var jump_dir : float = 1.0
+
+# Counts down the push and then the blend after it, so it starts at both added together
 var push_timer : float = 0.0
 var regrab_timer : float = 0.0
 
@@ -48,6 +56,9 @@ var fix_facing : bool = false
 
 # How long the player has been on the wall since the last grab
 var wall_time : float = 0.0
+
+# How fast the player was falling when they grabbed the wall. The slip starts with it
+var grab_speed : float = 0.0
 
 # True while the player is swinging the sword without leaving the wall
 var is_attacking : bool = false
@@ -65,6 +76,11 @@ var rewind_queued : bool = false
 func _physics_process(delta: float) -> void:
 	push_timer = maxf(push_timer - delta, 0)
 	regrab_timer = maxf(regrab_timer - delta, 0)
+
+	# These set their own speed, so nothing of the push should be left after them
+	if(push_timer > 0 && (player.is_on_floor()
+		|| player.current_state == dash || player.current_state == take_damage)):
+		push_timer = 0
 
 	# face() only runs when the held direction changes. The wall turned the player
 	# around without that, so turn them back once the push or dash is over
@@ -112,6 +128,9 @@ func enter() -> void:
 
 	var start_position : Vector2 = player.global_position
 
+	# Saved before the speed is set to 0, so the slip can carry on with it
+	grab_speed = maxf(player.velocity.y, 0.0)
+
 	# Stick: no speed and no gravity
 	player.velocity = Vector2.ZERO
 	player.gravity_multiplier = 0.0
@@ -152,7 +171,7 @@ func handle_input(_event : InputEvent) -> PlayerState:
 
 	if(_event.is_action_pressed("jump")):
 		# jump.gd does the jump itself and reads the push from here
-		push_timer = push_time
+		push_timer = push_time + blend_time
 		if(is_rewinding):
 			# Keep the barrier up: do the jump now, and let the Rewind state go on
 			rewind.do_jump()
@@ -229,10 +248,15 @@ func physics_process(_delta: float) -> PlayerState:
 	if(is_rewinding && rewind.tick(_delta)):
 		is_rewinding = false
 
+	var was_slipping : bool = is_slipping()
 	wall_time += _delta
 	player.velocity.x = 0
 
 	if(is_slipping()):
+		# The first frame of the slip gets the fall speed back
+		if(!was_slipping):
+			player.velocity.y = grab_speed
+
 		player.velocity.y = move_toward(player.velocity.y, slip_speed, slip_acceleration * _delta)
 	else:
 		player.velocity.y = 0
@@ -276,9 +300,23 @@ func is_wall_there() -> bool:
 
 # True right after a wall jump, while the player can't steer yet. Used by jump.gd
 func is_pushing() -> bool:
-	return push_timer > 0
+	return push_timer > blend_time
 
 
-# Gives the steering back before the push is over. Used by jump.gd
+# The sideways speed in the air. Every state the player can be in after a wall jump uses
+# this. held_speed = the speed the player would have from the buttons alone
+func get_air_speed(held_speed : float) -> float:
+	if(push_timer <= 0):
+		return held_speed
+
+	var push_speed : float = jump_dir * player.move_speed * push_multiplier
+	if(is_pushing()):
+		return push_speed
+
+	# 1 = only the push, 0 = only the held direction
+	return lerpf(held_speed, push_speed, push_timer / blend_time)
+
+
+# Skips to the blend, so the player steers sooner without losing the speed. Used by jump.gd
 func cancel_push() -> void:
-	push_timer = 0
+	push_timer = minf(push_timer, blend_time)

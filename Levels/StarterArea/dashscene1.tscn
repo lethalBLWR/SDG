@@ -6,12 +6,12 @@
 [ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="oob"]
 [ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://Player/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://c1twgw7cfrorl" path="res://General/TutorialPrompt/tutorial_prompt.tscn" id="prompt"]
+[ext_resource type="PackedScene" uid="uid://b5cypsy16f7nm" path="res://General/RedCoin/red_coin.tscn" id="red_coin"]
 [ext_resource type="AudioStream" uid="uid://bdr6lxiq776gf" path="res://Assets/audio/music/dungeon_01.ogg" id="song"]
 [ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="tiles"]
 [ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://Assets/Props/torch.tscn" id="torch"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="trans"]
 [ext_resource type="PackedScene" uid="uid://dm3x8kq5wn2vt" path="res://General/CameraZone/camera_zone.tscn" id="zone"]
-[ext_resource type="PackedScene" uid="uid://b5cypsy16f7nm" path="res://General/RedCoin/red_coin.tscn" id="red_coin"]
 
 [node name="DashScene1" type="Node2D" unique_id=1737483764]
 
@@ -59,15 +59,12 @@ target_area_name = "TransitionLeft"
 z_index = 256
 position = Vector2(0, -640)
 script = ExtResource("bounds")
-width = 1920
 height = 732
 
 [node name="Player" parent="." unique_id=561567904 instance=ExtResource("player")]
 position = Vector2(112, 5)
 dash = true
 rewind = true
-wall_jump = false
-double_jump = false
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1922162407]
 script = ExtResource("music")
@@ -84,8 +81,6 @@ zoom_amount = 0.7
 
 [node name="DashPrompt" parent="Prompts" unique_id=309195303 instance=ExtResource("prompt")]
 position = Vector2(384, -100)
-text = "Dash"
-actions = Array[String](["dash"])
 arrow_scale = 1.45
 icon_scale = 1.5
 size = Vector2(130, 200)
@@ -98,7 +93,7 @@ position = Vector2(688, 104)
 [node name="Fire1" parent="FireEffects/FirePit1" unique_id=1230941614 instance=ExtResource("fire")]
 position = Vector2(-66, -7)
 scale = Vector2(6.25, 6.25)
-frame_progress = 0.070
+frame_progress = 0.07
 
 [node name="Fire2" parent="FireEffects/FirePit1" unique_id=1222855820 instance=ExtResource("fire")]
 position = Vector2(-44, -3)
@@ -174,7 +169,7 @@ frame_progress = 0.599
 [node name="Fire7" parent="FireEffects/FirePit2" unique_id=777272035 instance=ExtResource("fire")]
 position = Vector2(66, 0)
 scale = Vector2(6.25, 6.25)
-frame_progress = 0.930
+frame_progress = 0.93
 
 [node name="OutOfBounds" type="Area2D" parent="FireEffects/FirePit2" unique_id=1119215941]
 position = Vector2(0, 16)
@@ -184,7 +179,7 @@ script = ExtResource("oob")
 damage_type = 2
 size = Vector2(208, 64)
 
-[node name="RedCoins" type="Node2D" parent="."]
+[node name="RedCoins" type="Node2D" parent="." unique_id=1026413056]
 
-[node name="RedCoin1" parent="RedCoins" instance=ExtResource("red_coin")]
+[node name="RedCoin1" parent="RedCoins" unique_id=884702131 instance=ExtResource("red_coin")]
 position = Vector2(688, -90)

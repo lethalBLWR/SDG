@@ -85,11 +85,9 @@ func physics_process(_delta: float) -> PlayerState:
 	# Just jumped off a wall: push away from it instead of following the input,
 	# otherwise holding towards the wall would cancel the jump
 	if(wall_jump.is_pushing()):
-		player.velocity.x = wall_jump.jump_dir * wall_jump.push_speed
 		player.face(wall_jump.jump_dir)
-		return next_state
 
-	player.velocity.x = player.direction.x * player.move_speed
+	player.velocity.x = wall_jump.get_air_speed(player.direction.x * player.move_speed)
 	return next_state
 
 

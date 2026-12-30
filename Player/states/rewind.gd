@@ -115,12 +115,12 @@ func physics_process(_delta: float) -> PlayerState:
 
 	if(wall_jump.is_pushing()):
 		# Just jumped off a wall, see jump.gd
-		player.velocity.x = wall_jump.jump_dir * wall_jump.push_speed
 		player.face(wall_jump.jump_dir)
-	elif(is_in_end_lag() && player.is_on_floor()):
+
+	if(is_in_end_lag() && player.is_on_floor()):
 		player.velocity.x = player.direction.x * player.move_speed * end_lag_speed
 	else:
-		player.velocity.x = player.direction.x * player.move_speed
+		player.velocity.x = wall_jump.get_air_speed(player.direction.x * player.move_speed)
 
 	# Fall as fast as in the Fall state, so jumps feel the same
 	player.gravity_multiplier = fall.fall_gravity_multiplier if player.velocity.y > 0 else 1.0

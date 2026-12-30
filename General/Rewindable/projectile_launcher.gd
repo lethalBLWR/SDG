@@ -7,6 +7,9 @@ class_name ProjectileLauncher extends Node2D
 @export var projectile_scene : PackedScene
 @export var direction : Vector2 = Vector2.LEFT
 @export_range(0.2, 10.0, 0.1, "suffix:s") var fire_delay : float = 2.0
+
+# What happens when the player reflects the shots
+@export var reflect : RewindableProjectile.Reflect = RewindableProjectile.Reflect.STRAIGHT
 #endregion
 
 
@@ -29,4 +32,6 @@ func fire() -> void:
 	add_sibling(projectile)
 
 	projectile.global_position = global_position
+	projectile.shooter = self
+	projectile.reflect = reflect
 	projectile.launch(direction)

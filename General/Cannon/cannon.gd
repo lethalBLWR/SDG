@@ -29,6 +29,9 @@ const RANGE_LINE_WIDTH : float = 6.0
 # How much hp a shot takes from the player
 @export var damage : float = 1.0
 
+# What happens when the player reflects the shots. Off = they can't be reflected
+@export var reflect : RewindableProjectile.Reflect = RewindableProjectile.Reflect.STRAIGHT
+
 # 0 = right, -90 = up, 180 = left
 @export_range(-180.0, 180.0, 1.0, "suffix:°") var aim_angle : float = 180.0 :
 	set(value):
@@ -180,10 +183,12 @@ func fire() -> void:
 	projectile.global_position = muzzle.global_position
 
 	projectile.attack_area.damage = damage
+	projectile.shooter = self
+	projectile.reflect = reflect
 
 	# Until the player has learned to reflect, shots slow down near them.
 	# All cannons share this value, so it counts the first shots ever
-	projectile.is_tutorial_shot = !SaveManager.persistent_data.get(
+	projectile.is_tutorial_shot = projectile.can_be_rewound && !SaveManager.persistent_data.get(
 		RewindableProjectile.TUTORIAL_DONE_KEY, false)
 
 	projectile.launch(Vector2.from_angle(barrel.global_rotation))
@@ -245,7 +250,6 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 
 func destroy() -> void:
 	is_destroyed = true
-	damage_area.remove_from_group(DamageArea.TARGET_GROUP)
 	if(stays_destroyed):
 		SaveManager.persistent_data[unique_name()] = "destroyed"
 

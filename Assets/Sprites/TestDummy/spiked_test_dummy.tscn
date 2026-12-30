@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://cocqqv2td8ws1" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX5.png" id="17_2f2ie"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="25_alwaw"]
 [ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://Assets/audio/ui_audio/hit.wav" id="26_iprk7"]
+[ext_resource type="Script" path="res://General/Dashable/dashable.gd" id="30_dash"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_25gfp"]
 atlas = ExtResource("2_vc3b4")
@@ -126,3 +127,6 @@ metadata/_custom_type_script = "uid://eoeuaqth3pva"
 position = Vector2(-8, -66)
 shape = SubResource("RectangleShape2D_c35mf")
 debug_color = Color(0.10455588, 0, 0.9667674, 0.41960785)
+
+[node name="Dashable" type="Node" parent="."]
+script = ExtResource("30_dash")

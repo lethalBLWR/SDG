@@ -113,7 +113,8 @@ func physics_process(_delta: float) -> PlayerState:
 	if(wall_jump.can_enter()):
 		return wall_jump
 
-	player.velocity.x = player.direction.x * player.move_speed
+	# Same as in jump.gd, for when the jump ended before the push did
+	player.velocity.x = wall_jump.get_air_speed(player.direction.x * player.move_speed)
 
 	# This checks a range between the peak_fall_speed and the player's velocity and returns
 	# whichever of the two is higher

@@ -115,10 +115,7 @@ func physics_process(_delta: float) -> PlayerState:
 	player.reset_air_moves()
 
 	# Just jumped off a wall, see jump.gd. The swing still goes the way the player is holding
-	if(wall_jump.is_pushing()):
-		player.velocity.x = wall_jump.jump_dir * wall_jump.push_speed
-	else:
-		player.velocity.x = player.direction.x * (player.move_speed - 50)
+	player.velocity.x = wall_jump.get_air_speed(player.direction.x * (player.move_speed - 50))
 
 	return null
 

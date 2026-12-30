@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://cocqqv2td8ws1" path="res://Assets/Sprites/TestDummy/HitFX/1/HitFX5.png" id="13_xqjhw"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/DamageArea/damage_area.gd" id="14_0k3au"]
 [ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://Assets/audio/ui_audio/hit.wav" id="15_4pdme"]
+[ext_resource type="Script" path="res://General/Dashable/dashable.gd" id="30_dash"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n0kcd"]
 atlas = ExtResource("2_mltvg")
@@ -109,10 +110,12 @@ collision_mask = 0
 script = ExtResource("14_0k3au")
 audio = ExtResource("15_4pdme")
 gives_resources = true
-can_be_locked_on = false
 metadata/_custom_type_script = "uid://eoeuaqth3pva"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1763192894]
 position = Vector2(-8, -59)
 shape = SubResource("RectangleShape2D_t34re")
 debug_color = Color(0.10455588, 0, 0.9667674, 0.41960785)
+
+[node name="Dashable" type="Node" parent="."]
+script = ExtResource("30_dash")

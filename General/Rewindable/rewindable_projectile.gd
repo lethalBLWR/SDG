@@ -1,12 +1,22 @@
 class_name RewindableProjectile extends Rewindable
-# Flies in a straight line and hurts the player. A rewind sends it where the player
-# aims, or back the way it came, and from then on it hurts enemies instead
+# Flies in a straight line and hurts the player. A rewind sends it back to whoever fired
+# it, and from then on it hurts enemies instead
 #
 # The first shots a player ever sees slow down near them and show the reflect button.
 # That stops after one successful reflect, or after TUTORIAL_MAX_SHOTS slowed shots
 
+# How a shot gets reflected. Set on the cannon or enemy that fires it
+enum Reflect {
+	OFF,       # can't be reflected, it goes through the barrier
+	STRAIGHT,  # flies straight to where the shooter is when it gets reflected
+	FOLLOW,    # keeps turning towards the shooter, so it hits even if they move
+}
+
 
 #region / constant variables
+# Replaces the "can be reflected" color on shots that can't be
+const UNREFLECTABLE_COLOR : Color = Color("#8E8E99")
+
 # Where the tutorial's progress is kept in SaveManager.persistent_data
 const TUTORIAL_DONE_KEY : String = "reflect_tutorial_done"
 const TUTORIAL_SHOTS_KEY : String = "reflect_tutorial_shots"
@@ -41,10 +51,6 @@ const TUTORIAL_HIT_SIZE : Vector2 = Vector2(40, 69)
 # 1 = same speed as before, 2 = twice as fast
 @export var rewound_speed_multiplier : float = 1.0
 
-# Aiming this close to the way it came sends it exactly back, so running towards a
-# cannon still hits it. Keep it under 22.5, or it covers the diagonals too
-@export_range(0.0, 22.0, 0.5, "suffix:°") var return_assist : float = 20.0
-
 # What it can hurt after being sent back. Layer 6 is Enemy
 @export_flags_2d_physics var rewound_targets : int = 32
 #endregion
@@ -53,6 +59,18 @@ const TUTORIAL_HIT_SIZE : Vector2 = Vector2(40, 69)
 #region / standard variables
 var velocity : Vector2 = Vector2.ZERO
 var time_left : float = 0.0
+
+# Whoever fired it sets these two
+var shooter : Node2D
+var reflect : Reflect = Reflect.STRAIGHT :
+	set(value):
+		reflect = value
+		can_be_rewound = value != Reflect.OFF
+		update_tint()
+		queue_redraw()
+
+# True once a rewind changed its direction
+var has_turned_back : bool = false
 
 # Set by the cannon. Turned off once this shot had its slow moment
 var is_tutorial_shot : bool = false
@@ -93,6 +111,9 @@ func launch(direction : Vector2) -> void:
 func _physics_process(delta: float) -> void:
 	if(is_tutorial_shot):
 		update_tutorial()
+
+	if(is_rewound && reflect == Reflect.FOLLOW):
+		velocity = get_way_back() * velocity.length()
 
 	# Only the shot slows down, the player and everything else keep their speed
 	if(is_slowed):
@@ -183,13 +204,14 @@ func stop_tutorial() -> void:
 	tutorial_prompt.free()
 
 
-func _on_rewound(_direction : Vector2, aim : Vector2) -> void:
+func _on_rewound(_direction : Vector2) -> void:
 	# The player knows how to reflect now, so no more slow shots
 	SaveManager.persistent_data[TUTORIAL_DONE_KEY] = true
 	stop_tutorial()
 	is_tutorial_shot = false
 
-	velocity = get_rewound_direction(aim) * velocity.length() * rewound_speed_multiplier
+	velocity = get_way_back() * velocity.length() * rewound_speed_multiplier
+	has_turned_back = true
 	time_left = lifetime
 
 	attack_area.damage = rewound_damage
@@ -197,17 +219,26 @@ func _on_rewound(_direction : Vector2, aim : Vector2) -> void:
 	queue_redraw()
 
 
-func get_rewound_direction(aim : Vector2) -> Vector2:
-	var way_back : Vector2 = -velocity.normalized()
+# The direction from the shot to whoever fired it
+func get_way_back() -> Vector2:
+	# Already destroyed. The first time that is back the way it came, and a shot that was
+	# following them just keeps going
+	if(!is_instance_valid(shooter)):
+		return velocity.normalized() if has_turned_back else -velocity.normalized()
 
-	if(aim == Vector2.ZERO):
-		return way_back
+	var target : Vector2 = shooter.global_position
+	for c in shooter.get_children():
+		if(c is DamageArea):
+			target = c.get_middle()
 
-	# Keys and sticks only. The mouse always goes where the cursor is
-	if(!has_exact_aim && absf(aim.angle_to(way_back)) <= deg_to_rad(return_assist)):
-		return way_back
+	return global_position.direction_to(target)
 
-	return aim.normalized()
+
+func current_color() -> Color:
+	if(reflect == Reflect.OFF):
+		return UNREFLECTABLE_COLOR
+
+	return super()
 
 
 func _on_attack_area_entered(area : Area2D) -> void:

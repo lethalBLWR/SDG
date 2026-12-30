@@ -43,7 +43,8 @@ func enter() -> void:
 
 	get_dash_direction()
 
-	damage_area.make_invulnerable(duration)
+	# Only protects from objects with a Dashable node. Everything else still hits
+	damage_area.is_dashing = true
 	Audio.play_spatial_sound(DASH_AUDIO, player.global_position)
 
 	player.gravity_multiplier = 0.0
@@ -55,6 +56,8 @@ func enter() -> void:
 
 #what happens when we exit this state?
 func exit() -> void:
+	damage_area.is_dashing = false
+
 	# enter() turned gravity off, so turn it back on
 	player.gravity_multiplier = 1.0
 

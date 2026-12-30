@@ -124,11 +124,10 @@ width = 1920
 height = 928
 zoom_amount = 0.7
 
-[node name="AimPrompt" parent="." unique_id=1628928439 instance=ExtResource("12_k7ii1")]
+[node name="ReflectPrompt" parent="." unique_id=1628928439 instance=ExtResource("12_k7ii1")]
 position = Vector2(401, -221)
-text = "Aim"
-actions = Array[String](["aim"])
-combo_actions = Array[String](["rewind"])
+text = "Reflect"
+actions = Array[String](["rewind"])
 text_size = 18
 size = Vector2(95.98, 192)
 
