@@ -35,3 +35,11 @@ signal player_spell_swapped(spell : SpellData)
 
 @warning_ignore("unused_signal")
 signal player_debuff_changed(type : PlayerDebuffs.Type, is_active : bool)
+
+# A red coin was collected, or a save with other coins was loaded
+@warning_ignore("unused_signal")
+signal red_coins_changed()
+
+# best_time is -1 when there is no record yet. is_full_run = started from a new game
+@warning_ignore("unused_signal")
+signal tutorial_finished(best_time : float, is_record : bool, is_full_run : bool)

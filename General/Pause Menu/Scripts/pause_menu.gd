@@ -18,6 +18,11 @@ var player_position : Vector2
 @onready var back_to_map_button: Button = %BackToMapButton
 @onready var back_to_title_button: Button = %BackToTitleButton
 
+@onready var time_label: Label = %TimeLabel
+@onready var best_time_label: Label = %BestTimeLabel
+@onready var coins_label: Label = %CoinsLabel
+@onready var coins_left_label: Label = %CoinsLeftLabel
+
 @onready var music_slider: HSlider = %MusicSlider
 @onready var sfx_slider: HSlider = %SFXSlider
 @onready var ui_slider: HSlider = %UISlider
@@ -28,6 +33,8 @@ func _ready() -> void:
 	# Show map
 	show_pause_screen()
 	no_map_label.visible = !is_level_on_map()
+
+	update_progress()
 
 	system_menu_button.pressed.connect(show_system_menu)
 
@@ -60,6 +67,22 @@ func show_pause_screen() -> void:
 	# Controllers need a selected button to start from
 	system_menu_button.grab_focus()
 	pass
+
+
+# The timer and the red coins at the top. Neither can change while the game is paused
+func update_progress() -> void:
+	time_label.text = "Time  " + SaveManager.get_time_text(SaveManager.play_time)
+
+	# Nothing to show until the tutorial has been finished once
+	best_time_label.visible = SaveManager.best_time >= 0
+	best_time_label.text = "Fastest  " + SaveManager.get_time_text(SaveManager.best_time)
+
+	coins_label.text = "%d/%d" % [RedCoin.get_collected(), RedCoin.get_total()]
+
+	if(RedCoin.get_left() > 0):
+		coins_left_label.text = "%d left" % RedCoin.get_left()
+	else:
+		coins_left_label.text = "All found!"
 
 
 # Some levels, like the tutorial rooms, have no box on the map

@@ -488,7 +488,7 @@ func reset_air_moves() -> void:
 func update_test_tools() -> void:
 	$Label.visible = PlayerHud.has_test_tools()
 
-	if(PlayerHud.test_tools):
+	if(!PlayerHud.hide_test_abilities):
 		for ability in removed_abilities:
 			set(ability, true)
 

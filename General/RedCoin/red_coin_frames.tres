@@ -1,0 +1,67 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b0rr81adywm3u"]
+
+[ext_resource type="Texture2D" uid="uid://d2lawrr3l5ckp" path="res://Assets/Sprites/red_coin.png" id="1_coin"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coin0"]
+atlas = ExtResource("1_coin")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coin1"]
+atlas = ExtResource("1_coin")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coin2"]
+atlas = ExtResource("1_coin")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coin3"]
+atlas = ExtResource("1_coin")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coin4"]
+atlas = ExtResource("1_coin")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coin5"]
+atlas = ExtResource("1_coin")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coin6"]
+atlas = ExtResource("1_coin")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coin7"]
+atlas = ExtResource("1_coin")
+region = Rect2(336, 0, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coin0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coin1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coin2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coin3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coin4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coin5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coin6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coin7")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 10.0
+}]

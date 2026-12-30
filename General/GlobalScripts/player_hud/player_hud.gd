@@ -16,6 +16,13 @@ const LOCKED_BORDER : Color = Color.WHITE
 # How long the crimson thorns take to grow over the bar, and to pull back again
 const THORNS_TIME : float = 0.35
 
+# The timer turns gold once it has stopped
+const FINISHED_COLOR : Color = Color("#FFD27A")
+
+# How long the "Tutorial Complete" text stays, and how long it takes to fade
+const BANNER_TIME : float = 6.0
+const BANNER_FADE_TIME : float = 0.5
+
 const NORMAL_BORDER : Color = Color("#2A2430")
 #endregion
 
@@ -25,10 +32,15 @@ var game_over_tween : Tween
 var sand_tween : Tween
 var ephemera_tween : Tween
 var thorns_tween : Tween
+var banner_tween : Tween
 
 # Turned on and off with a button in the pause menu. Off hides everything that is only for
-# testing. Always starts on, and does nothing in an exported game
-var test_tools : bool = true
+# testing. Always starts off, and does nothing in an exported game
+var test_tools : bool = false
+
+# True once the test tools were turned off by hand. Only then are the abilities the player
+# never picked up taken away, so a level can still be tested with the ones it starts with
+var hide_test_abilities : bool = false
 #endregion
 
 
@@ -46,6 +58,13 @@ var test_tools : bool = true
 @onready var ephemera_bar: ProgressBar = %EphemeraBar
 @onready var ephemera_spell: Label = %EphemeraSpell
 
+@onready var timer_label: Label = %TimerLabel
+@onready var coin_label: Label = %CoinLabel
+
+@onready var finish_banner: VBoxContainer = %FinishBanner
+@onready var finish_time_label: Label = %FinishTimeLabel
+@onready var best_time_label: Label = %BestTimeLabel
+
 @onready var game_over: Control = %GameOver
 @onready var load_button: Button = %LoadButton
 @onready var quit_button: Button = %QuitButton
@@ -61,6 +80,9 @@ func _ready() -> void:
 	Messages.player_weapon_swapped.connect(update_weapon)
 	Messages.player_spell_swapped.connect(update_spell)
 	Messages.player_debuff_changed.connect(update_debuff)
+	Messages.red_coins_changed.connect(update_red_coins)
+	Messages.tutorial_finished.connect(_on_tutorial_finished)
+	SceneManager.load_scene_started.connect(hide_finish_banner)
 
 	thorns_clip.size.x = 0
 	game_over.visible = false
@@ -69,8 +91,56 @@ func _ready() -> void:
 	SceneManager.scene_entered.connect(clear_game_over)
 	SceneManager.scene_entered.connect(_update_visibility)
 
+	# The first level that is run doesn't have a new_scene_ready
+	SceneManager.new_scene_ready.connect(_update_tile_overlays.unbind(2))
+	SceneManager.load_scene_finished.connect(_update_tile_overlays)
+
+	update_red_coins()
 	_show_debug_buttons(true)
 	pass
+
+
+func _process(_delta : float) -> void:
+	timer_label.text = SaveManager.get_time_text(SaveManager.play_time)
+	timer_label.modulate = FINISHED_COLOR if SaveManager.is_tutorial_finished else Color.WHITE
+
+
+func _on_tutorial_finished(best_time : float, is_record : bool, is_full_run : bool) -> void:
+	finish_time_label.text = "Your time  " + SaveManager.get_time_text(SaveManager.play_time)
+
+	if(!is_full_run):
+		best_time_label.text = "Start a new game to set a fastest time"
+	elif(is_record):
+		best_time_label.text = "New fastest time!"
+	else:
+		best_time_label.text = "Fastest time  " + SaveManager.get_time_text(best_time)
+
+	# This is emitted while leaving the last room, so wait until the next level is visible
+	await SceneManager.load_scene_finished
+	show_finish_banner()
+
+
+func show_finish_banner() -> void:
+	finish_banner.modulate.a = 0
+	finish_banner.visible = true
+
+	banner_tween = create_tween()
+	banner_tween.tween_property(finish_banner, "modulate:a", 1.0, BANNER_FADE_TIME)
+	banner_tween.tween_interval(BANNER_TIME)
+	banner_tween.tween_property(finish_banner, "modulate:a", 0.0, BANNER_FADE_TIME)
+	banner_tween.tween_callback(finish_banner.hide)
+
+
+# Leaving the level early takes the text away too
+func hide_finish_banner() -> void:
+	if(banner_tween):
+		banner_tween.kill()
+
+	finish_banner.visible = false
+
+
+func update_red_coins() -> void:
+	coin_label.text = "%d/%d" % [RedCoin.get_collected(), RedCoin.get_total()]
 
 
 # Only for testing, so players never see them in an exported game
@@ -86,11 +156,31 @@ func has_test_tools() -> bool:
 # Also takes away the abilities the player never picked up, or gives them back
 func toggle_test_tools() -> void:
 	test_tools = !test_tools
+	hide_test_abilities = !test_tools
 	_show_debug_buttons(true)
+	_update_tile_overlays()
 
 	var player : Player = get_tree().get_first_node_in_group("Player")
 	if(player):
 		player.update_test_tools()
+
+
+# The tile layers are set to "Force Show" their collision, which also tints them blue in the
+# game. Hides that while the test tools are off. The levels themselves are never changed
+func _update_tile_overlays() -> void:
+	var level : Node = get_tree().current_scene
+	if(level == null):
+		return
+
+	for layer in level.find_children("*", "TileMapLayer", true, false):
+		if(!layer.has_meta("editor_collision_mode")):
+			layer.set_meta("editor_collision_mode", layer.collision_visibility_mode)
+
+		if(has_test_tools()):
+			layer.collision_visibility_mode = layer.get_meta("editor_collision_mode")
+		else:
+			# Default still shows it with Debug > Visible Collision Shapes
+			layer.collision_visibility_mode = TileMapLayer.DEBUG_VISIBILITY_MODE_DEFAULT
 
 
 # No health bar or test buttons on the title screen

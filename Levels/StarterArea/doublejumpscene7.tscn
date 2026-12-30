@@ -47,6 +47,7 @@ size = 6
 location = 1
 target_level = "uid://llia643ud580"
 target_area_name = "TransitionL1Left"
+finishes_tutorial = true
 
 [node name="SavePoint" parent="." unique_id=144592078 instance=ExtResource("save")]
 position = Vector2(512, -64)

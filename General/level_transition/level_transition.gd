@@ -26,6 +26,9 @@ const ARRIVAL_GAP : float = 8.0
 
 @export_file("*.tscn") var target_level: String = ""
 @export var target_area_name: String = "LevelTransition"
+
+# The finish line of the tutorial: going through stops the timer
+@export var finishes_tutorial : bool = false
 #endregion
 
 
@@ -110,6 +113,9 @@ func _on_player_entered(player: Node2D) -> void:
 	# Nowhere to go yet
 	if(target_level == ""):
 		return
+
+	if(finishes_tutorial && player is Player && !SceneManager.is_transitioning):
+		SaveManager.finish_tutorial()
 
 	SceneManager.transition_scene(target_level, target_area_name,
 		get_offset(player), get_level_transition())

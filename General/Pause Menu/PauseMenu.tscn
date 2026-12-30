@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b6jgabj6d04fe" path="res://General/Pause Menu/map_node.tscn" id="2_2x7yg"]
 [ext_resource type="Texture2D" uid="uid://j3y8q5dinwh8" path="res://Assets/Sprites/abilities_v2.png" id="3_860ng"]
 [ext_resource type="Script" uid="uid://c675kdci6jfs4" path="res://General/Pause Menu/Scripts/abilities_list.gd" id="3_r8uss"]
+[ext_resource type="SpriteFrames" uid="uid://b0rr81adywm3u" path="res://General/RedCoin/red_coin_frames.tres" id="4_coin"]
 
 [sub_resource type="FontVariation" id="FontVariation_y7xip"]
 spacing_glyph = 1
@@ -140,6 +141,59 @@ scale = Vector2(5, 5)
 theme_override_colors/font_color = Color(0.46554747, 0, 0.08672326, 1)
 theme_override_fonts/font = SubResource("FontVariation_y7xip")
 text = "Paused"
+
+[node name="CoinIcon" type="AnimatedSprite2D" parent="Control/ColorRect2"]
+position = Vector2(66, 62)
+scale = Vector2(1.5, 1.5)
+sprite_frames = ExtResource("4_coin")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="CoinsLabel" type="Label" parent="Control/ColorRect2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 120.0
+offset_top = 34.0
+offset_right = 300.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 48
+text = "0/0"
+vertical_alignment = 1
+
+[node name="CoinsLeftLabel" type="Label" parent="Control/ColorRect2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 310.0
+offset_top = 34.0
+offset_right = 560.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(1, 0.45, 0.4, 1)
+theme_override_font_sizes/font_size = 48
+text = "0 left"
+vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="Control/ColorRect2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 590.0
+offset_top = 34.0
+offset_right = 1060.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 48
+text = "Time  00:00.00"
+vertical_alignment = 1
+
+[node name="BestTimeLabel" type="Label" parent="Control/ColorRect2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1080.0
+offset_top = 34.0
+offset_right = 1610.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(1, 0.8235, 0.4784, 1)
+theme_override_font_sizes/font_size = 48
+text = "Fastest  00:00.00"
+vertical_alignment = 1
 
 [node name="PauseScreen" type="Control" parent="Control" unique_id=581621582]
 unique_name_in_owner = true

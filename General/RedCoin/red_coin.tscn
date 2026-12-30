@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b5cypsy16f7nm"]
+
+[ext_resource type="Script" uid="uid://e2i70jyuefbv" path="res://General/RedCoin/red_coin.gd" id="1_coin"]
+[ext_resource type="SpriteFrames" uid="uid://b0rr81adywm3u" path="res://General/RedCoin/red_coin_frames.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://bqjvj2pqeo7n2" path="res://General/GlobalScripts/VisualEffects/hit_particle_settings.gd" id="3_particles"]
+[ext_resource type="Texture2D" uid="uid://d2lawrr3l5ckp" path="res://Assets/Sprites/red_coin.png" id="4_coin"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_spark"]
+atlas = ExtResource("4_coin")
+region = Rect2(8, 21, 6, 6)
+
+[sub_resource type="Resource" id="Resource_sparks"]
+script = ExtResource("3_particles")
+count = 12
+texture = SubResource("AtlasTexture_spark")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_coin"]
+radius = 26.0
+
+[node name="RedCoin" type="Area2D"]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("1_coin")
+collect_particles = SubResource("Resource_sparks")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_coin")

@@ -3,6 +3,9 @@ extends Node
 
 #region / constant variables
 const CONFIG_FILE_PATH = "user://settings.cfg"
+
+# Separate from the saves, so the fastest time counts for every slot and is never replaced
+const RECORDS_FILE_PATH : String = "user://records.cfg"
 const TITLE_SCREEN_PATH : String = "res://TitleScreen/TitleScreen.tscn"
 const PLAYER_PATH : String = "res://Player/player.tscn"
 
@@ -23,13 +26,54 @@ var save_data : Dictionary
 var discovered_areas : Array = []
 var persistent_data : Dictionary = {}
 var current_slot : int = 0
+
+# How long this save has been played, in seconds. Kept in the save file
+var play_time : float = 0.0
+
+# The timer stops for good once this is true. Kept in the save file
+var is_tutorial_finished : bool = false
+
+# Only games timed from the very start can set a record. Saves from before the timer, and
+# levels that are run on their own, would be too fast
+var is_full_run : bool = false
+
+# The fastest tutorial of every save, in seconds. -1 = nobody finished it yet
+var best_time : float = -1.0
 #endregion
 
 
 func _ready() -> void:
 	load_configuration()
+	load_records()
 	SceneManager.scene_entered.connect(_on_scene_entered)
 	pass
+
+
+# Doesn't run while the game is paused, so menus and level changes don't count
+func _process(delta : float) -> void:
+	if(is_tutorial_finished):
+		return
+
+	# There is no player on the title screen
+	var player : Player = get_tree().get_first_node_in_group("Player")
+	if(player && player.hp > 0):
+		play_time += delta
+
+
+# Called by the exit at the end of the tutorial (see finishes_tutorial in LevelTransition)
+func finish_tutorial() -> void:
+	# Going back and through the exit again doesn't count
+	if(is_tutorial_finished):
+		return
+
+	is_tutorial_finished = true
+
+	var is_record : bool = is_full_run && (best_time < 0 || play_time < best_time)
+	if(is_record):
+		best_time = play_time
+		save_records()
+
+	Messages.tutorial_finished.emit(best_time, is_record, is_full_run)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -68,6 +112,9 @@ func _create_new_game_save(slot  : int) -> void:
 		"ephemera" : 0,
 		"weapon_slot" : PlayerWeapons.Slot.SAND,
 		"radiate_selected" : false,
+		"play_time" : 0.0,
+		"is_tutorial_finished" : false,
+		"is_full_run" : true,
 		"discovered_areas" : discovered_areas,
 		"persistent_data" : persistent_data,
 	}
@@ -107,6 +154,9 @@ func save_game() -> bool:
 		"ephemera" : player.kairomancy.ephemera,
 		"weapon_slot" : player.weapons.current_slot,
 		"radiate_selected" : player.kairomancy.selected_spell == player.kairomancy.radiate,
+		"play_time" : play_time,
+		"is_tutorial_finished" : is_tutorial_finished,
+		"is_full_run" : is_full_run,
 		"discovered_areas" : discovered_areas,
 		"persistent_data" : persistent_data,
 	}
@@ -151,6 +201,12 @@ func load_game(save : int) -> void:
 
 	persistent_data = save_data.get("persistent_data", {})
 	discovered_areas = save_data.get("discovered_areas", [])
+
+	# Saves from before the timer was added start at 0
+	play_time = save_data.get("play_time", 0.0)
+	is_tutorial_finished = save_data.get("is_tutorial_finished", false)
+	is_full_run = save_data.get("is_full_run", false)
+	Messages.red_coins_changed.emit()
 
 	var scene_path : String = save_data.get("scene_path", NEW_GAME_SCENE)
 
@@ -264,6 +320,20 @@ func level_exists(scene_path : String) -> bool:
 	return ResourceLoader.exists(scene_path)
 
 
+# 75.5 -> "01:15.50", and "1:01:15.50" after an hour
+func get_time_text(time : float) -> String:
+	var hundredths : int = int(time * 100)
+	var seconds : int = floori(hundredths / 100.0)
+	var minutes : int = floori(seconds / 60.0)
+	var hours : int = floori(minutes / 60.0)
+
+	var text : String = "%02d:%02d.%02d" % [minutes % 60, seconds % 60, hundredths % 100]
+	if(hours > 0):
+		return "%d:%s" % [hours, text]
+
+	return text
+
+
 func is_area_discovered(scene_uid : String) -> bool:
 	return discovered_areas.has(scene_uid)
 
@@ -279,6 +349,22 @@ func _on_scene_entered(scene_uid : String) -> void:
 		discovered_areas.append(scene_uid)
 
 	pass
+
+
+func save_records() -> void:
+	var records : ConfigFile = ConfigFile.new()
+	records.set_value("tutorial", "best_time", best_time)
+
+	var error : Error = records.save(RECORDS_FILE_PATH)
+	if(error != OK):
+		push_error("Couldn't save the fastest time: %s" % error_string(error))
+
+
+# Keeps best_time at -1 if there is no file yet
+func load_records() -> void:
+	var records : ConfigFile = ConfigFile.new()
+	if(records.load(RECORDS_FILE_PATH) == OK):
+		best_time = records.get_value("tutorial", "best_time", -1.0)
 
 
 func save_configuration() -> void:

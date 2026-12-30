@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://Assets/Props/torch.tscn" id="torch"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="trans"]
 [ext_resource type="PackedScene" uid="uid://dm3x8kq5wn2vt" path="res://General/CameraZone/camera_zone.tscn" id="zone"]
+[ext_resource type="PackedScene" uid="uid://b5cypsy16f7nm" path="res://General/RedCoin/red_coin.tscn" id="red_coin"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cover"]
 atlas = ExtResource("tileset")
@@ -858,5 +859,10 @@ collision_mask = 16
 script = ExtResource("oob")
 damage_type = 2
 size = Vector2(880, 64)
+
+[node name="RedCoins" type="Node2D" parent="."]
+
+[node name="RedCoin1" parent="RedCoins" instance=ExtResource("red_coin")]
+position = Vector2(1184, -860)
 
 [editable path="MovingCannons/MovingCannon1"]
