@@ -1,11 +1,12 @@
 @icon("res://Assets/icons/backwards_bridge.svg")
 class_name BackwardsBridge extends Node2D
 # Joins two levels that sit on top of each other. Until a Switch child (in either level) is
-# used, the "Hatch" tiles hide the hole. After that the hatch breaks open and the planks
+# used, or every red coin is found (see needs_all_coins), the "Hatch" tiles hide the hole. After that the hatch breaks open and the planks
 # rebuild themselves backwards in time, in both levels.
 #
 # Needs:  a TileMapLayer called "Hatch", the tiles that cover the hole
 #         a Node2D called "Planks", with one TileMapLayer of one way tiles for each plank
+# A CoinSeal child is optional
 
 
 #region / constant variables
@@ -13,6 +14,9 @@ const OPEN_AUDIO = preload("uid://ck8vs7npe77s6")
 const REWIND_COLOR : Color = Color(0.35, 1.0, 0.85, 0.0)
 const PLANK_TIME : float = 0.6
 const HATCH_TIME : float = 0.5
+
+# How long the player is in the level before the coins open it
+const COINS_DELAY : float = 0.8
 #endregion
 
 
@@ -26,6 +30,9 @@ const HATCH_TIME : float = 0.5
 # Upper level only: carries the player out of the hole until they are above the first
 # plank, with this speed. 0 = off
 @export_range(0.0, 1000.0, 10.0, "suffix:px/s") var lift_speed : float = 0.0
+
+# Opens by itself when the player comes in with every red coin
+@export var needs_all_coins : bool = false
 
 @export var hatch_particles : HitParticleSettings
 #endregion
@@ -57,7 +64,15 @@ func _ready() -> void:
 		# Opened earlier, so skip the animation
 		is_open = true
 		hatch.queue_free()
+
+		for c in get_children():
+			if(c is CoinSeal):
+				c.queue_free()
+
 		return
+
+	if(needs_all_coins):
+		SceneManager.load_scene_finished.connect(_check_coins)
 
 	_set_transition_enabled(false)
 	for plank in planks:
@@ -81,6 +96,24 @@ func open() -> void:
 		_rewind_plank(planks[i], HATCH_TIME * 0.5 + i * PLANK_TIME * 0.5)
 
 	_set_transition_enabled(true)
+
+
+func _check_coins() -> void:
+	if(is_open || RedCoin.get_left() > 0):
+		return
+
+	# Timers and tweens that belong to this node stop when the player leaves early
+	var tween : Tween = create_tween()
+	tween.tween_interval(COINS_DELAY)
+	tween.tween_callback(_open_with_coins)
+
+
+func _open_with_coins() -> void:
+	for c in get_children():
+		if(c is CoinSeal):
+			await c.light_up()
+
+	open()
 
 
 func _break_hatch() -> void:

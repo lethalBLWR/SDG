@@ -246,7 +246,7 @@ offset_right = 170.0
 offset_bottom = 312.5
 linked_scene = "uid://llia643ud580"
 entrances_right = Array[float]([61.0])
-entrances_left = Array[float]([2.0])
+entrances_left = Array[float]([61.0])
 indicator_offset = Vector2(-409, -1055)
 
 [node name="Level2Node" parent="Control/PauseScreen/Map" unique_id=1294538144 instance=ExtResource("2_2x7yg")]
