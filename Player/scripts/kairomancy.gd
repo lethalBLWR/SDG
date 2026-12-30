@@ -8,6 +8,9 @@ class_name Kairomancy extends Node
 @export var bask : SpellData
 @export var radiate : SpellData
 
+# How long the button has to be held to cast the Attuned version
+@export_range(0.1, 1.0, 0.05, "suffix:s") var hold_time : float = 0.3
+
 @export_group("Sand")
 @export var max_sand : float = 60.0
 
@@ -21,6 +24,13 @@ class_name Kairomancy extends Node
 
 
 #region / standard variables
+# The spell the heal button casts. Bask uses sand, Radiate uses ephemera
+var selected_spell : SpellData
+
+# Waiting to see if the button is tapped or held, and for how long so far
+var is_holding : bool = false
+var held_for : float = 0.0
+
 # Every spell that is running, and how many seconds each one has left
 var active_spells : Dictionary[SpellData, float] = {}
 
@@ -65,10 +75,16 @@ func _ready() -> void:
 	sand = 0
 	ephemera = 0
 
+	selected_spell = bask
+	Messages.player_spell_swapped.emit(selected_spell)
+
 	attack_area.hit_landed.connect(_on_hit_landed)
+	Messages.player_debuff_changed.connect(_on_debuff_changed)
 
 
 func _physics_process(delta : float) -> void:
+	update_hold(delta)
+
 	if(active_spells.is_empty()):
 		return
 
@@ -81,9 +97,41 @@ func _physics_process(delta : float) -> void:
 		run_spell(spell, delta)
 
 
+# Tap = the selected spell, hold = its Attuned version
+func press_cast() -> void:
+	# Can't pay for the Attuned one, so there is nothing to wait for
+	if(!can_cast(selected_spell.attuned)):
+		cast(selected_spell)
+		return
+
+	is_holding = true
+	held_for = 0.0
+
+
+func update_hold(delta : float) -> void:
+	if(!is_holding):
+		return
+
+	if(!Input.is_action_pressed("heal")):
+		is_holding = false
+		cast(selected_spell)
+		return
+
+	held_for += delta
+	if(held_for >= hold_time):
+		is_holding = false
+		cast(selected_spell.attuned)
+
+
+# A spell that is already running keeps going
+func swap_spell() -> void:
+	selected_spell = radiate if selected_spell == bask else bask
+	Messages.player_spell_swapped.emit(selected_spell)
+
+
 # Returns false if the player can't pay for it, or something it needs is in use
 func cast(spell : SpellData) -> bool:
-	if(player.hp <= 0 || !can_spend(spell.sand_cost, spell.ephemera_cost)):
+	if(!can_cast(spell)):
 		return false
 
 	active_spells[spell] = spell.duration
@@ -95,6 +143,17 @@ func cast(spell : SpellData) -> bool:
 		ephemera_locked = true
 
 	return true
+
+
+func can_cast(spell : SpellData) -> bool:
+	if(spell == null || player.hp <= 0):
+		return false
+
+	# Crimson: don't let the player waste sand on a heal that does nothing
+	if(spell.heal_percent > 0 && !player.debuffs.can_heal()):
+		return false
+
+	return can_spend(spell.sand_cost, spell.ephemera_cost)
 
 
 func run_spell(spell : SpellData, delta : float) -> void:
@@ -129,6 +188,8 @@ func stop_spell(spell : SpellData) -> void:
 
 
 func stop_spells() -> void:
+	is_holding = false
+
 	for spell in active_spells.keys():
 		stop_spell(spell)
 
@@ -176,3 +237,13 @@ func _on_hit_landed(damage_area : DamageArea) -> void:
 		gain_sand(sand_per_hit)
 	else:
 		gain_ephemera(ephemera_per_hit)
+
+
+# A heal that is already running stops, and the player keeps what it didn't use yet
+func _on_debuff_changed(_type : PlayerDebuffs.Type, is_active : bool) -> void:
+	if(!is_active || player.debuffs.can_heal()):
+		return
+
+	for spell in active_spells.keys():
+		if(spell.heal_percent > 0):
+			stop_spell(spell)

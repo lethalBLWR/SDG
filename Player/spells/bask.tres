@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="SpellData" format=3]
 
 [ext_resource type="Script" path="res://Player/spells/spell_data.gd" id="1_data"]
+[ext_resource type="Resource" path="res://Player/spells/attuned_bask.tres" id="2_attuned"]
 
 [resource]
 script = ExtResource("1_data")
 spell_name = "Bask"
+attuned = ExtResource("2_attuned")
 sand_cost = 40.0
 heal_percent = 0.05

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://Player/weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/weapons.png" id="2_sheet"]
+
+[resource]
+script = ExtResource("1_data")
+weapon_name = "Shepherd's Scythe"
+description = "The combo strike makes weapons reap more sand and ephemera for a while."
+texture = ExtResource("2_sheet")
+sheet_row = 3

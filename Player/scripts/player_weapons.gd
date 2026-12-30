@@ -30,6 +30,7 @@ var swing_slot : Slot = Slot.SAND
 #region / on-ready variables
 @onready var attack_area: AttackArea = $"../AttackArea"
 @onready var attack_sprite: Sprite2D = %AttackSprite2D
+@onready var player_sprite: Sprite2D = $"../Sprite2D"
 @onready var kairomancy: Kairomancy = %Kairomancy
 #endregion
 
@@ -39,10 +40,17 @@ func _ready() -> void:
 	if(get_tree().get_first_node_in_group("Player") == get_parent()):
 		Messages.player_weapon_swapped.emit(current_slot)
 
+	update_player_look()
+
 
 func swap() -> void:
 	current_slot = Slot.EPHEMERA if current_slot == Slot.SAND else Slot.SAND
 	Messages.player_weapon_swapped.emit(current_slot)
+	update_player_look()
+
+
+func update_player_look() -> void:
+	player_sprite.material = get_weapon(current_slot).player_material
 
 
 func get_weapon(slot : Slot) -> WeaponData:
@@ -61,6 +69,12 @@ func start_swing() -> WeaponData:
 
 	attack_sprite.texture = weapon.texture
 	attack_sprite.hframes = weapon.hframes
+	attack_sprite.show_behind_parent = weapon.behind_player
+
+	# Only use this weapon's row of the sheet
+	var row_size : Vector2 = weapon.texture.get_size() / Vector2(1, weapon.sheet_rows)
+	attack_sprite.region_enabled = true
+	attack_sprite.region_rect = Rect2(Vector2(0, row_size.y * weapon.sheet_row), row_size)
 	attack_sprite.modulate = sand_color if swing_slot == Slot.SAND else ephemera_color
 
 	return weapon

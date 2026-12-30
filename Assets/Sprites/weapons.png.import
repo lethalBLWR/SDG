@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dibpo7ccpuelh"
-path="res://.godot/imported/hero_sword_attack.png-3d736b28fabd5744c791ea632edf5018.ctex"
+uid="uid://d02w6qr8by1fd"
+path="res://.godot/imported/weapons.png-596172bca1e78796ffb81b6be5b3feb5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/hero_sword_attack.png"
-dest_files=["res://.godot/imported/hero_sword_attack.png-3d736b28fabd5744c791ea632edf5018.ctex"]
+source_file="res://Assets/Sprites/weapons.png"
+dest_files=["res://.godot/imported/weapons.png-596172bca1e78796ffb81b6be5b3feb5.ctex"]
 
 [params]
 

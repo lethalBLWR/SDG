@@ -28,3 +28,10 @@ signal player_ephemera_changed(ephemera : float, max_ephemera : float, locked : 
 
 @warning_ignore("unused_signal")
 signal player_weapon_swapped(slot : PlayerWeapons.Slot)
+
+# The spell the heal button will cast
+@warning_ignore("unused_signal")
+signal player_spell_swapped(spell : SpellData)
+
+@warning_ignore("unused_signal")
+signal player_debuff_changed(type : PlayerDebuffs.Type, is_active : bool)

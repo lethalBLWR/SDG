@@ -13,6 +13,9 @@ const UNUSED_COLOR : Color = Color(1, 1, 1, 0.45)
 
 # Border around a bar while a spell is using it
 const LOCKED_BORDER : Color = Color.WHITE
+# How long the crimson thorns take to grow over the bar, and to pull back again
+const THORNS_TIME : float = 0.35
+
 const NORMAL_BORDER : Color = Color("#2A2430")
 #endregion
 
@@ -21,6 +24,7 @@ const NORMAL_BORDER : Color = Color("#2A2430")
 var game_over_tween : Tween
 var sand_tween : Tween
 var ephemera_tween : Tween
+var thorns_tween : Tween
 #endregion
 
 
@@ -28,10 +32,15 @@ var ephemera_tween : Tween
 @onready var hp_margins: MarginContainer = %HpMargins
 @onready var hp_bar: TextureProgressBar = %HpBar
 
-@onready var sand_row: HBoxContainer = %SandRow
+@onready var sand_label: Label = %SandLabel
 @onready var sand_bar: ProgressBar = %SandBar
-@onready var ephemera_row: HBoxContainer = %EphemeraRow
+@onready var sand_spell: Label = %SandSpell
+# Cuts off the thorns at its right edge, so changing its width makes them grow
+@onready var thorns_clip: Control = %ThornsClip
+@onready var thorns: TextureRect = %Thorns
+@onready var ephemera_label: Label = %EphemeraLabel
 @onready var ephemera_bar: ProgressBar = %EphemeraBar
+@onready var ephemera_spell: Label = %EphemeraSpell
 
 @onready var game_over: Control = %GameOver
 @onready var load_button: Button = %LoadButton
@@ -46,7 +55,10 @@ func _ready() -> void:
 	Messages.player_sand_changed.connect(update_sand_bar)
 	Messages.player_ephemera_changed.connect(update_ephemera_bar)
 	Messages.player_weapon_swapped.connect(update_weapon)
+	Messages.player_spell_swapped.connect(update_spell)
+	Messages.player_debuff_changed.connect(update_debuff)
 
+	thorns_clip.size.x = 0
 	game_over.visible = false
 	load_button.pressed.connect(_on_load_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
@@ -104,8 +116,31 @@ func set_bar_locked(bar : ProgressBar, locked : bool) -> void:
 # The bar that the weapon in hand fills is bright, the other one is dimmed
 func update_weapon(slot : PlayerWeapons.Slot) -> void:
 	var uses_sand : bool = slot == PlayerWeapons.Slot.SAND
-	sand_row.modulate = Color.WHITE if uses_sand else UNUSED_COLOR
-	ephemera_row.modulate = UNUSED_COLOR if uses_sand else Color.WHITE
+	var sand_color : Color = Color.WHITE if uses_sand else UNUSED_COLOR
+	var ephemera_color : Color = UNUSED_COLOR if uses_sand else Color.WHITE
+
+	sand_label.modulate = sand_color
+	sand_bar.modulate = sand_color
+	ephemera_label.modulate = ephemera_color
+	ephemera_bar.modulate = ephemera_color
+
+
+# The name of the selected spell, next to the bar that pays for it
+func update_spell(spell : SpellData) -> void:
+	sand_spell.text = spell.spell_name if spell.sand_cost > 0 else ""
+	ephemera_spell.text = spell.spell_name if spell.ephemera_cost > 0 else ""
+
+
+func update_debuff(type : PlayerDebuffs.Type, is_active : bool) -> void:
+	if(type != PlayerDebuffs.Type.CRIMSON):
+		return
+
+	if(thorns_tween):
+		thorns_tween.kill()
+
+	var width : float = thorns.size.x if is_active else 0.0
+	thorns_tween = create_tween()
+	thorns_tween.tween_property(thorns_clip, "size:x", width, THORNS_TIME)
 
 
 func show_game_over() -> void:

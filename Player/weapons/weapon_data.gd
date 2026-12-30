@@ -20,7 +20,17 @@ class_name WeaponData extends Resource
 @export var hitbox_offset : Vector2 = Vector2(61.125, -58.125)
 
 @export_group("Look")
-# The swing animation goes through the frames of this sprite sheet
+# The swing animation goes through one row of this sprite sheet, from left to right
 @export var texture : Texture2D
 @export var hframes : int = 9
+
+# How many rows the sheet has, and which one is this weapon. The first row is 0
+@export var sheet_rows : int = 6
+@export var sheet_row : int = 0
+
+# Draws the swing behind the player, like a cape on their back
+@export var behind_player : bool = false
+
+# Goes on the player's sprite while this weapon is in hand, like the glass armor
+@export var player_material : ShaderMaterial
 #endregion

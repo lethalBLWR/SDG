@@ -19,6 +19,10 @@ signal hit_landed(damage_area : DamageArea)
 @export_group("Paralysis")
 @export_range(0, 10) var paralysis_stacks : int = 0
 
+# Stops the player from healing for a while (see player_debuffs.gd)
+@export_group("Debuffs")
+@export var crimson : bool = false
+
 @export_group("Hitbox")
 @export var hitbox_size : Vector2 = Vector2(127.75, 42.25) :
 	set(value):

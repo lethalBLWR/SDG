@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://brlouwgel7ygj" path="res://Assets/Sprites/health_bar_frame.png" id="1_kuyqn"]
 [ext_resource type="Script" uid="uid://dxpkjv658qxao" path="res://General/GlobalScripts/player_hud/player_hud.gd" id="1_ujrf5"]
 [ext_resource type="Resource" uid="uid://duygclavuhavb" path="res://General/GlobalScripts/HitParticleSettings/hit_wood_large.tres" id="3_ef7ai"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/crimson_thorns.png" id="4_thorns"]
 
 [sub_resource type="Gradient" id="Gradient_ujrf5"]
 offsets = PackedFloat32Array(0)
@@ -169,7 +170,8 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Label" type="Label" parent="Control/ResourceBars/SandRow"]
+[node name="SandLabel" type="Label" parent="Control/ResourceBars/SandRow"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(112, 0)
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -189,13 +191,21 @@ max_value = 60.0
 step = 0.01
 show_percentage = false
 
+[node name="SandSpell" type="Label" parent="Control/ResourceBars/SandRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+
 [node name="EphemeraRow" type="HBoxContainer" parent="Control/ResourceBars"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Label" type="Label" parent="Control/ResourceBars/EphemeraRow"]
+[node name="EphemeraLabel" type="Label" parent="Control/ResourceBars/EphemeraRow"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(112, 0)
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -214,6 +224,32 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_eph_fill")
 max_value = 60.0
 step = 0.01
 show_percentage = false
+
+[node name="EphemeraSpell" type="Label" parent="Control/ResourceBars/EphemeraRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+
+[node name="ThornsClip" type="Control" parent="Control"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 158.0
+offset_top = 100.0
+offset_right = 364.0
+offset_bottom = 138.0
+mouse_filter = 2
+
+[node name="Thorns" type="TextureRect" parent="Control/ThornsClip"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 206.0
+offset_bottom = 38.0
+mouse_filter = 2
+texture = ExtResource("4_thorns")
 
 [node name="GameOver" type="Control" parent="." unique_id=1675102928]
 unique_name_in_owner = true

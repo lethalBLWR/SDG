@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://s3n4bmoyig6y" path="res://Player/states/ground.gd" id="7_rgyib"]
 [ext_resource type="Script" uid="uid://dt1s5eh4n7thr" path="res://Player/states/attack.gd" id="8_yllr7"]
 [ext_resource type="Script" uid="uid://bylfy2x7753nr" path="res://Player/scripts/input_hints.gd" id="9_8t03j"]
-[ext_resource type="Texture2D" uid="uid://dibpo7ccpuelh" path="res://Assets/Sprites/hero_sword_attack.png" id="9_ebec5"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/weapons.png" id="9_ebec5"]
 [ext_resource type="Texture2D" uid="uid://dmcmidtbkgjv8" path="res://Assets/icons/input_icons_tutorial.png" id="9_hg6s5"]
 [ext_resource type="Script" uid="uid://c2bq550gdqiwd" path="res://Player/states/take_damage.gd" id="9_wodsf"]
 [ext_resource type="Script" uid="uid://cfeabu5rvxdmo" path="res://Player/states/death.gd" id="10_tqiix"]
@@ -31,6 +31,7 @@
 [ext_resource type="Resource" path="res://Player/weapons/idols_brand.tres" id="25_idols"]
 [ext_resource type="Resource" path="res://Player/spells/bask.tres" id="26_bask"]
 [ext_resource type="Resource" path="res://Player/spells/radiate.tres" id="27_radiate"]
+[ext_resource type="Script" path="res://Player/scripts/player_debuffs.gd" id="28_debuffs"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -294,6 +295,8 @@ position = Vector2(38.627254, 4.544393)
 scale = Vector2(4.26, 4.26)
 texture = ExtResource("9_ebec5")
 hframes = 9
+region_enabled = true
+region_rect = Rect2(0, 0, 1296, 144)
 
 [node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1475996237]
 unique_name_in_owner = true
@@ -417,6 +420,10 @@ unique_name_in_owner = true
 script = ExtResource("23_kairomancy")
 bask = ExtResource("26_bask")
 radiate = ExtResource("27_radiate")
+
+[node name="PlayerDebuffs" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("28_debuffs")
 
 [node name="PlayerWeapons" type="Node" parent="."]
 unique_name_in_owner = true

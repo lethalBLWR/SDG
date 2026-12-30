@@ -54,7 +54,9 @@ func _on_player_exited(node : Node2D) -> void:
 	pass
 
 
-func _on_player_interacted(_player : Player) -> void:
+func _on_player_interacted(player : Player) -> void:
+	# First, because crimson would stop the healing
+	player.debuffs.remove_all()
 	Messages.player_healed.emit(999)
 
 	save_audio.play(SAVE_SOUND_START)

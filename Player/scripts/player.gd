@@ -118,6 +118,7 @@ var previous_state : PlayerState :
 @onready var attack_area: AttackArea = $AttackArea
 @onready var weapons: PlayerWeapons = %PlayerWeapons
 @onready var kairomancy: Kairomancy = %Kairomancy
+@onready var debuffs: PlayerDebuffs = %PlayerDebuffs
 @onready var damage_area: DamageArea = %DamageArea
 @onready var da_stand: CollisionShape2D = %DAStand
 
@@ -234,10 +235,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		weapons.swap()
 
 	# Spells don't change the state, so the player can keep moving and attacking
-	if(event.is_action_pressed("heal")):
-		kairomancy.cast(kairomancy.bask)
-	elif(event.is_action_pressed("radiate")):
-		kairomancy.cast(kairomancy.radiate)
+	if(event.is_action_pressed("swap_spell")):
+		kairomancy.swap_spell()
+	elif(event.is_action_pressed("heal")):
+		kairomancy.press_cast()
 
 	# Remember which way was pressed last (used by face_attack_direction)
 	if(event.is_action_pressed("left")):
@@ -246,7 +247,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		last_pressed_x = 1.0
 
 	# Debug code:
-	# - and = change the hp by 3, or by 10 while holding Shift
+	# - and = change the hp by 3, or by 10 while holding Shift. 0 gives the crimson debuff
 	if(OS.is_debug_build() && event is InputEventKey && event.pressed):
 		var amount : float = 10.0 if event.shift_pressed else 3.0
 
@@ -254,6 +255,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			hp -= amount
 		elif(event.keycode == KEY_EQUAL):
 			hp += amount
+		elif(event.keycode == KEY_0 && !event.is_echo()):
+			debuffs.add(PlayerDebuffs.Type.CRIMSON)
 
 	change_state( current_state.handle_input( event ))
 
@@ -316,6 +319,7 @@ func check_death() -> void:
 func revive() -> void:
 	burn.stop()
 	kairomancy.stop_spells()
+	debuffs.remove_all()
 
 	if(current_state is PlayerStateDeath):
 		velocity = Vector2.ZERO
@@ -445,8 +449,8 @@ func _on_debug_timer_timeout() -> void:
 
 
 func _on_player_healed(heal_amount : float) -> void:
-	hp += heal_amount
-	pass
+	if(debuffs.can_heal()):
+		hp += heal_amount
 
 
 func _on_damage_taken(incoming_attack : AttackArea) -> void:
@@ -457,6 +461,9 @@ func _on_damage_taken(incoming_attack : AttackArea) -> void:
 
 	if(incoming_attack.burn_hits > 0):
 		burn.start(incoming_attack.burn_damage, incoming_attack.burn_hits)
+
+	if(incoming_attack.crimson):
+		debuffs.add(PlayerDebuffs.Type.CRIMSON)
 
 
 # Gives the jumps and dash back when the player lands without leaving their state, like in
