@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="HitParticleSettings" format=3 uid="uid://duygclavuhavb"]
 
 [ext_resource type="Script" uid="uid://bqjvj2pqeo7n2" path="res://General/GlobalScripts/VisualEffects/hit_particle_settings.gd" id="1_qt178"]
-[ext_resource type="Texture2D" uid="uid://d0b6p6oudx27w" path="res://Assets/Sprites/props_destructible.png" id="2_7qs0p"]
+[ext_resource type="Texture2D" uid="uid://d0b6p6oudx27w" path="res://Assets/Sprites/Props/props_destructible.png" id="2_7qs0p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xs11u"]
 atlas = ExtResource("2_7qs0p")

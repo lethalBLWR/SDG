@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0585spiwlp3l"]
 
-[ext_resource type="Texture2D" uid="uid://c38d7o37lih5e" path="res://Assets/Sprites/dust_effects.png" id="1_yayja"]
+[ext_resource type="Texture2D" uid="uid://c38d7o37lih5e" path="res://Assets/Sprites/Effects/dust_effects.png" id="1_yayja"]
 [ext_resource type="Script" uid="uid://ck18dyr863jrk" path="res://General/GlobalScripts/VisualEffects/dust_effect.gd" id="2_hp62t"]
 
 [sub_resource type="Animation" id="Animation_d8nsd"]

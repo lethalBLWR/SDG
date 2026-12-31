@@ -1,15 +1,15 @@
 [gd_scene format=4 uid="uid://bvh8ucmmwcytd"]
 
-[ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="bounds"]
-[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://Assets/audio/music/music_auto_trigger.gd" id="music"]
+[ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/LevelSetup/level_bounds/level_bounds.gd" id="bounds"]
+[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://General/LevelSetup/MusicTrigger/music_auto_trigger.gd" id="music"]
 [ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://Player/player.tscn" id="player"]
-[ext_resource type="PackedScene" uid="uid://c1twgw7cfrorl" path="res://General/TutorialPrompt/tutorial_prompt.tscn" id="prompt"]
+[ext_resource type="PackedScene" uid="uid://c1twgw7cfrorl" path="res://General/LevelSetup/TutorialPrompt/tutorial_prompt.tscn" id="prompt"]
 [ext_resource type="AudioStream" uid="uid://bdr6lxiq776gf" path="res://Assets/audio/music/dungeon_01.ogg" id="song"]
 [ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="tiles"]
-[ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://Assets/Props/torch.tscn" id="torch"]
-[ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="trans"]
-[ext_resource type="PackedScene" uid="uid://dm3x8kq5wn2vt" path="res://General/CameraZone/camera_zone.tscn" id="zone"]
-[ext_resource type="PackedScene" uid="uid://b5cypsy16f7nm" path="res://General/RedCoin/red_coin.tscn" id="red_coin"]
+[ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://General/LevelObjects/Decorations/torch.tscn" id="torch"]
+[ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/LevelSetup/level_transition/level_transition.tscn" id="trans"]
+[ext_resource type="PackedScene" uid="uid://dm3x8kq5wn2vt" path="res://General/LevelSetup/CameraZone/camera_zone.tscn" id="zone"]
+[ext_resource type="PackedScene" uid="uid://b5cypsy16f7nm" path="res://General/LevelObjects/RedCoin/red_coin.tscn" id="red_coin"]
 
 [node name="WallJumpScene1" type="Node2D" unique_id=287262256]
 

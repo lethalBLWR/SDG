@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b5mxj5b2yccu6"]
 
-[ext_resource type="Texture2D" uid="uid://bl6wrlqxxabwa" path="res://Assets/Sprites/TempSavePointAssets/Ancinet_2.png" id="1_2bpkj"]
+[ext_resource type="Texture2D" uid="uid://bl6wrlqxxabwa" path="res://Assets/Sprites/Props/TempSavePointAssets/Ancinet_2.png" id="1_2bpkj"]
 [ext_resource type="Script" uid="uid://cctokuu5t05ua" path="res://SavePoint/save_point.gd" id="1_uo8vs"]
 [ext_resource type="FontFile" uid="uid://c1xhovovrxx4k" path="res://Assets/fonts/alagard.ttf" id="2_qilv1"]
-[ext_resource type="AudioStream" uid="uid://dl3vdner2i88b" path="res://Assets/audio/ui_audio/ability_acquire.wav" id="5_u6je2"]
+[ext_resource type="AudioStream" uid="uid://dl3vdner2i88b" path="res://Assets/audio/world/ability_acquire.wav" id="5_u6je2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6tg4l"]
 radius = 14.666667

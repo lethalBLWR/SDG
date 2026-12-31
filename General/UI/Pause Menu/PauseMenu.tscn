@@ -1,0 +1,499 @@
+[gd_scene format=3 uid="uid://dredloeh6to4q"]
+
+[ext_resource type="Script" uid="uid://bn28u1uj2dtmu" path="res://General/UI/Pause Menu/Scripts/pause_menu.gd" id="1_20opc"]
+[ext_resource type="PackedScene" uid="uid://b6jgabj6d04fe" path="res://General/UI/Pause Menu/map_node.tscn" id="2_2x7yg"]
+[ext_resource type="Texture2D" uid="uid://j3y8q5dinwh8" path="res://Assets/Sprites/Props/abilities_v2.png" id="3_860ng"]
+[ext_resource type="Script" uid="uid://c675kdci6jfs4" path="res://General/UI/Pause Menu/Scripts/abilities_list.gd" id="3_r8uss"]
+[ext_resource type="SpriteFrames" uid="uid://b0rr81adywm3u" path="res://General/LevelObjects/RedCoin/red_coin_frames.tres" id="4_coin"]
+
+[sub_resource type="FontVariation" id="FontVariation_y7xip"]
+spacing_glyph = 1
+
+[sub_resource type="Gradient" id="Gradient_2x7yg"]
+offsets = PackedFloat32Array(0, 0.51724136, 0.6689655, 0.9908046)
+colors = PackedColorArray(1, 1, 1, 1, 0.904918, 0.9572131, 1, 1, 0, 0.5500002, 1, 1, 0, 0.2874999, 0.75, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hqv0x"]
+gradient = SubResource("Gradient_2x7yg")
+width = 6
+height = 6
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5071225, 0.5071225)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="Animation" id="Animation_860ng"]
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.0064258403, 0.22388843, 0.9497232, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_r8uss"]
+resource_name = "default"
+length = 0.7
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.053818457, 0.1911894, 1.0218784, 0.7254902)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qi36s"]
+_data = {
+&"RESET": SubResource("Animation_860ng"),
+&"default": SubResource("Animation_r8uss")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8uss"]
+atlas = ExtResource("3_860ng")
+region = Rect2(64, 97, 28, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qi36s"]
+atlas = ExtResource("3_860ng")
+region = Rect2(4, 5, 21, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpa6i"]
+atlas = ExtResource("3_860ng")
+region = Rect2(99, 68, 21, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dof8b"]
+atlas = ExtResource("3_860ng")
+region = Rect2(101, 39, 21, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_weaponswap"]
+atlas = ExtResource("3_860ng")
+region = Rect2(2, 162, 28, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_radiate"]
+atlas = ExtResource("3_860ng")
+region = Rect2(2, 194, 28, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attuned"]
+atlas = ExtResource("3_860ng")
+region = Rect2(34, 194, 28, 28)
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=627600530]
+process_mode = 3
+script = ExtResource("1_20opc")
+
+[node name="Control" type="Control" parent="." unique_id=957721200]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1614700578]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1234731, 0.123473026, 0.123473085, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Control" unique_id=1840011736]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 123.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 1)
+
+[node name="PauseLabel" type="Label" parent="Control/ColorRect2" unique_id=1086979060]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -18.499996
+offset_right = -224.0
+offset_bottom = -3.4462395
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(5, 5)
+theme_override_colors/font_color = Color(0.46554747, 0, 0.08672326, 1)
+theme_override_fonts/font = SubResource("FontVariation_y7xip")
+text = "Paused"
+
+[node name="CoinIcon" type="AnimatedSprite2D" parent="Control/ColorRect2"]
+position = Vector2(66, 62)
+scale = Vector2(1.5, 1.5)
+sprite_frames = ExtResource("4_coin")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="CoinsLabel" type="Label" parent="Control/ColorRect2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 120.0
+offset_top = 34.0
+offset_right = 300.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 48
+text = "0/0"
+vertical_alignment = 1
+
+[node name="CoinsLeftLabel" type="Label" parent="Control/ColorRect2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 310.0
+offset_top = 34.0
+offset_right = 560.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(1, 0.45, 0.4, 1)
+theme_override_font_sizes/font_size = 48
+text = "0 left"
+vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="Control/ColorRect2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 590.0
+offset_top = 34.0
+offset_right = 1060.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 48
+text = "Time  00:00.00"
+vertical_alignment = 1
+
+[node name="BestTimeLabel" type="Label" parent="Control/ColorRect2"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1080.0
+offset_top = 34.0
+offset_right = 1610.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(1, 0.8235, 0.4784, 1)
+theme_override_font_sizes/font_size = 48
+text = "Fastest  00:00.00"
+vertical_alignment = 1
+
+[node name="PauseScreen" type="Control" parent="Control" unique_id=581621582]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 12.0
+offset_right = 2.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AbilityLabel" type="Label" parent="Control/PauseScreen" unique_id=1436026338]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 13.0
+offset_top = 130.0
+offset_right = 67.0
+offset_bottom = 145.0
+scale = Vector2(4, 4)
+text = "Abilities"
+
+[node name="MapLabel" type="Label" parent="Control/PauseScreen" unique_id=318094988]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 387.0
+offset_top = 130.0
+offset_right = 427.0
+offset_bottom = 145.0
+scale = Vector2(4, 4)
+text = "Map"
+
+[node name="Map" type="Control" parent="Control/PauseScreen" unique_id=978043252]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 192.0
+offset_top = 65.0
+offset_right = 767.5
+offset_bottom = 566.5
+scale = Vector2(2, 2)
+
+[node name="Level1Node" parent="Control/PauseScreen/Map" unique_id=783594806 instance=ExtResource("2_2x7yg")]
+modulate = Color(0.45030004, 0.57, 0.22799999, 1)
+layout_mode = 0
+offset_left = -41.0
+offset_top = 246.5
+offset_right = 170.0
+offset_bottom = 312.5
+linked_scene = "uid://llia643ud580"
+entrances_right = Array[float]([61.0])
+entrances_left = Array[float]([61.0])
+indicator_offset = Vector2(-409, -1055)
+
+[node name="Level2Node" parent="Control/PauseScreen/Map" unique_id=1294538144 instance=ExtResource("2_2x7yg")]
+modulate = Color(0.2976, 0.42655998, 0.62, 1)
+layout_mode = 0
+offset_left = 170.0
+offset_top = 274.5
+offset_right = 524.0
+offset_bottom = 318.5
+linked_scene = "uid://c0mn2iv6qw8jh"
+entrances_right = Array[float]([20.5])
+entrances_left = Array[float]([33.0])
+indicator_offset = Vector2(-96, -472)
+
+[node name="Level3Node" parent="Control/PauseScreen/Map" unique_id=46085439 instance=ExtResource("2_2x7yg")]
+modulate = Color(0.4627451, 0.54901963, 0.50980395, 1)
+layout_mode = 0
+offset_left = 524.0
+offset_top = 260.0
+offset_right = 807.0
+offset_bottom = 300.0
+linked_scene = "uid://b3x03ibo40dja"
+entrances_right = Array[float]([24.5])
+entrances_left = Array[float]([35.0])
+indicator_offset = Vector2(-64, -595)
+
+[node name="NoMapLabel" type="Label" parent="Control/PauseScreen" unique_id=318094989]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 387.0
+offset_top = 210.0
+offset_right = 587.0
+offset_bottom = 233.0
+scale = Vector2(3, 3)
+text = "No map here"
+
+[node name="PlayerIndicator" type="Control" parent="Control/PauseScreen/Map" unique_id=147817703]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = -256.0
+offset_top = 543.0
+offset_right = -256.0
+offset_bottom = 543.0
+scale = Vector2(3, 3)
+
+[node name="TextureRect" type="TextureRect" parent="Control/PauseScreen/Map/PlayerIndicator" unique_id=769695435]
+layout_mode = 1
+anchors_preset = -1
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+offset_transform_enabled = true
+texture = SubResource("GradientTexture2D_hqv0x")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/PauseScreen/Map/PlayerIndicator/TextureRect" unique_id=722261611]
+libraries/ = SubResource("AnimationLibrary_qi36s")
+autoplay = &"default"
+
+[node name="SystemMenuButton" type="Button" parent="Control/PauseScreen" unique_id=439334546]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1481.0
+offset_top = 953.0
+offset_right = 1573.9637
+offset_bottom = 976.0
+scale = Vector2(4, 4)
+text = "System"
+
+[node name="TestToolsButton" type="Button" parent="Control/PauseScreen" unique_id=1873350412]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 860.0
+offset_top = 953.0
+offset_right = 985.0
+offset_bottom = 976.0
+scale = Vector2(4, 4)
+text = "Test Tools: On"
+
+[node name="AbilitiesList" type="VBoxContainer" parent="Control/PauseScreen" unique_id=1167008632]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 13.0
+offset_top = 208.0
+offset_right = 247.0
+offset_bottom = 892.0
+theme_override_constants/separation = 16
+script = ExtResource("3_r8uss")
+
+[node name="Rewind" type="TextureRect" parent="Control/PauseScreen/AbilitiesList" unique_id=2022233911]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_r8uss")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Dash" type="TextureRect" parent="Control/PauseScreen/AbilitiesList" unique_id=57229977]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_qi36s")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WallJump" type="TextureRect" parent="Control/PauseScreen/AbilitiesList" unique_id=862638171]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_qpa6i")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DoubleJump" type="TextureRect" parent="Control/PauseScreen/AbilitiesList" unique_id=472300102]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_dof8b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WeaponSwap" type="TextureRect" parent="Control/PauseScreen/AbilitiesList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_weaponswap")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Radiate" type="TextureRect" parent="Control/PauseScreen/AbilitiesList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_radiate")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Attuned" type="TextureRect" parent="Control/PauseScreen/AbilitiesList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_attuned")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="System" type="Control" parent="Control" unique_id=2110362388]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 123.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MapAndTitleVContainer" type="VBoxContainer" parent="Control/System" unique_id=1548207410]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 518.0
+offset_top = 199.0
+offset_right = 750.0
+offset_bottom = 1019.0
+scale = Vector2(4, 4)
+theme_override_constants/separation = 12
+
+[node name="MapAndTitleHContainer" type="HBoxContainer" parent="Control/System/MapAndTitleVContainer" unique_id=1218635917]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BackToMapButton" type="Button" parent="Control/System/MapAndTitleVContainer/MapAndTitleHContainer" unique_id=1701290579]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back To Map"
+
+[node name="BackToTitleButton" type="Button" parent="Control/System/MapAndTitleVContainer/MapAndTitleHContainer" unique_id=1417285250]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back To Title"
+
+[node name="AudioLabel" type="Label" parent="Control/System/MapAndTitleVContainer" unique_id=58845736]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Audio Levels"
+
+[node name="MusicVContainer" type="HBoxContainer" parent="Control/System/MapAndTitleVContainer" unique_id=2018644386]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MusicLabel" type="Label" parent="Control/System/MapAndTitleVContainer/MusicVContainer" unique_id=1113717555]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="Control/System/MapAndTitleVContainer/MusicVContainer" unique_id=433170724]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="SFXVContainer" type="HBoxContainer" parent="Control/System/MapAndTitleVContainer" unique_id=1407451349]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SFXLabel" type="Label" parent="Control/System/MapAndTitleVContainer/SFXVContainer" unique_id=342811104]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="Control/System/MapAndTitleVContainer/SFXVContainer" unique_id=1093594699]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="UIVContainer" type="HBoxContainer" parent="Control/System/MapAndTitleVContainer" unique_id=1748389348]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="UILabel" type="Label" parent="Control/System/MapAndTitleVContainer/UIVContainer" unique_id=340560660]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "UI
+"
+
+[node name="UISlider" type="HSlider" parent="Control/System/MapAndTitleVContainer/UIVContainer" unique_id=1460114095]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.5

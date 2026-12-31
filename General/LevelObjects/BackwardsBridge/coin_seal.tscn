@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b5cxbppn37hcn"]
+
+[ext_resource type="Script" uid="uid://cx3hwldohd5qx" path="res://General/LevelObjects/BackwardsBridge/coin_seal.gd" id="1_seal"]
+[ext_resource type="SpriteFrames" uid="uid://b0rr81adywm3u" path="res://General/LevelObjects/RedCoin/red_coin_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_seal"]
+size = Vector2(150, 120)
+
+[node name="CoinSeal" type="Area2D"]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("1_seal")
+
+[node name="Coin" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"spin"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -80)
+shape = SubResource("RectangleShape2D_seal")
+
+[node name="AmountLabel" type="Label" parent="."]
+offset_left = -80.0
+offset_top = -202.0
+offset_right = 80.0
+offset_bottom = -170.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "0/24"
+horizontal_alignment = 1

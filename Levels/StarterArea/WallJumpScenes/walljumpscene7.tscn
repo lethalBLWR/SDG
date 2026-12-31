@@ -1,14 +1,14 @@
 [gd_scene format=4 uid="uid://bhs3hdba6smis"]
 
-[ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/level_bounds/level_bounds.gd" id="bounds"]
-[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://Assets/audio/music/music_auto_trigger.gd" id="music"]
-[ext_resource type="PackedScene" uid="uid://rh71155v4no" path="res://General/AbilityPickup/ability_pickup.tscn" id="pickup"]
+[ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/LevelSetup/level_bounds/level_bounds.gd" id="bounds"]
+[ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://General/LevelSetup/MusicTrigger/music_auto_trigger.gd" id="music"]
+[ext_resource type="PackedScene" uid="uid://rh71155v4no" path="res://General/LevelObjects/AbilityPickup/ability_pickup.tscn" id="pickup"]
 [ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://Player/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://b5mxj5b2yccu6" path="res://SavePoint/save_point.tscn" id="save"]
 [ext_resource type="AudioStream" uid="uid://bdr6lxiq776gf" path="res://Assets/audio/music/dungeon_01.ogg" id="song"]
 [ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="tiles"]
-[ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://Assets/Props/torch.tscn" id="torch"]
-[ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="trans"]
+[ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://General/LevelObjects/Decorations/torch.tscn" id="torch"]
+[ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/LevelSetup/level_transition/level_transition.tscn" id="trans"]
 
 [node name="WallJumpScene7" type="Node2D" unique_id=442810358]
 

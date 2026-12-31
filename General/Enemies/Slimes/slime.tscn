@@ -1,0 +1,147 @@
+[gd_scene format=4 uid="uid://c4oubcb2qsy3r"]
+
+[ext_resource type="Script" uid="uid://drw7yg34cwdri" path="res://General/Enemies/Slimes/slime.gd" id="1_q0rla"]
+[ext_resource type="Texture2D" uid="uid://bsi76nh6gltcl" path="res://General/Enemies/Slimes/slime.png" id="2_e05qk"]
+[ext_resource type="Script" uid="uid://bixyq0yn2vc4j" path="res://General/Combat/HazardArea/hazard_area.gd" id="3_a1o1a"]
+[ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/Combat/DamageArea/damage_area.gd" id="4_puecu"]
+[ext_resource type="Script" uid="uid://dism1guti6fqx" path="res://General/Enemies/Scripts/Sensors/edge_detector.gd" id="6_a1o1a"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6iveu"]
+radius = 8.99966
+height = 32.01618
+
+[sub_resource type="Animation" id="Animation_a1o1a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_puecu"]
+resource_name = "death"
+length = 0.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11, 17]
+}
+
+[sub_resource type="Animation" id="Animation_fjvq8"]
+resource_name = "stun"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15, 16]
+}
+
+[sub_resource type="Animation" id="Animation_6iveu"]
+resource_name = "walk"
+length = 0.6
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3nrsr"]
+_data = {
+&"RESET": SubResource("Animation_a1o1a"),
+&"death": SubResource("Animation_puecu"),
+&"stun": SubResource("Animation_fjvq8"),
+&"walk": SubResource("Animation_6iveu")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y4fh3"]
+size = Vector2(23, 16)
+
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_a1o1a"]
+data = PackedByteArray("cW9hZgAAKsoBAKxEFAAIGAAAAAAAAAAAAAAAAOAAQACxPqGCCA0558gDDTAJAcsu67xxpogkFWfN9VUymCUwnNuoLSaaaYDB9MAlfdBhtNP0SCQmmQDqUa2+bTSYNjSf9eS2cMVMJlPwmUQSDqxnELGLQcbCYLCN8ANdI0VskkF80SiRGDvLruIOZEEEAAIBYisJ0I+NfdXgwDwDTXSw04wPWbACPmPQ8AsZk05koYCtpgxnRGC0nbSLDSPgAfkH4dQU8p0sosGhn01mxVmHRPKLBCJDAMLF9AYsdIwpVQbDkUhmGxCnUKEfTkZdUMtV8IgsEIg9EQLR5RKD13+LXZwGpfLkEZfTqARh0NIRps3AAiimywUAjtYfFNZeaaNVxNs5opBNdNHHihEgE101AqMWCCDTDXWEoQ5hsNQQisWJdBqKz59BmpbdnjkEZbNX1dZIIIkMcEDHjBIB0w2WnsKIRXDLbYIOthhcsV0sggijHizzRXWyQaKaKaOLPFFNpskkEAgpoo6iGgRww3SyScBBBBAIIKMIhwJABEMc9M1nzwywCQAQCJIAJAIKaOAIWaYRQoAAgghSQQQQ0w0xV3HLTDLLBLBBMdFMEEEAEgIjG3inHgKHhkIJMaaaecYecYggAIAAgIgvDnlrLKmnGRuM4ZZCHF3XQElMNNMNVVdxRw0zQywSSSH1nRjjjSQEQohoApxp6x6CnninAiggCDOMaaaZBJBDkEggggkEEMdd533XTSSQSJIBBBAIKaKOYp5RYoQggAk0CSQw1V9555DTBHJBLJLBYMkAgggAoo6TimgggCiCATaIILDVVnn3kNMEMcEMkslySQQQQCCinpOIKCCAKIIINghgkMWfdfeQ00wxwQywyVVZBJAKaMceo4gooAAAgEE9m2QS0xZV54BDTBFHJDLZS91sEggpxxyCiDhGikigADuMKaYILBDVkEgMAEkEM9FhzXSyySQQQZBBBAIIAIOAX6ZYQQIoggEymQQw1U1VZ3BDBDHXLDNLR81sMlMAEACSAQQCQCACjl4OmWEEKCaIJppgsMMWeeeQSASQQQxwA1vNdNDDDABIIBAIxw66656CACQCAngmgEm2EECKKaIJIAsEsNVVfedwSAwAwQx1w1XPPNFJLBBDOAEAEAAgAogyimiinGnrHoIKaIOKIKAASYIIIogpokggCSSSQww01TBDTVTVVnnncMcMMEskkkE7Uw0wU0U0UyhRQBAAAIKKJoopxp6xx75CmmiminGjHnOAIACBBABBYEEMcAMMEsE7Wy2SywSSQRbABAAKKACKExwowowxx5wXnHnnrnnnjkIAIAKIEOCYJZYYYYxQQQwTpllnjnnrnBescccacccaFxxopxxxopwXHGiiimgiChCaKKaCaCaKB7aaaZaYZYYFhlBFhBEkkgCQSQRiigghDLLDDDDHLTAU0UUQE0AUURTjQTRRTjRjFOONGNOOONMY404404404xlljllV3ln3JNMNNNVNVVVAwRxwQwwySyFPNNNFLFDDFddWVVWWWWMU04U4U4Y0YxhRRhThQRRRFBFFFBEBFFAQEUUUUAAEQBQBQAAACIQIFAAAAAIogIASgCgiAiiAihCaCKKKKKKMFxxwoooxxxwSjHHHDHHHmhMeuuuuuuseJoopxoxoxw5SAjmCiACiACEGMECEKCKCF4wwx5xxwywXGinHGnHGihKKaMaKcaCaEoopoIgooooPppphlllhhgOmWmWWUWWUBRJRKJCCHKIMMdMsssMMMAx0ywywwwxyFEFFFNFFFFMY0UUU40UU4xRTjjTjjTjlGNOWNOVXeXcgUw00w0w1VVBJDHADBJJDJU8000UUMsMT1VV5ZU004xTjhThjjjhRGFFGOFFFBFEUEUUUEUUUURQRAQAARRAQDDTTbTTbbbYQgCgAAgCEChAAACKICKKAEAIogIoooooQinCiiijHHBcKKMcKcMccFwxxx5xxwx4XHrnrrnrnnkIAIAICcGAII5YRYxQQQQIVplhjjnnnDBeccccccaMaFwpxoxopoJoSiiimiiiiiAGmmWWGGGGeCZYYYYQYYRQBBAkgkgEk5Ahyywyx00yyDLDDDHLTDLAU0UQUAUU0ExRRTRjTjjRTGONOONOONOMZY05Y1Y545yTTTBDTTDDVQMEM9lMMMMMhXTTSzQyywxXXnlVTTTljGNOOOFGNBFEY4UUUEUUEURRQRRRRRQRRFFFABFFFABEQEAUAAAEQEBIQKAKAAACIEIAoAAAIgIoSiiiiigmgihKKKKKCKcKKEooxoIooxowSijGjHCjHHBMceccececeIpoJoooxxw5CjDiCiAiAiCkECSEKEKKCF45w5wxwxowXGjGiiinGihKKKcaKKKKaEAoAoogIgoAHtppllllFlAWGUEUSUSQSBBJGKDCHLDAMMM9MsMdMtBTQBRRBQBRTFBNFFNBNFOMUU44044040xjTjljTllTlIENNMENMNVVQSQTSQQSSQS9NNFNLLLLDFcVdVNVWNWMU0U4U44U4URhThRhThQRRFFBFFFFBEBAQEUQEAAEQERRRQAAAAQIQALSbSababbYQiiiigAAiAhKKKKKAACKKEoooooooIooXCiijGgiiihMccccKKMccExxxwxxx5xwXnHnrnrnnnkIAIKIKGAIAIQYwRIQQpIwThhhnjnDnDBcMccKKKKccFoooopoJoJoSiAAAACiiAg8GWWGOmWGGBRYRRRQRJRAEkkEkYoIIIQEArEQUAAgYDP0M+Az4DPH7TvvECLIgLgwwxyyywwwwDHLDDDHLLDAU0U0E0U0UUxRRRTRTjRTjFONONONOWWUZZ5ZVV91510DBDFXJTDDDJV00s00MsssZx11VVU1U0xlRTjRThThRFGNBFBFFFFAUUUUEUUUUERARRQARAQAAFEBFFFFAAAAUQECEAAAAAhICICAKAKAAEIgIgIoooooQAiAiiiiiihKCaCKKKKKCFwpwooooxxwSijHHCjHHDBcceccececeIogoooooxw5ChgSAAAAAACMEEMCMKCCKE4wQwRwxwowSnHHGgimiihKKaCaAKKKIAaZZYYY5aYYFhhhFhFBFBASCSSSQQRggCCPLHLLDLDMNMsMsdMMssRRBRRRBRRRBFFFNFFONFNEU4040U0400xllllVVnnnnQEkEMcMEMEknSzTQzQyywxXFFFVVDVTTFNONOOONBFEUUY4UUUEUURQRRQTQQARAFFAABFFFFFEUAAEUUAAAEQ2222222222FAAAIAooAAAQiAiAgCgCgBACKICKKKKAEJoIoooooooSiginCiiighKKKKKMaCKMFxxwxxxwxwwXDHnHnnnnnjKKIMOGAKICIQIQIIQoIIIXFnhDBDCjDBKKKCKKKKaCD5aZZYYYYYYHlhhhjllhhgEEGEECEEECAQIJAIIBAAEIEYocIMMMMwywwz0ywxyyDLDDHLDLHLAU0UQUU0E04xRTRTRTRTRTFOWNWWVWVeVASQQQwTwQQyVNNLNLNDNDE8c0cVUUMMMU0wU0U0UUURQTQRRRQRRRFFBFFFBEBFAQEUUUUAEUURQAARAQAAARDbbbbbbbbbYUAAAECEAAAA2mmm2m2222EIAAAIoooooSigAiAiiiihKKKKKCKKKKEooxoIoooxwXHCijHCjHHBMceccMeceeQgAggogowIgmhDDChCgighGOOMGcEEcCEwoxwooooJoQmgmiiiiAAAWmWGWWGGemAYZQYYQRQQQBAkkkgkEEEQSgQgQRijywCHLLDHTDLDIMcssMMMcsMBTRRBRTQBRTFFNFNFFNFNMY00U005U5VUBBIBJBBJHBKUUs0UUssssRzzxxRTVRQxDDTDTRTTRRFNBNBFNBFBMUEUAEUUUUABRRRQARRQAAFFFFAABEIFAFNtttttttthCAAAACAKAKAaabZbababYQiAiiigAAiBCAKAACICICEoooooooAIoSiiiiiigiihKKKKCKKKCKEowooxwxxwwiiCiimgijDkOJKIIAIAAIEZZYY4RQQQQQhAggggigihKCICKKICICD6aZZZZYYZYBhhhhBBghBACUCCSCSCCCABAAAAFBBGEIMcMMMMMcMAwzyyxyywwwDDDDPDDPDDMUQUQUU0U0UxRTRTRTTTjVGNVNNVVVedcwzy0wSSSQwxlPdNPFFNDLEUMNMMNENEEU0UQUUUUUURRRRQRAQARAFABEBABEBAAMttttttttthQACBQAARCBFAAAAAIgIAgUAAAAiAgCEBKKKKKKKAACEgIAoooAoAISAiiAiiiiihKKKKKCaCKKEooIgIoooIoSiigijHHCjBcMcMMecOeOMAYoggAAgAAbFBBDAhAgghCCCCKKCKKCEgIoooooogILppplpllllgWGUWGUUUEUBJRRJRJJJJIEkEkEkEEEIARgQhgghwgxDDDHLHLDLDAMMMMM8scMMQyxywxwwwwzFEFNFNEFEFMUU0000000wzBIJBDHIBJBH9V08U01s0sTRQzQwywSwQnfXnn1zzzwDDDDLDLDLLIMtMstNNNtNA0200222222EBAABAAAIEIEtppptppppg2m2m222222EIAAAIAoAAANptpppptpthCICAKAACKIEIoogIoooooSiiiiiigAiBCKKKACKKKKEoIooIowowwiihkmCAACABKCCKKKACKKB7babbaaaaYJlppplplllgkWkkkWkUkUCKKSKKKKKKIIoIoIoIoIYggggggghwhwCCHHHDHDDHAMccMcM8M8swxwzyzxzwzwDPPPPPXPXXUQQQ0wRVygAApABAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCAQCAQCAQAIBAIBAIBAAgEAgEAgEAgAQCACAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQCsRALKATgAAQABAAEAAfnu+fQHQh7IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
+format = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_puecu"]
+size = Vector2(23, 16)
+
+[node name="Slime" type="CharacterBody2D" unique_id=2021709528]
+scale = Vector2(2, 2)
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_q0rla")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1346818730]
+position = Vector2(-3.7252903e-09, 0)
+texture = ExtResource("2_e05qk")
+hframes = 6
+vframes = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2136336939]
+position = Vector2(0, 7.38)
+rotation = 1.5794907
+shape = SubResource("CapsuleShape2D_6iveu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=536200905]
+root_node = NodePath("../Sprite2D")
+libraries/ = SubResource("AnimationLibrary_3nrsr")
+
+[node name="HazardArea" type="Area2D" parent="." unique_id=782981170]
+visible = false
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("3_a1o1a")
+metadata/_custom_type_script = "uid://bixyq0yn2vc4j"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardArea" unique_id=1019448733]
+position = Vector2(-0.5, 7)
+shape = SubResource("RectangleShape2D_y4fh3")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1886524846]
+visible = false
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("4_puecu")
+audio = SubResource("AudioStreamWAV_a1o1a")
+gives_resources = true
+metadata/_custom_type_script = "uid://eoeuaqth3pva"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="DamageArea" unique_id=1847910496]
+position = Vector2(-0.5, 7)
+shape = SubResource("RectangleShape2D_puecu")
+
+[node name="EdgeDetector" type="RayCast2D" parent="." unique_id=1442055111]
+position = Vector2(10, 14)
+target_position = Vector2(0, 8.08)
+script = ExtResource("6_a1o1a")
+metadata/_custom_type_script = "uid://dism1guti6fqx"

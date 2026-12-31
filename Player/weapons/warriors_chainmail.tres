@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
 [ext_resource type="Script" path="res://Player/weapons/weapon_data.gd" id="1_data"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/weapons.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Player/weapons.png" id="2_sheet"]
 [ext_resource type="Material" path="res://Player/weapons/glass_armor.tres" id="3_armor"]
 
 [resource]

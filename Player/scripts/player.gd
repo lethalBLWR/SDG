@@ -236,7 +236,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif(event.is_action_pressed("pause")):
 		get_tree().paused = true
 
-		var pause_menu : PauseMenu = load("res://General/Pause Menu/PauseMenu.tscn").instantiate()
+		var pause_menu : PauseMenu = load("res://General/UI/Pause Menu/PauseMenu.tscn").instantiate()
 		add_child(pause_menu)
 		return
 
