@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bbjafg7nf2kgy"]
+
+[ext_resource type="Script" uid="uid://ve5jd83xm51s" path="res://General/Enemies/Projectiles/enemy_projectile.gd" id="1_i56u6"]
+[ext_resource type="Texture2D" uid="uid://3fcafmoxcsj3" path="res://Assets/Sprites/Marrowtide/thrown_junk.png" id="2_ximcu"]
+[ext_resource type="Script" uid="uid://vu4k4yb0yeny" path="res://General/AttackArea/attack_area.gd" id="3_bjeth"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_buxdn"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f7l5l"]
+size = Vector2(25.6, 25.6)
+
+[node name="FlyingPart" type="Area2D" unique_id=866711820 node_paths=PackedStringArray("tint_target")]
+script = ExtResource("1_i56u6")
+frames = Array[int]([0, 1, 2])
+spin_speed = 400.0
+fall_gravity = 900.0
+speed = 620.0
+lifetime = 5.0
+rewound_damage = 2.0
+tint_target = NodePath("Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=64877414]
+shape = SubResource("CircleShape2D_buxdn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=525908582]
+texture = ExtResource("2_ximcu")
+hframes = 4
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=868383594]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("3_bjeth")
+hitbox_size = Vector2(25.6, 25.6)
+hitbox_offset = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=2130696811]
+shape = SubResource("RectangleShape2D_f7l5l")
+debug_color = Color(1, 0, 0, 0.42)

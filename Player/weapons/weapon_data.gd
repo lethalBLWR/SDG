@@ -16,8 +16,9 @@ class_name WeaponData extends Resource
 @export_range(0.25, 4.0, 0.05) var swing_speed : float = 1.0
 
 @export_group("Hitbox")
-@export var hitbox_size : Vector2 = Vector2(127.75, 42.25)
-@export var hitbox_offset : Vector2 = Vector2(61.125, -58.125)
+# Reaches down to the floor, so a standing swing also hits low enemies
+@export var hitbox_size : Vector2 = Vector2(127.75, 78)
+@export var hitbox_offset : Vector2 = Vector2(61.125, -40.25)
 
 @export_group("Look")
 # The swing animation goes through one row of this sprite sheet, from left to right

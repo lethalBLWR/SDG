@@ -1,0 +1,71 @@
+@icon("res://Assets/icons/player_sensor.svg")
+class_name PlayerSensor extends Node2D
+# Looks for the player, and tells the enemy through its blackboard (target and
+# distance_to_target). Add it as a child of an Enemy, about where its eyes are
+
+
+#region / constant variables
+# The player's position is at their feet, so look this much higher
+const PLAYER_CENTER : Vector2 = Vector2(0, -59)
+#endregion
+
+
+#region / export variables
+# Notices the player when they get this close
+@export_range(0.0, 2000.0, 10.0, "or_greater", "suffix:px") var sight_range : float = 400.0
+
+# Forgets the player when they get this far away. Keep it higher than Sight Range
+@export_range(0.0, 3000.0, 10.0, "or_greater", "suffix:px") var lose_range : float = 650.0
+
+# Keeps chasing for this long after the player hides behind a wall
+@export_range(0.0, 10.0, 0.1, "suffix:s") var memory_time : float = 1.5
+
+# Off = sees the player through walls
+@export var blocked_by_walls : bool = true
+#endregion
+
+
+#region / standard variables
+var enemy : Enemy
+var memory_left : float = 0.0
+#endregion
+
+
+func _ready() -> void:
+	if(owner is Enemy):
+		enemy = owner
+	else:
+		set_physics_process(false)
+
+
+func _physics_process(delta : float) -> void:
+	var blackboard : Blackboard = enemy.blackboard
+	var player : Player = get_tree().get_first_node_in_group("Player")
+
+	if(player == null || player.hp <= 0):
+		blackboard.target = null
+	elif(can_see(player)):
+		blackboard.target = player
+		memory_left = memory_time
+	elif(blackboard.target):
+		# Hidden or too far away, so forget them after a while
+		memory_left -= delta
+		if(memory_left <= 0):
+			blackboard.target = null
+
+	blackboard.update_distance_to_target(enemy.global_position)
+
+
+func can_see(player : Player) -> bool:
+	var spot : Vector2 = player.global_position + PLAYER_CENTER
+	var max_distance : float = lose_range if enemy.blackboard.target else sight_range
+
+	if(global_position.distance_to(spot) > max_distance):
+		return false
+
+	if(!blocked_by_walls):
+		return true
+
+	# Layer 1 is Ground. An empty result means there is no wall in the way
+	var ray := PhysicsRayQueryParameters2D.create(global_position, spot, 1)
+	return get_world_2d().direct_space_state.intersect_ray(ray).is_empty()

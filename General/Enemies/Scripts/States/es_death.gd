@@ -15,7 +15,8 @@ var timer : float = 0.0
 
 func enter() -> void:
 	enemy.play_animation( animation_name if animation_name else "death" )
-	#Audio.play_spatial_sound( death_audio, enemy.global_position )
+	if(death_audio):
+		Audio.play_spatial_sound( death_audio, enemy.global_position )
 	
 	duration = enemy.animation.current_animation_length
 	timer = 0

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bs460m2qsf8uu"]
+
+[ext_resource type="Script" uid="uid://ve5jd83xm51s" path="res://General/Enemies/Projectiles/enemy_projectile.gd" id="1_n2s31"]
+[ext_resource type="Texture2D" uid="uid://qtp2atg85cic" path="res://Assets/Sprites/Marrowtide/steam_puff.png" id="2_rq6wy"]
+[ext_resource type="Script" uid="uid://vu4k4yb0yeny" path="res://General/AttackArea/attack_area.gd" id="3_4hs20"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vp2lh"]
+radius = 18.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4u71q"]
+size = Vector2(28.800001, 28.800001)
+
+[node name="SteamPuff" type="Area2D" unique_id=1546810777 node_paths=PackedStringArray("tint_target")]
+script = ExtResource("1_n2s31")
+spin_speed = 90.0
+end_scale = 1.7
+speed = 330.0
+lifetime = 0.8
+tint_target = NodePath("Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1111579568]
+shape = SubResource("CircleShape2D_vp2lh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=648009675]
+texture = ExtResource("2_rq6wy")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1728037695]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("3_4hs20")
+hitbox_size = Vector2(28.800001, 28.800001)
+hitbox_offset = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1791221982]
+shape = SubResource("RectangleShape2D_4u71q")
+debug_color = Color(1, 0, 0, 0.42)
