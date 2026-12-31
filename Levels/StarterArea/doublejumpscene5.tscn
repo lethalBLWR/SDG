@@ -5,12 +5,12 @@
 [ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://Assets/audio/music/music_auto_trigger.gd" id="music"]
 [ext_resource type="Script" uid="uid://dl4i7ppjc2ggb" path="res://General/OutOfBounds/out_of_bounds.gd" id="oob"]
 [ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://Player/player.tscn" id="player"]
+[ext_resource type="PackedScene" uid="uid://b5cypsy16f7nm" path="res://General/RedCoin/red_coin.tscn" id="red_coin"]
 [ext_resource type="AudioStream" uid="uid://bdr6lxiq776gf" path="res://Assets/audio/music/dungeon_01.ogg" id="song"]
 [ext_resource type="TileSet" uid="uid://mnp2huf1xmtx" path="res://Assets/Tilesets/StarterArea.tres" id="tiles"]
 [ext_resource type="PackedScene" uid="uid://bfm1i35ecoeio" path="res://Assets/Props/torch.tscn" id="torch"]
 [ext_resource type="PackedScene" uid="uid://d1n8yiwyqc7ci" path="res://General/level_transition/level_transition.tscn" id="trans"]
 [ext_resource type="PackedScene" uid="uid://dm3x8kq5wn2vt" path="res://General/CameraZone/camera_zone.tscn" id="zone"]
-[ext_resource type="PackedScene" uid="uid://b5cypsy16f7nm" path="res://General/RedCoin/red_coin.tscn" id="red_coin"]
 
 [node name="DoubleJumpScene5" type="Node2D" unique_id=105659010]
 
@@ -65,6 +65,7 @@ width = 3744
 height = 412
 
 [node name="Player" parent="." unique_id=1234020881 instance=ExtResource("player")]
+visible = false
 position = Vector2(112, 5)
 dash = true
 rewind = true
@@ -155,7 +156,7 @@ frame_progress = 0.287
 [node name="Fire14" parent="FireEffects/FirePit1" unique_id=2094572360 instance=ExtResource("fire")]
 position = Vector2(-1177, 36)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.500
+frame_progress = 0.5
 
 [node name="Fire15" parent="FireEffects/FirePit1" unique_id=1570612801 instance=ExtResource("fire")]
 position = Vector2(-1155, 37)
@@ -195,7 +196,7 @@ frame_progress = 0.784
 [node name="Fire22" parent="FireEffects/FirePit1" unique_id=847282194 instance=ExtResource("fire")]
 position = Vector2(-1002, 44)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.480
+frame_progress = 0.48
 
 [node name="Fire23" parent="FireEffects/FirePit1" unique_id=1130761666 instance=ExtResource("fire")]
 position = Vector2(-981, 47)
@@ -330,7 +331,7 @@ frame_progress = 0.049
 [node name="Fire49" parent="FireEffects/FirePit1" unique_id=465371012 instance=ExtResource("fire")]
 position = Vector2(-414, 45)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.370
+frame_progress = 0.37
 
 [node name="Fire50" parent="FireEffects/FirePit1" unique_id=2072822331 instance=ExtResource("fire")]
 position = Vector2(-392, 45)
@@ -360,7 +361,7 @@ frame_progress = 0.364
 [node name="Fire55" parent="FireEffects/FirePit1" unique_id=155854228 instance=ExtResource("fire")]
 position = Vector2(-283, 36)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.250
+frame_progress = 0.25
 
 [node name="Fire56" parent="FireEffects/FirePit1" unique_id=2026302729 instance=ExtResource("fire")]
 position = Vector2(-261, 39)
@@ -400,7 +401,7 @@ frame_progress = 0.133
 [node name="Fire63" parent="FireEffects/FirePit1" unique_id=1431394680 instance=ExtResource("fire")]
 position = Vector2(-109, 47)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.340
+frame_progress = 0.34
 
 [node name="Fire64" parent="FireEffects/FirePit1" unique_id=1978237334 instance=ExtResource("fire")]
 position = Vector2(-87, 40)
@@ -420,7 +421,7 @@ frame_progress = 0.987
 [node name="Fire67" parent="FireEffects/FirePit1" unique_id=1551002150 instance=ExtResource("fire")]
 position = Vector2(-22, 35)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.170
+frame_progress = 0.17
 
 [node name="Fire68" parent="FireEffects/FirePit1" unique_id=359866403 instance=ExtResource("fire")]
 position = Vector2(0, 41)
@@ -430,7 +431,7 @@ frame_progress = 0.793
 [node name="Fire69" parent="FireEffects/FirePit1" unique_id=1165455669 instance=ExtResource("fire")]
 position = Vector2(22, 35)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.260
+frame_progress = 0.26
 
 [node name="Fire70" parent="FireEffects/FirePit1" unique_id=1957562749 instance=ExtResource("fire")]
 position = Vector2(44, 39)
@@ -465,7 +466,7 @@ frame_progress = 0.496
 [node name="Fire76" parent="FireEffects/FirePit1" unique_id=555608694 instance=ExtResource("fire")]
 position = Vector2(174, 36)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.500
+frame_progress = 0.5
 
 [node name="Fire77" parent="FireEffects/FirePit1" unique_id=911357849 instance=ExtResource("fire")]
 position = Vector2(196, 47)
@@ -475,7 +476,7 @@ frame_progress = 0.559
 [node name="Fire78" parent="FireEffects/FirePit1" unique_id=1899433836 instance=ExtResource("fire")]
 position = Vector2(218, 34)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.220
+frame_progress = 0.22
 
 [node name="Fire79" parent="FireEffects/FirePit1" unique_id=1954804275 instance=ExtResource("fire")]
 position = Vector2(240, 48)
@@ -525,7 +526,7 @@ frame_progress = 0.221
 [node name="Fire88" parent="FireEffects/FirePit1" unique_id=1355702907 instance=ExtResource("fire")]
 position = Vector2(436, 37)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.710
+frame_progress = 0.71
 
 [node name="Fire89" parent="FireEffects/FirePit1" unique_id=245345906 instance=ExtResource("fire")]
 position = Vector2(458, 44)
@@ -665,7 +666,7 @@ frame_progress = 0.737
 [node name="Fire116" parent="FireEffects/FirePit1" unique_id=801563299 instance=ExtResource("fire")]
 position = Vector2(1046, 48)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.100
+frame_progress = 0.1
 
 [node name="Fire117" parent="FireEffects/FirePit1" unique_id=970009855 instance=ExtResource("fire")]
 position = Vector2(1068, 43)
@@ -690,7 +691,7 @@ frame_progress = 0.072
 [node name="Fire121" parent="FireEffects/FirePit1" unique_id=1955481670 instance=ExtResource("fire")]
 position = Vector2(1155, 47)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.300
+frame_progress = 0.3
 
 [node name="Fire122" parent="FireEffects/FirePit1" unique_id=454428300 instance=ExtResource("fire")]
 position = Vector2(1177, 42)
@@ -730,12 +731,12 @@ frame_progress = 0.545
 [node name="Fire129" parent="FireEffects/FirePit1" unique_id=1392717179 instance=ExtResource("fire")]
 position = Vector2(1329, 40)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.770
+frame_progress = 0.77
 
 [node name="Fire130" parent="FireEffects/FirePit1" unique_id=797420484 instance=ExtResource("fire")]
 position = Vector2(1351, 46)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.820
+frame_progress = 0.82
 
 [node name="Fire131" parent="FireEffects/FirePit1" unique_id=1400655925 instance=ExtResource("fire")]
 position = Vector2(1373, 42)
@@ -745,7 +746,7 @@ frame_progress = 0.309
 [node name="Fire132" parent="FireEffects/FirePit1" unique_id=2113150681 instance=ExtResource("fire")]
 position = Vector2(1395, 37)
 scale = Vector2(3.6, 3.6)
-frame_progress = 0.030
+frame_progress = 0.03
 
 [node name="Fire133" parent="FireEffects/FirePit1" unique_id=1472406242 instance=ExtResource("fire")]
 position = Vector2(1416, 38)
@@ -770,7 +771,7 @@ script = ExtResource("oob")
 damage_type = 2
 size = Vector2(2960, 64)
 
-[node name="RedCoins" type="Node2D" parent="."]
+[node name="RedCoins" type="Node2D" parent="." unique_id=1379043017]
 
-[node name="RedCoin1" parent="RedCoins" instance=ExtResource("red_coin")]
+[node name="RedCoin1" parent="RedCoins" unique_id=1440845589 instance=ExtResource("red_coin")]
 position = Vector2(1872, -160)
