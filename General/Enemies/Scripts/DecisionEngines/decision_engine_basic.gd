@@ -28,8 +28,6 @@ func decide() -> EnemyState:
 	if current_state is ESDeath or not blackboard.can_decide:
 		return null
 	
-	#if blackboard.target:
-		#if blackboard.distance_to_target < 40:
-			#return attack_state?
-		#return chase_state?
+	if(blackboard.edge_detected):
+		enemy.change_dir(-blackboard.dir)
 	return es_walk # default state
