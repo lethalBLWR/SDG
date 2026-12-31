@@ -29,11 +29,13 @@ var move_tween : Tween
 func _ready() -> void:
 	animation_player.play("walk")
 	animation_player.animation_finished.connect(_on_animation_finished)
-	edge_detector.edge_detected.connect(_on_edge_detected)
 	change_direction(-1.0 
 	if(face_left_on_start) 
 	else(1.0))
 	damage_area.damage_taken.connect(_on_damage_taken)
+
+	# Pass the Inspector value on to the area that hurts the player
+	hazard_area.damage = damage
 	pass # Replace with function body.
 
 
@@ -42,10 +44,10 @@ func _process(delta: float) -> void:
 	pass
 	
 func _physics_process(delta: float) -> void:
-	if(is_on_wall()):
+	if(should_turn_around()):
 		change_direction(-dir)
 	velocity += get_gravity() * delta
-	velocity.x = dir + move_speed
+	velocity.x = dir * move_speed
 	move_and_slide()
 	pass
 
@@ -60,22 +62,35 @@ func change_direction(new_dir : float) -> void:
 	
 	pass
 	
-func _on_edge_detected() -> void:
-	if(is_on_floor()):
-		change_direction(-dir)
-	
-	pass
+
+# True if the slime is walking into a wall, or there is no ground in front of it
+func should_turn_around() -> bool:
+	# Dead, or still being knocked back
+	if(health <= 0 || (move_tween && move_tween.is_running())):
+		return false
+
+	# The normal points away from the wall. Opposite signs = walking towards it
+	if(is_on_wall() && get_wall_normal().x * dir < 0):
+		return true
+
+	return is_on_floor() && edge_detector.is_at_edge()
+
+
 func _on_damage_taken(attack_area : AttackArea) -> void: 
-	health -= attack_area.damge
-	
-	
+	# get_damage() adds the extra damage from paralysis
+	health -= damage_area.get_damage(attack_area)
+	knockback(attack_area.global_position)
+
 	if(health > 0):
+		# play() alone does nothing if the slime is already stunned
+		animation_player.stop()
 		animation_player.play("stun")
 	
 	
 	else: 
 		animation_player.play("death")
-		Audio.play_spatial_sound(death_sound, global_position)
+		if(death_sound):
+			Audio.play_spatial_sound(death_sound, global_position)
 		damage_area.queue_free()
 		hazard_area.queue_free()
 	
@@ -83,21 +98,23 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 	pass
 func _on_animation_finished(anim_name : String) -> void: 
 	if(anim_name == "stun"):
-		animation_player.play("stun")
-	else: 
+		animation_player.play("walk")
+	elif(anim_name == "death"):
 		queue_free()
 	pass
 	
 	
 func knockback(attack_area_pos : Vector2) -> void: 
-	var from : float = dir
-	var to : float = dir
+	# The way it is facing, and not dir, because dir is still changing if it gets hit
+	# again during a knockback
+	var to : float = -1.0 if sprite_2d.flip_h else 1.0
+	var from : float = to
 	
-	
+	# Pushed away from whoever is attacking
 	if(attack_area_pos.x < global_position.x):
 		from += 2
 	else: 
-		from += 2
+		from -= 2
 	
 	if(move_tween): 
 		move_tween.kill()

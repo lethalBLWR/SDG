@@ -11,14 +11,12 @@ var vel_x : float = 0.0
 var duration : float = 0.0 
 var timer : float = 0.0
 
-func start() -> void:
-	var anim : String = animation_name if animation_name else "walk"
-	if(enemy.animation.current_animation == anim):
-		enemy.animation.seek(0)
-	else:
-		enemy.play_animation(anim)
-		
-	
+func enter() -> void:
+	# What happens when we enter this state?
+	var anim : String = animation_name if animation_name else "stun"
+
+	# play() alone does nothing if that animation is already playing
+	enemy.animation.stop()
 	enemy.play_animation(anim)
 	duration = enemy.animation.current_animation_length
 	timer = 0
@@ -28,14 +26,9 @@ func start() -> void:
 	
 	pass
 
-func enter() -> void:
-	# What happens when we enter this state?
-	pass
-
-
 func re_enter() -> void:
-	# What happens if the state is called again?
-	pass
+	# Hit again while stunned, so start the stun and the knockback over
+	enter()
 
 
 func exit() -> void:
@@ -56,6 +49,6 @@ func _calc_velocity(a : AttackArea) -> void:
 	vel_x = 1
 	if(a.global_position.x > enemy.global_position.x):
 		vel_x = -1
-	vel_x += knockback_strength
+	vel_x *= knockback_strength
 		
 	pass

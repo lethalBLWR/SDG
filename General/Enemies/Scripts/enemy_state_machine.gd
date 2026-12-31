@@ -22,6 +22,9 @@ func setup( e : Enemy, b : Blackboard ) -> void:
 			c.blackboard = b
 			c.state_machine = self
 			states.append( c )
+
+	# After the loop, so only the first state is entered, and only once
+	if(current_state):
 		current_state.enter()
 	pass
 	
@@ -44,3 +47,9 @@ func change_state( new_state : EnemyState ) -> void:
 		enemy.decision_engine.current_state = new_state
 	states.resize( 2 )
 	pass
+
+
+# Called by the enemy every physics frame. Only the current state runs
+func physics_update( delta : float ) -> void:
+	if(current_state):
+		current_state.physics_update( delta )

@@ -15,6 +15,7 @@ var sprite : Sprite2D
 var animation : AnimationPlayer
 var damage_area : DamageArea
 var hazard_area : HazardArea
+var edge_detector : EdgeDetector
 
 var state_machine : EnemyStateMachine
 var decision_engine : DecisionEngine
@@ -45,6 +46,9 @@ func setup() -> void:
 			c.damage_taken.connect(_on_damage_taken)
 		elif(c is HazardArea && !hazard_area):
 			hazard_area = c
+		elif(c is EdgeDetector && !edge_detector):
+			edge_detector = c
+			direction_changed.connect(c.direction_changed)
 		elif(c is EnemyStateMachine && !state_machine):
 			state_machine = c
 		elif(c is DecisionEngine && !decision_engine): 
@@ -85,6 +89,15 @@ func change_dir(new_dir : float) -> void:
 	pass
 	
 	
+# True if the enemy is walking into a wall, or there is no ground in front of them
+func should_turn_around() -> bool:
+	# The normal points away from the wall. Opposite signs = walking towards it
+	if(is_on_wall() && get_wall_normal().x * blackboard.dir < 0):
+		return true
+
+	return edge_detector != null && is_on_floor() && edge_detector.is_at_edge()
+
+
 func play_animation(anim_name : String) -> void:
 	
 	if(animation.has_animation(anim_name)):
@@ -97,7 +110,9 @@ func play_animation(anim_name : String) -> void:
 
 func _on_damage_taken(a : AttackArea) -> void:
 	blackboard.damage_source = a
-	blackboard.health -= a.damage
+
+	# get_damage() adds the extra damage from paralysis
+	blackboard.health -= damage_area.get_damage(a)
 	if(blackboard.health <= 0):
 		damage_area.queue_free()
 		hazard_area.queue_free()
@@ -116,7 +131,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 	if(!find_children( "*", "Sprite2D", false )):
 		warnings.append( "Requires a Sprite2D!" )
 		
-	if(find_children( "*", "DamageArea", false)):
+	if(!find_children( "*", "DamageArea", false)):
 		warnings.append( "Requires a DamageArea node!" )
 	if (!find_children( "*", "HazardArea", false )):
 		warnings.append( "Requires a HazardArea node!" )

@@ -12,8 +12,8 @@ func enter() -> void:
 
 
 func physics_update( _delta : float ) -> void:
-	if(enemy.is_on_wall()):
-		enemy.change_dir(blackboard.dir)
+	if(enemy.should_turn_around()):
+		enemy.change_dir(-blackboard.dir)
 	
 	enemy.velocity.x = walk_speed * blackboard.dir 
 	# What physics do we need to influence while in this state?

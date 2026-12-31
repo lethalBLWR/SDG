@@ -1,9 +1,5 @@
 class_name EdgeDetector extends RayCast2D
 
-signal edge_detected
-
-
-var colliding : bool = true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
@@ -17,17 +13,16 @@ func _process(delta: float) -> void:
 	pass
 
 
-func _physics_process(delta: float) -> void:
-	var _is_colliding : bool = is_colliding()
-	if(colliding != _is_colliding):
-		colliding = _is_colliding
-		if(!colliding):
-			edge_detected.emit()
-			
-			
-func direction_changed(new_dir) -> void: 
-	
+# True when there is no ground in front of the enemy
+func is_at_edge() -> bool:
+	return !is_colliding()
+
+
+func direction_changed(new_dir : float) -> void:
+	# Move to the other side, so it always looks at the ground in front of the enemy
 	if(new_dir < 0 && position.x > 0 || new_dir > 0 && position.x < 0):
-		position.x += -1
-		pass
+		position.x *= -1
+
+		# Check the new side right away, or the enemy would turn around again next frame
+		force_raycast_update()
 	

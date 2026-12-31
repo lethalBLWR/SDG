@@ -128,10 +128,11 @@ func play_spatial_sound(audio : AudioStream, pos : Vector2, ignore_pool : bool =
 		var ap : AudioStreamPlayer2D = audio_pool[audio_index]
 		ap.global_position = pos
 		ap.stream = audio
-		ap.finished.connect(ap.queue_free)
 		ap.play()
-		
-		pass
+
+		# The next sound uses the next player, and after the last one it starts over at 0.
+		# These players are reused, so they never get deleted
+		audio_index = wrapi(audio_index + 1, 0, audio_pool.size())
 
 
 func set_reverb(type : REVERB_TYPE) -> void:
