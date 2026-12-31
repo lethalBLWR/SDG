@@ -26,6 +26,11 @@ func _physics_process(_delta: float) -> void:
 func is_touching(player : Player) -> bool:
 	for i in player.get_slide_collision_count():
 		var hit : Node = player.get_slide_collision(i).get_collider()
+
+		# Empty if it was deleted since then, like when the player dies and stops moving
+		if(hit == null):
+			continue
+
 		if(hit == self || is_ancestor_of(hit)):
 			return true
 

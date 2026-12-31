@@ -77,6 +77,10 @@ func should_turn_around() -> bool:
 
 
 func _on_damage_taken(attack_area : AttackArea) -> void: 
+	# Already dead, so a second hit in the same frame can't kill it twice
+	if(health <= 0):
+		return
+
 	# get_damage() adds the extra damage from paralysis
 	health -= damage_area.get_damage(attack_area)
 	knockback(attack_area.global_position)

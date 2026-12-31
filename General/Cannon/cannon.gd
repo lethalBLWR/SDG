@@ -100,7 +100,7 @@ func _ready() -> void:
 		set_notify_transform(true)
 		return
 
-	if(stays_destroyed && SaveManager.persistent_data.get(unique_name(), "") == "destroyed"):
+	if(was_destroyed_before()):
 		queue_free()
 		return
 
@@ -261,6 +261,11 @@ func destroy() -> void:
 	var tween : Tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.4)
 	tween.tween_callback(queue_free)
+
+
+# True if it was destroyed on an earlier visit, so it doesn't come back. Also used by switch.gd
+func was_destroyed_before() -> bool:
+	return stays_destroyed && SaveManager.persistent_data.get(unique_name(), "") == "destroyed"
 
 
 # An ID for the save file, made from the level and where this cannon sits in it.

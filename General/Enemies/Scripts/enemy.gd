@@ -109,6 +109,10 @@ func play_animation(anim_name : String) -> void:
 
 
 func _on_damage_taken(a : AttackArea) -> void:
+	# Already dead, so a second hit in the same frame can't kill it twice
+	if(blackboard.health <= 0):
+		return
+
 	blackboard.damage_source = a
 
 	# get_damage() adds the extra damage from paralysis

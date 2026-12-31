@@ -136,13 +136,21 @@ func get_cannons() -> Array[Cannon]:
 
 func watch_cannons() -> void:
 	var cannons : Array[Cannon] = get_cannons()
-	cannons_left = cannons.size()
-
-	if(cannons_left == 0):
+	if(cannons.is_empty()):
 		push_warning("Switch waits for cannons, but this level has none that can be destroyed")
+		return
 
 	for cannon in cannons:
+		# Destroyed on an earlier visit, so waiting for it would lock the room forever
+		if(cannon.was_destroyed_before()):
+			continue
+
+		cannons_left += 1
 		cannon.destroyed.connect(_on_cannon_destroyed)
+
+	# Every cannon is already gone. Deferred, so the door is ready to hear the signal
+	if(cannons_left == 0):
+		activate.call_deferred()
 
 
 func _on_cannon_destroyed() -> void:
