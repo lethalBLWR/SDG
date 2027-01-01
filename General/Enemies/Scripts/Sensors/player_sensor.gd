@@ -26,6 +26,9 @@ signal started_searching
 # Off = sees the player through walls
 @export var blocked_by_walls : bool = true
 @export var search_duration : float = 2.0
+@export var use_audio_sensor : bool = true
+@export var audio_detect_dist : float = 256.0
+@export var min_audio_sense : float = 0.5
 #endregion
 
 
@@ -44,6 +47,7 @@ func _ready() -> void:
 	if(owner is Enemy):
 		enemy = owner
 		set_collision_mask_value(5, true)
+		Audio.player_made_sound.connect(_on_player_sound)
 		body_entered.connect(_on_body_entered)
 		body_exited.connect(_on_body_exited)
 		enemy.direction_changed.connect(_on_direction_changed)
@@ -55,6 +59,7 @@ func _on_body_entered(n : Node2D) -> void:
 	started_searching.emit()
 	player_entered.emit()
 	enemy.blackboard.target = n
+	timer = 0
 	pass
 
 func _on_body_exited(n : Node2D) -> void: 
@@ -109,3 +114,8 @@ func can_see(player : Player) -> bool:
 	# Layer 1 is Ground. An empty result means there is no wall in the way
 	var ray := PhysicsRayQueryParameters2D.create(global_position, spot, 1)
 	return get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
+
+
+func _on_player_sound(pos : Vector2, volume : float) -> void: 
+	print("Player made sound at ", pos, " ", volume)
+	pass

@@ -133,6 +133,7 @@ scale = Vector2(2, 2)
 collision_layer = 0
 collision_mask = 3
 script = ExtResource("1_4nksj")
+face_left_on_start = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=838557964]
 position = Vector2(-3.7252903e-09, 0)
@@ -186,16 +187,22 @@ metadata/_custom_type_script = "uid://kwoouicwpja1"
 [node name="ESWalk" type="Node" parent="EnemyStateMachine" unique_id=339575355]
 unique_name_in_owner = true
 script = ExtResource("7_gbm04")
+walk_speed = null
+animation_name = null
 metadata/_custom_type_script = "uid://bjwwodccesyrt"
 
 [node name="ESStun" type="Node" parent="EnemyStateMachine" unique_id=1390117813]
 unique_name_in_owner = true
 script = ExtResource("8_ngum1")
+knockback_strength = null
+animation_name = null
 metadata/_custom_type_script = "uid://dfknk8lnof1gd"
 
 [node name="ESDeath" type="Node" parent="EnemyStateMachine" unique_id=1484794193]
 unique_name_in_owner = true
 script = ExtResource("9_xq22b")
+knockback_strength = null
+animation_name = null
 metadata/_custom_type_script = "uid://bmy3cwpn78wuv"
 
 [node name="DecisionEngineBasic" type="Node" parent="." unique_id=1439437512]
@@ -210,6 +217,11 @@ script = SubResource("GDScript_mwm2c")
 [node name="PlayerSensor" type="Area2D" parent="Label" unique_id=2020635698]
 unique_name_in_owner = true
 script = ExtResource("11_7r346")
+sight_range = null
+lose_range = null
+memory_time = null
+blocked_by_walls = null
+search_duration = null
 metadata/_custom_type_script = "uid://bdbjbg2tguwa6"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Label/PlayerSensor" unique_id=1124327571]

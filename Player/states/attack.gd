@@ -139,7 +139,7 @@ func do_attack() -> void:
 
 	#Activate attack area + activate audio
 	player.attack_area.activate()
-	Audio.play_spatial_sound(AUDIO_ATTACK, player.global_position)
+	Audio.play_spatial_sound(AUDIO_ATTACK, player.global_position, false, true, 0.75)
 	pass
 
 

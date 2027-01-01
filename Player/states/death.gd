@@ -22,7 +22,7 @@ func enter() -> void:
 	#Play animation
 	player.animation_player.play("death")
 
-	Audio.play_spatial_sound(DEATH_AUDIO, player.global_position)
+	Audio.play_spatial_sound(DEATH_AUDIO, player.global_position, false, true, 0.75)
 	Audio.stop_music()
 
 	await player.animation_player.animation_finished

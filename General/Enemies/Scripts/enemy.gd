@@ -9,7 +9,9 @@ signal was_killed()
 @export var health : float = 3
 @export var affected_by_gravity : bool = true
 @export var face_left_on_start : bool = false
-
+	set(value):
+		face_left_on_start = value 
+		_update_face_left()
 
 var sprite : Sprite2D
 var animation : AnimationPlayer
@@ -146,3 +148,13 @@ func _get_configuration_warnings() -> PackedStringArray:
 		warnings.append( "Requires a DecisionEngine node!" )
 	
 	return warnings
+
+
+func _update_face_left() -> void: 
+	if(!Engine.is_editor_hint()):
+		return
+	for c in get_children(): 
+		if(c is Spirte2D):
+			c.flip.h = face_left_on_start
+	
+	pass

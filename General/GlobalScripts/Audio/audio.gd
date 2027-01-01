@@ -3,6 +3,8 @@ extends Node
 enum REVERB_TYPE {NONE, SMALL, MEDIUM, LARGE}
 
 
+
+signal player_made_sound(pos : Vector2, volume : float)
 #region / export variables
 @export var ui_focus_audio : AudioStream
 @export var ui_select_audio : AudioStream
@@ -113,7 +115,16 @@ func play_ui_audio(audio : AudioStream) -> void:
 	pass
 
 
-func play_spatial_sound(audio : AudioStream, pos : Vector2, ignore_pool : bool = false)-> void:
+
+
+func play_spatial_sound(
+	audio : AudioStream, 
+	pos : Vector2, 
+	ignore_pool : bool = false,
+	was_player : bool = false, 
+	volume : bool = 0.5
+	) -> void:
+
 	if(ignore_pool):
 		var ap : AudioStreamPlayer2D = AudioStreamPlayer2D.new()
 		add_child(ap)
@@ -133,6 +144,10 @@ func play_spatial_sound(audio : AudioStream, pos : Vector2, ignore_pool : bool =
 		# The next sound uses the next player, and after the last one it starts over at 0.
 		# These players are reused, so they never get deleted
 		audio_index = wrapi(audio_index + 1, 0, audio_pool.size())
+	if(was_player):
+		player_made_sound.emit(pos, volume)
+
+
 
 
 func set_reverb(type : REVERB_TYPE) -> void:

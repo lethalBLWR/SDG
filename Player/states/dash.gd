@@ -45,7 +45,7 @@ func enter() -> void:
 
 	# Only protects from objects with a Dashable node. Everything else still hits
 	damage_area.is_dashing = true
-	Audio.play_spatial_sound(DASH_AUDIO, player.global_position)
+	Audio.play_spatial_sound(DASH_AUDIO, player.global_position, false, true, 0.75)
 
 	player.gravity_multiplier = 0.0
 	player.velocity.y = 0.0
