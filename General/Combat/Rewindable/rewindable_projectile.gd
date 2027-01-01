@@ -224,7 +224,10 @@ func get_way_back() -> Vector2:
 	# Already destroyed. The first time that is back the way it came, and a shot that was
 	# following them just keeps going
 	if(!is_instance_valid(shooter)):
-		return velocity.normalized() if has_turned_back else -velocity.normalized()
+		if(has_turned_back):
+			return velocity.normalized()
+
+		return -velocity.normalized()
 
 	var target : Vector2 = shooter.global_position
 	for c in shooter.get_children():

@@ -15,7 +15,11 @@ const FADE_TIME : float = 0.6
 
 
 func _ready() -> void:
-	modulate = DONE_COLOR if SaveManager.is_challenge_done(challenge) else UNDONE_COLOR
+	if(SaveManager.is_challenge_done(challenge)):
+		modulate = DONE_COLOR
+	else:
+		modulate = UNDONE_COLOR
+
 	Messages.challenge_finished.connect(_on_challenge_finished)
 
 

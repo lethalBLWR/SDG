@@ -24,6 +24,9 @@ const BODY_HEIGHT : float = 118.0
 var safe_position : Vector2 = Vector2.ZERO
 var is_respawning : bool = false
 var _fade : ColorRect
+
+# Made once and reused, because the check runs every physics frame
+var _hazard_query : PhysicsShapeQueryParameters2D
 #endregion
 
 
@@ -41,6 +44,7 @@ func _ready() -> void:
 	hurt_audio.process_mode = Node.PROCESS_MODE_ALWAYS
 
 	_create_fade()
+	_create_hazard_query()
 
 	# The old spot belongs to the old level, so start over in the new one
 	SceneManager.load_scene_finished.connect(_on_load_scene_finished)
@@ -127,21 +131,23 @@ func _has_solid_ground(x_offset : float) -> bool:
 	return true
 
 
-func _is_near_hazard() -> bool:
+# The box around the player that has to be free of hazards
+func _create_hazard_query() -> void:
 	var rect : RectangleShape2D = RectangleShape2D.new()
 	rect.size = Vector2((FOOT_OFFSET + hazard_distance) * 2, BODY_HEIGHT)
 
-	var query : PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
-
-	query.shape = rect
-	query.transform = Transform2D(0, player.global_position + Vector2(0, -BODY_HEIGHT / 2))
+	_hazard_query = PhysicsShapeQueryParameters2D.new()
+	_hazard_query.shape = rect
 
 	# Layer 9 (Hazard), used by OutOfBounds and HazardArea
-	query.collision_mask = 256
-	query.collide_with_areas = true
-	query.collide_with_bodies = false
+	_hazard_query.collision_mask = 256
+	_hazard_query.collide_with_areas = true
+	_hazard_query.collide_with_bodies = false
 
-	return !player.get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+func _is_near_hazard() -> bool:
+	_hazard_query.transform = Transform2D(0, player.global_position + Vector2(0, -BODY_HEIGHT / 2))
+	return !player.get_world_2d().direct_space_state.intersect_shape(_hazard_query, 1).is_empty()
 
 
 func _on_load_scene_finished() -> void:

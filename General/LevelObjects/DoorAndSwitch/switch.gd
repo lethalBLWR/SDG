@@ -198,8 +198,14 @@ func _apply_flip() -> void:
 	if(!is_node_ready()):
 		return
 
-	switch_node.scale.x = absf(switch_node.scale.x) * (-1 if flip_horizontal else 1)
-	switch_node.scale.y = absf(switch_node.scale.y) * (-1 if flip_vertical else 1)
+	# Start from the normal way up, so flipping twice can't undo it
+	switch_node.scale = switch_node.scale.abs()
+
+	if(flip_horizontal):
+		switch_node.scale.x *= -1
+
+	if(flip_vertical):
+		switch_node.scale.y *= -1
 
 
 # Builds an ID like "uid://abc123/Doors/Door/Switch" from the level and where this

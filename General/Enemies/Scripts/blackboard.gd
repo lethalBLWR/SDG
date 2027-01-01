@@ -4,7 +4,6 @@ var health : float = 3
 var target : Player = null
 var distance_to_target : float = -1
 var can_decide : bool = true
-var edge_detected : bool = false
 var damage_source : AttackArea = null
 
 # Heard the player but can't see them, so go and look at sound_position

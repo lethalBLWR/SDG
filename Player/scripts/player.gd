@@ -265,7 +265,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Debug code:
 	# - and = change the hp by 3, or by 10 while holding Shift. 0 gives the crimson debuff
 	if(PlayerHud.has_test_tools() && event is InputEventKey && event.pressed):
-		var amount : float = 10.0 if event.shift_pressed else 3.0
+		var amount : float = 3.0
+		if(event.shift_pressed):
+			amount = 10.0
 
 		if(event.keycode == KEY_MINUS):
 			hp -= amount

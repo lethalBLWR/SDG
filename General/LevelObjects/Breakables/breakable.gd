@@ -242,7 +242,10 @@ func _add_node(node : Node, node_name : String, parent : Node) -> void:
 
 	# Setting the owner makes it show in the Scene dock, so it can be
 	# edited there and gets saved with the scene
-	node.owner = owner if owner else self
+	if(owner):
+		node.owner = owner
+	else:
+		node.owner = self
 
 
 func _get_configuration_warnings() -> PackedStringArray:

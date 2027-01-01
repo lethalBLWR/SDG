@@ -50,7 +50,7 @@ func enter() -> void:
 	enemy.velocity.x = width / duration * blackboard.dir
 
 	# Stretch the animation, so it points down on the way down, and up on the way up
-	var anim : String = animation_name if animation_name else "attack"
+	var anim : String = get_animation("attack")
 	enemy.animation.stop()
 	enemy.animation.play(anim, -1, enemy.animation.get_animation(anim).length / duration)
 

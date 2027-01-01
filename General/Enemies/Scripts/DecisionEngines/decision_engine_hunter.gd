@@ -13,6 +13,9 @@ class_name DecisionEngineHunter extends DecisionEngine
 
 # Off = hits only make it flash, and never stop its attacks. For big enemies
 @export var can_be_stunned : bool = true
+
+# Off = a hit can't cancel an attack that already started, it only makes the enemy flash
+@export var can_be_stunned_mid_attack : bool = true
 #endregion
 
 
@@ -42,7 +45,7 @@ func decide() -> EnemyState:
 		if(blackboard.health <= 0):
 			return death_state
 
-		if(can_be_stunned):
+		if(can_be_stunned && (can_be_stunned_mid_attack || current_state is not ESAttack)):
 			return stun_state
 
 		blackboard.damage_source = null
@@ -76,7 +79,10 @@ func decide_calm() -> EnemyState:
 	if(calm_timer >= idle_state.time_between + idle_state.duration):
 		calm_timer = 0.0
 
-	return idle_state if calm_timer >= idle_state.time_between else walk_state
+	if(calm_timer >= idle_state.time_between):
+		return idle_state
+
+	return walk_state
 
 
 # Shows that the hit counted

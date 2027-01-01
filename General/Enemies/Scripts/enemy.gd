@@ -31,6 +31,9 @@ func _ready() -> void:
 		set_physics_process(false)
 		# The setter runs before the sprite exists when a scene opens, so do it again here
 		_update_face_left()
+
+		# Re-check the yellow warnings when nodes are added or removed
+		child_order_changed.connect(update_configuration_warnings)
 		return
 	setup()
 	pass 
@@ -57,6 +60,8 @@ func setup() -> void:
 			state_machine = c
 		elif(c is DecisionEngine && !decision_engine): 
 			decision_engine = c
+		elif(c is DecisionEngine):
+			push_warning("%s has two decision engines, so %s is ignored" % [name, c.name])
 	if(state_machine && decision_engine):
 		state_machine.setup(self, blackboard)
 		decision_engine.enemy = self
@@ -78,10 +83,6 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()	
 	pass
 	
-	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 	
 func change_dir(new_dir : float) -> void:
 	blackboard.dir = new_dir
@@ -148,6 +149,8 @@ func _get_configuration_warnings() -> PackedStringArray:
 		warnings.append( "Requires an EnemyStateMachine node!" )
 	if (!find_children( "*", "DecisionEngine", false )):
 		warnings.append( "Requires a DecisionEngine node!" )
+	if(find_children( "*", "DecisionEngine", false ).size() > 1):
+		warnings.append( "Has more than one DecisionEngine. Only the top one is used!" )
 	
 	return warnings
 

@@ -14,7 +14,7 @@ var timer : float = 0.0
 
 
 func enter() -> void:
-	enemy.play_animation( animation_name if animation_name else "death" )
+	play_state_animation("death")
 	if(death_audio):
 		Audio.play_spatial_sound( death_audio, enemy.global_position )
 	
@@ -49,10 +49,5 @@ func physics_update( _delta : float ) -> void:
 	pass
 
 	
-func _calc_velocity(a : AttackArea) -> void: 
-	vel_x = 1
-	if(a.global_position.x > enemy.global_position.x):
-		vel_x = -1
-	vel_x *= knockback_strength
-		
-	pass
+func _calc_velocity(a : AttackArea) -> void:
+	vel_x = get_knockback_dir(a) * knockback_strength

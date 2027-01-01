@@ -50,6 +50,7 @@ target_area_name = "TransitionRight"
 position = Vector2(2208, 43)
 size = 6
 location = 1
+target_level = "uid://c7la3vmr2xq8d"
 target_area_name = "TransitionLeft"
 
 [node name="ArmouredBat" parent="." unique_id=448291481 instance=ExtResource("enemy")]

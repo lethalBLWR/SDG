@@ -21,12 +21,10 @@ const TURN_DISTANCE : float = 10.0
 
 
 func enter() -> void:
-	enemy.play_animation(animation_name if animation_name else "chase")
+	play_state_animation("walk")
 
 
 func physics_update(_delta : float) -> void:
-	var dir : float = sin(blackboard.target.global_position.x - enemy.global_position.x)
-	enemy.velocity.x = dir * chase_speed
 	if(!blackboard.target):
 		if(blackboard.is_searching):
 			go_to_sound()
@@ -35,7 +33,9 @@ func physics_update(_delta : float) -> void:
 		return
 
 	var distance_x : float = blackboard.target.global_position.x - enemy.global_position.x
-	var to_player : float = signf(distance_x) if absf(distance_x) > TURN_DISTANCE else blackboard.dir
+	var to_player : float = blackboard.dir
+	if(absf(distance_x) > TURN_DISTANCE):
+		to_player = signf(distance_x)
 
 	if(absf(distance_x) < flee_distance):
 		face(-to_player)
@@ -76,7 +76,7 @@ func face(new_dir : float) -> void:
 
 func move() -> void:
 	enemy.velocity.x = chase_speed * blackboard.dir
-	enemy.play_animation(animation_name if animation_name else "walk")
+	play_state_animation("walk")
 
 
 # Freezes the walk animation, so its feet don't move while it stands

@@ -139,8 +139,12 @@ func _get_sigil() -> Array[Sprite2D]:
 
 
 func _set_light(challenge : String, is_lit : bool) -> void:
-	lights[challenge].modulate.a = 1.0 if is_lit else 0.0
-	icons[challenge].modulate = ICON_LIT if is_lit else ICON_DARK
+	if(is_lit):
+		lights[challenge].modulate.a = 1.0
+		icons[challenge].modulate = ICON_LIT
+	else:
+		lights[challenge].modulate.a = 0.0
+		icons[challenge].modulate = ICON_DARK
 
 
 func _was_seen(challenge : String) -> bool:

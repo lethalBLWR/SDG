@@ -13,11 +13,9 @@ var timer : float = 0.0
 
 func enter() -> void:
 	# What happens when we enter this state?
-	var anim : String = animation_name if animation_name else "stun"
-
 	# play() alone does nothing if that animation is already playing
 	enemy.animation.stop()
-	enemy.play_animation(anim)
+	play_state_animation("stun")
 	duration = enemy.animation.current_animation_length
 	timer = 0
 	_calc_velocity(blackboard.damage_source)
@@ -45,10 +43,5 @@ func physics_update( _delta : float ) -> void:
 	# What physics do we need to influence while in this state?
 	pass
 	
-func _calc_velocity(a : AttackArea) -> void: 
-	vel_x = 1
-	if(a.global_position.x > enemy.global_position.x):
-		vel_x = -1
-	vel_x *= knockback_strength
-		
-	pass
+func _calc_velocity(a : AttackArea) -> void:
+	vel_x = get_knockback_dir(a) * knockback_strength

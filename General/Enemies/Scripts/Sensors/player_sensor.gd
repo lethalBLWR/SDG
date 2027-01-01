@@ -106,8 +106,6 @@ func _physics_process(delta : float) -> void:
 		if(search_left <= 0):
 			blackboard.is_searching = false
 
-	blackboard.update_distance_to_target(enemy.global_position)
-
 
 func notice_player(player : Player) -> void:
 	memory_left = memory_time

@@ -19,7 +19,7 @@ var home : Vector2
 
 func enter() -> void:
 	timer = 0.0
-	enemy.play_animation(animation_name if animation_name else "fly")
+	play_state_animation("fly")
 
 
 func exit() -> void:

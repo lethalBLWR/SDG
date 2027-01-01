@@ -140,7 +140,10 @@ func _on_end_reached() -> void:
 		wait_timer = wait_time
 
 		# Turn around
-		target = 0.0 if progress > 0 else travel_distance
+		if(progress > 0):
+			target = 0.0
+		else:
+			target = travel_distance
 
 
 func _check_rider(delta : float) -> void:

@@ -20,7 +20,6 @@ const SAVE_SLOTS : Array [String] = [
 
 
 #region / standard variables
-var current_save_slot : int = 0
 var save_data : Dictionary
 
 var discovered_areas : Array = []
@@ -112,7 +111,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _create_new_game_save(slot  : int) -> void:
 	self.current_slot = slot       # member = the slot that was picked
-	current_save_slot = slot
 
 	discovered_areas.clear()
 	persistent_data.clear()
@@ -221,7 +219,6 @@ func load_game(save : int) -> void:
 		return
 
 	current_slot = save
-	current_save_slot = save
 	save_data = loaded_data
 
 	persistent_data = save_data.get("persistent_data", {})

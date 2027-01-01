@@ -104,7 +104,11 @@ func _ready() -> void:
 
 func _process(_delta : float) -> void:
 	timer_label.text = SaveManager.get_time_text(SaveManager.play_time)
-	timer_label.modulate = FINISHED_COLOR if SaveManager.is_tutorial_finished else Color.WHITE
+
+	if(SaveManager.is_tutorial_finished):
+		timer_label.modulate = FINISHED_COLOR
+	else:
+		timer_label.modulate = Color.WHITE
 
 
 func _on_tutorial_finished(best_time : float, is_record : bool, is_full_run : bool) -> void:
@@ -178,15 +182,15 @@ func _update_tile_overlays() -> void:
 	if(level == null):
 		return
 
-	for layer in level.find_children("*", "TileMapLayer", true, false):
-		if(!layer.has_meta("editor_collision_mode")):
-			layer.set_meta("editor_collision_mode", layer.collision_visibility_mode)
+	for tile_layer in level.find_children("*", "TileMapLayer", true, false):
+		if(!tile_layer.has_meta("editor_collision_mode")):
+			tile_layer.set_meta("editor_collision_mode", tile_layer.collision_visibility_mode)
 
 		if(has_test_tools()):
-			layer.collision_visibility_mode = layer.get_meta("editor_collision_mode")
+			tile_layer.collision_visibility_mode = tile_layer.get_meta("editor_collision_mode")
 		else:
 			# Default still shows it with Debug > Visible Collision Shapes
-			layer.collision_visibility_mode = TileMapLayer.DEBUG_VISIBILITY_MODE_DEFAULT
+			tile_layer.collision_visibility_mode = TileMapLayer.DEBUG_VISIBILITY_MODE_DEFAULT
 
 
 # No health bar or test buttons on the title screen
@@ -224,14 +228,22 @@ func fill_bar(bar : ProgressBar, old_tween : Tween, amount : float, max_amount :
 
 func set_bar_locked(bar : ProgressBar, locked : bool) -> void:
 	var background : StyleBoxFlat = bar.get_theme_stylebox("background")
-	background.border_color = LOCKED_BORDER if locked else NORMAL_BORDER
+
+	if(locked):
+		background.border_color = LOCKED_BORDER
+	else:
+		background.border_color = NORMAL_BORDER
 
 
 # The bar that the weapon in hand fills is bright, the other one is dimmed
 func update_weapon(slot : PlayerWeapons.Slot) -> void:
-	var uses_sand : bool = slot == PlayerWeapons.Slot.SAND
-	var sand_color : Color = Color.WHITE if uses_sand else UNUSED_COLOR
-	var ephemera_color : Color = UNUSED_COLOR if uses_sand else Color.WHITE
+	var sand_color : Color = UNUSED_COLOR
+	var ephemera_color : Color = UNUSED_COLOR
+
+	if(slot == PlayerWeapons.Slot.SAND):
+		sand_color = Color.WHITE
+	else:
+		ephemera_color = Color.WHITE
 
 	sand_label.modulate = sand_color
 	sand_bar.modulate = sand_color
@@ -241,8 +253,14 @@ func update_weapon(slot : PlayerWeapons.Slot) -> void:
 
 # The name of the selected spell, next to the bar that pays for it
 func update_spell(spell : SpellData) -> void:
-	sand_spell.text = spell.spell_name if spell.sand_cost > 0 else ""
-	ephemera_spell.text = spell.spell_name if spell.ephemera_cost > 0 else ""
+	sand_spell.text = ""
+	ephemera_spell.text = ""
+
+	if(spell.sand_cost > 0):
+		sand_spell.text = spell.spell_name
+
+	if(spell.ephemera_cost > 0):
+		ephemera_spell.text = spell.spell_name
 
 
 func update_debuff(type : PlayerDebuffs.Type, is_active : bool) -> void:
@@ -252,7 +270,10 @@ func update_debuff(type : PlayerDebuffs.Type, is_active : bool) -> void:
 	if(thorns_tween):
 		thorns_tween.kill()
 
-	var width : float = thorns.size.x if is_active else 0.0
+	var width : float = 0.0
+	if(is_active):
+		width = thorns.size.x
+
 	thorns_tween = create_tween()
 	thorns_tween.tween_property(thorns_clip, "size:x", width, THORNS_TIME)
 

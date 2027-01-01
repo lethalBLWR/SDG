@@ -61,7 +61,10 @@ func _on_area_entered(area : Area2D) -> void:
 # attacker, so there is nothing to aim. Each Rewindable decides that by itself
 func reflect(rewindable : Rewindable) -> bool:
 	# Away from the player, so things on the left get pushed left
-	var side : float = -1.0 if rewindable.global_position.x < global_position.x else 1.0
+	var side : float = 1.0
+	if(rewindable.global_position.x < global_position.x):
+		side = -1.0
+
 	if(!rewindable.rewind(Vector2(side, 0))):
 		return false
 
@@ -85,7 +88,10 @@ func blocks(attack_area : AttackArea) -> bool:
 # Placeholder look until there is art for the time magic. Draws the real
 # collision shape, so what the player sees is exactly what gets rewound
 func _draw() -> void:
-	var color : Color = success_color if has_hit else barrier_color
+	var color : Color = barrier_color
+	if(has_hit):
+		color = success_color
+
 	draw_set_transform_matrix(collision_shape.transform)
 	collision_shape.shape.draw(get_canvas_item(), Color(color, 0.35))
 	draw_set_transform_matrix(Transform2D.IDENTITY)

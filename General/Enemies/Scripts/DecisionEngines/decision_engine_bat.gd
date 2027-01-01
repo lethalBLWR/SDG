@@ -18,7 +18,10 @@ func _ready() -> void:
 
 func decide() -> EnemyState:
 	if(blackboard.damage_source):
-		return death_state if blackboard.health <= 0 else stun_state
+		if(blackboard.health <= 0):
+			return death_state
+
+		return stun_state
 
 	if(current_state is ESDeath || !blackboard.can_decide):
 		return null
@@ -33,7 +36,10 @@ func decide() -> EnemyState:
 		if(blackboard.is_searching):
 			return hover_state
 
-		return hang_state if is_hanging || (current_state == hover_state && hover_state.is_home()) else hover_state
+		if(is_hanging || (current_state == hover_state && hover_state.is_home())):
+			return hang_state
+
+		return hover_state
 
 	if(is_hanging || (current_state == hover_state && hover_state.is_ready())):
 		return swoop_state

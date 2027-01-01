@@ -32,9 +32,12 @@ var move_tween : Tween
 func _ready() -> void:
 	animation_player.play("walk")
 	animation_player.animation_finished.connect(_on_animation_finished)
-	change_direction(-1.0 
-	if(face_left_on_start) 
-	else(1.0))
+
+	if(face_left_on_start):
+		change_direction(-1.0)
+	else:
+		change_direction(1.0)
+
 	damage_area.damage_taken.connect(_on_damage_taken)
 
 	# Pass the Inspector value on to the area that hurts the player
@@ -42,10 +45,6 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-	
 func _physics_process(delta: float) -> void:
 	if(should_turn_around()):
 		change_direction(-dir)
@@ -115,7 +114,10 @@ func _on_animation_finished(anim_name : String) -> void:
 func knockback(attack_area_pos : Vector2) -> void: 
 	# The way it is facing, and not dir, because dir is still changing if it gets hit
 	# again during a knockback
-	var to : float = -1.0 if sprite_2d.flip_h else 1.0
+	var to : float = 1.0
+	if(sprite_2d.flip_h):
+		to = -1.0
+
 	var from : float = to
 	
 	# Pushed away from whoever is attacking

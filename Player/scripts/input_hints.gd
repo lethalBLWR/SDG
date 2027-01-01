@@ -316,7 +316,10 @@ func _add_tutorial_text(words : String) -> void:
 
 # Cuts one icon out of the sheet, without the empty space around the small ones
 func _get_icon(frame : int) -> AtlasTexture:
-	var width : int = SLOT_WIDTH if WIDE_FRAMES.has(frame) else ICON_WIDTH
+	var width : int = ICON_WIDTH
+	if(WIDE_FRAMES.has(frame)):
+		width = SLOT_WIDTH
+
 	@warning_ignore("integer_division")
 	var margin : int = (SLOT_WIDTH - width) / 2
 

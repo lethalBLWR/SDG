@@ -13,7 +13,7 @@ class_name ESIdle extends EnemyState
 
 
 func enter() -> void:
-	enemy.play_animation(animation_name if animation_name else "idle")
+	play_state_animation("idle")
 
 
 func physics_update(_delta : float) -> void:

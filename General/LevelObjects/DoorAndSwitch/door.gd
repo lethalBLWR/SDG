@@ -57,7 +57,7 @@ func _ready() -> void:
 
 	for c in get_children():
 		if(c is Switch):
-			c.activated.connect(_on_switch_activated)
+			c.activated.connect(open)
 			if(c.is_open):
 				_on_switch_is_open()
 
@@ -108,7 +108,8 @@ func _apply_size(visible_height : float) -> void:
 	collision_shape_2d.position = Vector2(0, top + TOP_MARGIN + collision_height / 2.0)
 
 
-func _on_switch_activated() -> void:
+# Called by the Switch child, or by an EnemyRush once every wave is beaten
+func open() -> void:
 	Audio.play_spatial_sound(DOOR_CRASH_AUDIO, global_position)
 	animation_player.play("open")
 
@@ -128,7 +129,8 @@ func _get_configuration_warnings() -> PackedStringArray:
 	if(get_tree().edited_scene_root == self):
 		return []
 
-	if(_check_for_switch() == false):
+	# An EnemyRush opens its doors by itself
+	if(_check_for_switch() == false && get_parent() is not EnemyRush):
 		return ["Requires a Switch node"]
 
 	return []

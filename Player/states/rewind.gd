@@ -123,7 +123,10 @@ func physics_process(_delta: float) -> PlayerState:
 		player.velocity.x = wall_jump.get_air_speed(player.direction.x * player.move_speed)
 
 	# Fall as fast as in the Fall state, so jumps feel the same
-	player.gravity_multiplier = fall.fall_gravity_multiplier if player.velocity.y > 0 else 1.0
+	if(player.velocity.y > 0):
+		player.gravity_multiplier = fall.fall_gravity_multiplier
+	else:
+		player.gravity_multiplier = 1.0
 
 	if(!tick(_delta)):
 		return next_state

@@ -202,7 +202,10 @@ func handle_input(_event : InputEvent) -> PlayerState:
 
 	# Let go of the wall
 	if(_event.is_action_pressed("down")):
-		return leave_to_rewind() if is_rewinding else fall
+		if(is_rewinding):
+			return leave_to_rewind()
+
+		return fall
 
 	return next_state
 

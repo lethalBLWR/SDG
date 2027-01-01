@@ -62,7 +62,10 @@ func update_player_look() -> void:
 
 
 func get_weapon(slot : Slot) -> WeaponData:
-	return sand_weapon if slot == Slot.SAND else ephemera_weapon
+	if(slot == Slot.SAND):
+		return sand_weapon
+
+	return ephemera_weapon
 
 
 # Called at the start of every swing (see attack.gd). Sets up the sword and its hitbox,
@@ -83,6 +86,10 @@ func start_swing() -> WeaponData:
 	var row_size : Vector2 = weapon.texture.get_size() / Vector2(1, weapon.sheet_rows)
 	attack_sprite.region_enabled = true
 	attack_sprite.region_rect = Rect2(Vector2(0, row_size.y * weapon.sheet_row), row_size)
-	attack_sprite.modulate = sand_color if swing_slot == Slot.SAND else ephemera_color
+
+	if(swing_slot == Slot.SAND):
+		attack_sprite.modulate = sand_color
+	else:
+		attack_sprite.modulate = ephemera_color
 
 	return weapon

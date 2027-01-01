@@ -117,7 +117,10 @@ func reset() -> void:
 
 
 func current_color() -> Color:
-	return rewound_color if is_rewound else rewindable_color
+	if(is_rewound):
+		return rewound_color
+
+	return rewindable_color
 
 
 func update_tint() -> void:

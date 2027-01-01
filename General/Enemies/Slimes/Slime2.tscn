@@ -119,15 +119,11 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func _physics_process(delta: float) -> void:
-	text = \"\"
+func _physics_process(_delta: float) -> void:
 	text = \"target = \" 
-	text += slime_2.blackboard.target.name if slime_2.blackboard.target else \"\"
+	if(slime_2.blackboard.target):
+		text += slime_2.blackboard.target.name
+
 	text += \"\\n dist = \"
 	text += str(slime_2.blackboard.distance_to_target)
 	

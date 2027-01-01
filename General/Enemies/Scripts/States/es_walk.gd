@@ -6,8 +6,7 @@ class_name ESWalk extends EnemyState
 
 func enter() -> void:
 	# What happens when we enter this state?
-	var anim : String = animation_name if animation_name else "walk"
-	enemy.play_animation(anim)
+	play_state_animation("walk")
 	pass
 
 

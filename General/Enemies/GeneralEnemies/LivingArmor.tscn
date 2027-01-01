@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://5egtelgyehll"]
 
 [ext_resource type="Script" uid="uid://doqvrs75jsubm" path="res://General/Enemies/Scripts/States/es_attack.gd" id="11_xi76e"]
-[ext_resource type="Script" uid="uid://crmm87gtppwdx" path="res://General/Enemies/Scripts/Sensors/edge_sensor.gd" id="18_42djt"]
-[ext_resource type="Script" uid="uid://y46u0w4fx5ef" path="res://General/Enemies/Scripts/DecisionEngines/decision_engine_basic_attack.gd" id="19_auqkd"]
+[ext_resource type="Script" uid="uid://bq71ha5v84766" path="res://General/Enemies/Scripts/States/es_chase.gd" id="chase"]
+[ext_resource type="Script" uid="uid://dism1guti6fqx" path="res://General/Enemies/Scripts/Sensors/edge_detector.gd" id="edge"]
+[ext_resource type="Script" uid="uid://l2ss8hsadnwl" path="res://General/Enemies/Scripts/DecisionEngines/decision_engine_hunter.gd" id="hunter"]
+[ext_resource type="Script" uid="uid://dowjimkn0ot57" path="res://General/Enemies/Scripts/States/es_idle.gd" id="idle"]
 [ext_resource type="Script" uid="uid://vu4k4yb0yeny" path="res://General/Combat/AttackArea/attack_area.gd" id="21_cx6cf"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/Combat/DamageArea/damage_area.gd" id="damage"]
 [ext_resource type="Script" uid="uid://bmy3cwpn78wuv" path="res://General/Enemies/Scripts/States/es_death.gd" id="death"]
 [ext_resource type="AudioStream" uid="uid://b3yje11xtp6ft" path="res://Assets/audio/enemies/slime_death.wav" id="death_audio"]
 [ext_resource type="Script" uid="uid://dab0r71ys1b63" path="res://General/Enemies/Scripts/enemy.gd" id="enemy"]
-[ext_resource type="Script" uid="uid://bpe1t5rp3226g" path="res://General/Enemies/Scripts/DecisionEngines/decision_engine_basic.gd" id="engine"]
 [ext_resource type="Script" uid="uid://bixyq0yn2vc4j" path="res://General/Combat/HazardArea/hazard_area.gd" id="hazard"]
 [ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://Assets/audio/enemies/hit.wav" id="hit_audio"]
 [ext_resource type="Resource" uid="uid://diumrufx6msco" path="res://General/ItemDropper/Drops/coins_medium.tres" id="loot_coins"]
@@ -63,20 +64,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../AttackArea")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.62501246),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [0.2],
-"method": &"activate"
-}]
 }
 
 [sub_resource type="Animation" id="Animation_death"]
@@ -183,6 +170,7 @@ metadata/_custom_type_script = "uid://bqjvj2pqeo7n2"
 size = Vector2(31.5, 26.75)
 
 [node name="LivingArmor" type="CharacterBody2D" unique_id=1973947207]
+position = Vector2(1, 0)
 scale = Vector2(2, 2)
 collision_layer = 0
 collision_mask = 3
@@ -248,13 +236,33 @@ unique_name_in_owner = true
 script = ExtResource("death")
 death_audio = ExtResource("death_audio")
 
-[node name="ESAttack" type="Node" parent="EnemyStateMachine" unique_id=858653284]
+[node name="ESIdle" type="Node" parent="EnemyStateMachine" unique_id=695425565]
+unique_name_in_owner = true
+script = ExtResource("idle")
+duration = 2.8
+
+[node name="ESChase" type="Node" parent="EnemyStateMachine" unique_id=2035525363]
+unique_name_in_owner = true
+script = ExtResource("chase")
+stop_distance = 75.0
+
+[node name="ESAttack" type="Node" parent="EnemyStateMachine" unique_id=858653284 node_paths=PackedStringArray("attack_area")]
 unique_name_in_owner = true
 script = ExtResource("11_xi76e")
-metadata/_custom_type_script = "uid://doqvrs75jsubm"
+attack_area = NodePath("../../AttackArea")
+max_range = 90.0
+max_height = 60.0
+hit_start = 0.62
+hit_end = 0.82
 
-[node name="DecisionEngineBasic" type="Node" parent="." unique_id=20574565]
-script = ExtResource("engine")
+[node name="DecisionEngineHunter" type="Node" parent="." unique_id=323946140 node_paths=PackedStringArray("walk_state", "idle_state", "chase_state", "stun_state", "death_state")]
+script = ExtResource("hunter")
+walk_state = NodePath("../EnemyStateMachine/ESWalk")
+idle_state = NodePath("../EnemyStateMachine/ESIdle")
+chase_state = NodePath("../EnemyStateMachine/ESChase")
+stun_state = NodePath("../EnemyStateMachine/ESStun")
+death_state = NodePath("../EnemyStateMachine/ESDeath")
+can_be_stunned_mid_attack = false
 
 [node name="PlayerSensor" type="Area2D" parent="." unique_id=68263797]
 position = Vector2(0, -38)
@@ -275,24 +283,22 @@ position = Vector2(0, -24)
 script = ExtResource("loot_dropper")
 items = Array[ExtResource("loot_data")]([ExtResource("loot_coins")])
 
-[node name="EdgeSensor" type="RayCast2D" parent="." unique_id=902391731]
-position = Vector2(12, 0)
-target_position = Vector2(0, 11)
-collision_mask = 3
-script = ExtResource("18_42djt")
-metadata/_custom_type_script = "uid://crmm87gtppwdx"
-
-[node name="DecisionEngineBasicAttack" type="Node" parent="." unique_id=1763490889]
-script = ExtResource("19_auqkd")
-metadata/_custom_type_script = "uid://y46u0w4fx5ef"
+[node name="EdgeDetector" type="RayCast2D" parent="." unique_id=847877000]
+position = Vector2(12, -10)
+target_position = Vector2(0, 22)
+script = ExtResource("edge")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=897081554]
+visible = false
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("21_cx6cf")
+damage = 4.0
+hitbox_size = Vector2(31.5, 26.75)
+hitbox_offset = Vector2(22.5, -13.5)
 metadata/_custom_type_script = "uid://vu4k4yb0yeny"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=544973689]
-position = Vector2(23, -13.375)
+position = Vector2(22.5, -13.5)
 shape = SubResource("RectangleShape2D_j4pyg")
 debug_color = Color(0.7019608, 0, 0.06666667, 0.17254902)

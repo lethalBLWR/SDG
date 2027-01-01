@@ -21,7 +21,7 @@ var found_ceiling : bool = false
 
 func enter() -> void:
 	enemy.velocity = Vector2.ZERO
-	enemy.play_animation(animation_name if animation_name else "hang")
+	play_state_animation("hang")
 
 
 func physics_update(_delta : float) -> void:

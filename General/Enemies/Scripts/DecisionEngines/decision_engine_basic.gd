@@ -35,6 +35,4 @@ func decide() -> EnemyState:
 	if(es_chase && (blackboard.target || blackboard.is_searching)):
 		return es_chase
 
-	if(blackboard.edge_detected):
-		enemy.change_dir(-blackboard.dir)
 	return es_walk # default state

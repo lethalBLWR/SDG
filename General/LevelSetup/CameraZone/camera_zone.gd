@@ -124,7 +124,10 @@ func _on_start_over() -> void:
 
 # A player who starts the level inside a zone should see its view right away
 func get_move_time() -> float:
-	return 0.0 if is_new else move_time
+	if(is_new):
+		return 0.0
+
+	return move_time
 
 
 func _get_camera() -> PlayerCamera:

@@ -20,7 +20,7 @@ func _ready() -> void:
 	else: 
 		for c in get_parent().get_children():
 			if(c is DamageArea):
-				c.damage_taken.emit(_on_hit)			
+				c.damage_taken.connect(_on_hit)			
 	
 	
 	pass # Replace with function body.
