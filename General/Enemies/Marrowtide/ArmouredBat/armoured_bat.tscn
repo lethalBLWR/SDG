@@ -172,10 +172,12 @@ gives_resources = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=743881762]
 shape = SubResource("RectangleShape2D_av0t2")
 
-[node name="PlayerSensor" type="Node2D" parent="." unique_id=1638151949]
+[node name="PlayerSensor" type="Area2D" parent="." unique_id=1638151949]
 script = ExtResource("6_s7rla")
-sight_range = 480.0
 lose_range = 900.0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayerSensor"]
+polygon = PackedVector2Array(0, 0, 451, 163, 336, 336, 0, 480, -336, 336, -451, 163)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=488202696]
 root_node = NodePath("../Sprite2D")

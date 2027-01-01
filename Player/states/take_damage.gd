@@ -18,7 +18,8 @@ var dir : float = 1.0
 
 #region / on-ready variables
 @onready var damage_area: DamageArea = %DamageArea
-@onready var hurt_audio: AudioStreamPlayer2D = %HurtAudio
+const HURT_SOUND = preload("res://Assets/audio/player/aargh.wav")
+
 #endregion
 
 
@@ -35,8 +36,7 @@ func enter() -> void:
 
 	time = knockback_duration
 	damage_area.make_invulnerable(invulnerable_duration)
-
-	hurt_audio.play()
+	Audio.play_spatial_sound(HURT_SOUND, player.global_position, false, true, 0.4)
 	pass
 
 

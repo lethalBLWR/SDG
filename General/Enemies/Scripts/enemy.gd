@@ -8,7 +8,7 @@ signal was_killed()
 
 @export var health : float = 3
 @export var affected_by_gravity : bool = true
-@export var face_left_on_start : bool = false
+@export var face_left_on_start : bool = false :
 	set(value):
 		face_left_on_start = value 
 		_update_face_left()
@@ -29,6 +29,8 @@ var blackboard : Blackboard
 func _ready() -> void:
 	if(Engine.is_editor_hint()):
 		set_physics_process(false)
+		# The setter runs before the sprite exists when a scene opens, so do it again here
+		_update_face_left()
 		return
 	setup()
 	pass 
@@ -154,7 +156,7 @@ func _update_face_left() -> void:
 	if(!Engine.is_editor_hint()):
 		return
 	for c in get_children(): 
-		if(c is Spirte2D):
-			c.flip.h = face_left_on_start
+		if(c is Sprite2D):
+			c.flip_h = face_left_on_start
 	
 	pass

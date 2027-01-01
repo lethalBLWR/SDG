@@ -1,5 +1,6 @@
 class_name ESChase extends EnemyState
-# Walks towards the player, and waits at edges and walls instead of falling off
+# Walks towards the player, or to a sound it heard. Waits at edges and walls instead of
+# falling off
 
 
 #region / export variables
@@ -25,7 +26,10 @@ func enter() -> void:
 
 func physics_update(_delta : float) -> void:
 	if(!blackboard.target):
-		stand()
+		if(blackboard.is_searching):
+			go_to_sound()
+		else:
+			stand()
 		return
 
 	var distance_x : float = blackboard.target.global_position.x - enemy.global_position.x
@@ -44,6 +48,20 @@ func physics_update(_delta : float) -> void:
 
 	face(to_player)
 	if(absf(distance_x) <= stop_distance || enemy.should_turn_around()):
+		stand()
+	else:
+		move()
+
+
+# PlayerSensor ends the search once it has stood still for long enough
+func go_to_sound() -> void:
+	var distance_x : float = blackboard.sound_position.x - enemy.global_position.x
+	if(absf(distance_x) <= TURN_DISTANCE):
+		stand()
+		return
+
+	face(signf(distance_x))
+	if(enemy.should_turn_around()):
 		stand()
 	else:
 		move()

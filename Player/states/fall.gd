@@ -17,7 +17,7 @@ var buffer_timer : float = 0
 
 
 #region / on-ready variables
-@onready var land_audio: AudioStreamPlayer2D = %LandAudio
+const LAND_AUDIO = preload("res://Assets/audio/player/land.wav")
 #endregion
 
 
@@ -102,7 +102,7 @@ func process(_delta: float) -> PlayerState:
 func physics_process(_delta: float) -> PlayerState:
 	if(player.is_on_floor()):
 		VisualEffects.land_dust(player.global_position)
-		land_audio.play()
+		Audio.play_spatial_sound(LAND_AUDIO, player.global_position, false, true, 0.5)
 
 		if(buffer_timer > 0):
 			return jump

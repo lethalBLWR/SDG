@@ -122,7 +122,7 @@ func play_spatial_sound(
 	pos : Vector2, 
 	ignore_pool : bool = false,
 	was_player : bool = false, 
-	volume : bool = 0.5
+	volume : float = 0.5
 	) -> void:
 
 	if(ignore_pool):

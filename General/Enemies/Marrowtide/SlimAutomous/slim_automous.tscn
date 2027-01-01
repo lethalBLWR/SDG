@@ -162,11 +162,13 @@ position = Vector2(21, -20)
 target_position = Vector2(0, 44)
 script = ExtResource("6_lfqt6")
 
-[node name="PlayerSensor" type="Node2D" parent="." unique_id=988260225]
+[node name="PlayerSensor" type="Area2D" parent="." unique_id=988260225]
 position = Vector2(0, -90)
 script = ExtResource("7_squlm")
-sight_range = 480.0
 lose_range = 730.0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayerSensor"]
+polygon = PackedVector2Array(0, 0, 480, -240, 480, 240)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1866284479]
 root_node = NodePath("../Sprite2D")

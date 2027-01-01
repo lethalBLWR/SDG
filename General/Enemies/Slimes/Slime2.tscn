@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bmy3cwpn78wuv" path="res://General/Enemies/Scripts/States/es_death.gd" id="9_xq22b"]
 [ext_resource type="Script" uid="uid://bpe1t5rp3226g" path="res://General/Enemies/Scripts/DecisionEngines/decision_engine_basic.gd" id="10_cbhrs"]
 [ext_resource type="Script" uid="uid://bdbjbg2tguwa6" path="res://General/Enemies/Scripts/Sensors/player_sensor.gd" id="11_7r346"]
+[ext_resource type="Script" uid="uid://bq71ha5v84766" path="res://General/Enemies/Scripts/States/es_chase.gd" id="12_chase"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_67m5u"]
 radius = 8.99966
@@ -205,6 +206,11 @@ knockback_strength = null
 animation_name = null
 metadata/_custom_type_script = "uid://bmy3cwpn78wuv"
 
+[node name="ESChase" type="Node" parent="EnemyStateMachine"]
+unique_name_in_owner = true
+script = ExtResource("12_chase")
+stop_distance = 0.0
+
 [node name="DecisionEngineBasic" type="Node" parent="." unique_id=1439437512]
 script = ExtResource("10_cbhrs")
 metadata/_custom_type_script = "uid://bpe1t5rp3226g"
@@ -217,7 +223,6 @@ script = SubResource("GDScript_mwm2c")
 [node name="PlayerSensor" type="Area2D" parent="Label" unique_id=2020635698]
 unique_name_in_owner = true
 script = ExtResource("11_7r346")
-sight_range = null
 lose_range = null
 memory_time = null
 blocked_by_walls = null

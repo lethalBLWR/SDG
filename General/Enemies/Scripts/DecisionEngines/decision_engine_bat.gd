@@ -29,6 +29,10 @@ func decide() -> EnemyState:
 	var is_hanging : bool = current_state == null || current_state == hang_state
 
 	if(!blackboard.target):
+		# Hover also flies to a sound
+		if(blackboard.is_searching):
+			return hover_state
+
 		return hang_state if is_hanging || (current_state == hover_state && hover_state.is_home()) else hover_state
 
 	if(is_hanging || (current_state == hover_state && hover_state.is_ready())):

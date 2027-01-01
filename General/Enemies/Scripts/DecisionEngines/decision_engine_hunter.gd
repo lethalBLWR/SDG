@@ -52,6 +52,10 @@ func decide() -> EnemyState:
 		return null
 
 	if(!blackboard.target):
+		# Chase also walks to a sound
+		if(blackboard.is_searching):
+			return chase_state
+
 		return decide_calm()
 
 	# Start with walking the next time it calms down

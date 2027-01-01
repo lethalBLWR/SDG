@@ -166,9 +166,12 @@ position = Vector2(34, -20)
 target_position = Vector2(0, 44)
 script = ExtResource("6_li883")
 
-[node name="PlayerSensor" type="Node2D" parent="." unique_id=868852915]
+[node name="PlayerSensor" type="Area2D" parent="." unique_id=868852915]
 position = Vector2(0, -90)
 script = ExtResource("7_77qec")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayerSensor"]
+polygon = PackedVector2Array(0, 0, 400, -200, 400, 200)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2076143105]
 root_node = NodePath("../Sprite2D")

@@ -1,9 +1,8 @@
 class_name PlayerStateJump extends PlayerState
 
 
-#region / on-ready variables
-@onready var jump_audio: AudioStreamPlayer2D = %JumpAudio
-#endregion
+const JUMP_AUDIO = preload("res://Assets/audio/player/jump.wav")
+
 
 
 #what happens when the state is initialized?
@@ -25,6 +24,7 @@ func enter() -> void:
 
 	#player.velocity.y = -player.jump_velocity * 1.1
 	#jump_audio.play()
+	
 	do_jump()
 
 	# Buffered jump (pressed while falling) but the button was already
@@ -113,4 +113,4 @@ func do_jump() -> void:
 	player.jump_count += 1
 	player.velocity.y = -player.jump_velocity * 1.1
 
-	jump_audio.play()
+	Audio.play_spatial_sound(JUMP_AUDIO, player.global_position, false, true, 0.75)

@@ -1,6 +1,6 @@
 class_name ESHover extends EnemyState
 # Flies in place between two swoops, and goes back up to the height it hangs at.
-# Without a target it flies home instead
+# Without a target it flies above a sound it heard, or home
 
 
 #region / export variables
@@ -33,6 +33,10 @@ func physics_update(delta : float) -> void:
 	if(blackboard.target):
 		spot.x = enemy.global_position.x
 		face(blackboard.target.global_position.x)
+	elif(blackboard.is_searching):
+		# Stays up high, and only flies above the sound
+		spot.x = blackboard.sound_position.x
+		face(spot.x)
 	else:
 		face(home.x)
 
