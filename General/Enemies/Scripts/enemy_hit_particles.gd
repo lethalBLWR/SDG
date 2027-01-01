@@ -18,7 +18,9 @@ func _ready() -> void:
 		
 		
 	else: 
-		pass
+		for c in get_parent().get_children():
+			if(c is DamageArea):
+				c.damage_taken.emit(_on_hit)			
 	
 	
 	pass # Replace with function body.
@@ -26,6 +28,7 @@ func _ready() -> void:
 func _on_hit(a : AttackArea) -> void:
 	
 	var dir : Vector2 = global_position.direction_to(a.global_position)
+	dir.x *= -1
 	var particles = hit_particles
 	
 	if(enemy_was_killed): 

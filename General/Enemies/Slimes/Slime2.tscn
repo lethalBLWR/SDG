@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://bq71ha5v84766" path="res://General/Enemies/Scripts/States/es_chase.gd" id="12_chase"]
 [ext_resource type="Script" uid="uid://cm5ppogppxi1b" path="res://General/Enemies/Scripts/enemy_hit_particles.gd" id="13_1dtkt"]
 [ext_resource type="Script" uid="uid://bqjvj2pqeo7n2" path="res://General/GlobalScripts/VisualEffects/hit_particle_settings.gd" id="14_jhong"]
+[ext_resource type="Script" uid="uid://dk1q6ou8tlq7d" path="res://General/ItemDropper/Scripts/loot_dropper.gd" id="15_jhong"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_67m5u"]
 radius = 8.99966
@@ -273,3 +274,8 @@ script = ExtResource("13_1dtkt")
 hit_particles = Array[ExtResource("14_jhong")]([SubResource("Resource_ko6gl")])
 death_particles = Array[ExtResource("14_jhong")]([SubResource("Resource_srmy7"), SubResource("Resource_mw24y")])
 metadata/_custom_type_script = "uid://cm5ppogppxi1b"
+
+[node name="LootDropper" type="Marker2D" parent="." unique_id=188446624]
+position = Vector2(0, 7)
+script = ExtResource("15_jhong")
+metadata/_custom_type_script = "uid://dk1q6ou8tlq7d"
