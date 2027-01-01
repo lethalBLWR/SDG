@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://5egtelgyehll"]
+
+[ext_resource type="Script" uid="uid://dab0r71ys1b63" path="res://General/Enemies/Scripts/enemy.gd" id="1_5hwxi"]
+
+[node name="LivingArmor" type="CharacterBody2D" unique_id=1973947207]
+script = ExtResource("1_5hwxi")
+metadata/_custom_type_script = "uid://dab0r71ys1b63"
