@@ -1,5 +1,5 @@
 @icon("res://Assets/icons/player_sensor.svg")
-class_name PlayerSensor extends Node2D
+class_name PlayerSensor extends Area2D
 # Looks for the player, and tells the enemy through its blackboard (target and
 # distance_to_target). Add it as a child of an Enemy, about where its eyes are
 
@@ -7,6 +7,9 @@ class_name PlayerSensor extends Node2D
 #region / constant variables
 # The player's position is at their feet, so look this much higher
 const PLAYER_CENTER : Vector2 = Vector2(0, -59)
+signal player_entered
+signal player_exited 
+signal started_searching 
 #endregion
 
 
@@ -22,23 +25,60 @@ const PLAYER_CENTER : Vector2 = Vector2(0, -59)
 
 # Off = sees the player through walls
 @export var blocked_by_walls : bool = true
+@export var search_duration : float = 2.0
 #endregion
 
 
 #region / standard variables
 var enemy : Enemy
 var memory_left : float = 0.0
+var timer : float 
+
 #endregion
 
 
 func _ready() -> void:
+	set_collision_mask_value(1, false)
+	set_collision_layer_value(1, false)
+	
 	if(owner is Enemy):
 		enemy = owner
+		set_collision_mask_value(5, true)
+		body_entered.connect(_on_body_entered)
+		body_exited.connect(_on_body_exited)
+		enemy.direction_changed.connect(_on_direction_changed)
 	else:
 		set_physics_process(false)
 
 
+func _on_body_entered(n : Node2D) -> void: 
+	started_searching.emit()
+	player_entered.emit()
+	enemy.blackboard.target = n
+	pass
+
+func _on_body_exited(n : Node2D) -> void: 
+	player_exited.emit()
+	timer = search_duration
+	
+	pass
+
+func _on_direction_changed(dir : float) -> void: 
+	if(dir < 0): 
+		scale.x = -1
+	elif(dir > 0):
+		scale.x = 1
+	pass
+	
+	
+
 func _physics_process(delta : float) -> void:
+	if(timer > 0):
+		timer -= delta
+		if(timer <= 0):
+			player_exited.emit()
+			enemy.blackboard.target = null
+		
 	var blackboard : Blackboard = enemy.blackboard
 	var player : Player = get_tree().get_first_node_in_group("Player")
 

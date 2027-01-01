@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dfknk8lnof1gd" path="res://General/Enemies/Scripts/States/es_stun.gd" id="8_ngum1"]
 [ext_resource type="Script" uid="uid://bmy3cwpn78wuv" path="res://General/Enemies/Scripts/States/es_death.gd" id="9_xq22b"]
 [ext_resource type="Script" uid="uid://bpe1t5rp3226g" path="res://General/Enemies/Scripts/DecisionEngines/decision_engine_basic.gd" id="10_cbhrs"]
+[ext_resource type="Script" uid="uid://bdbjbg2tguwa6" path="res://General/Enemies/Scripts/Sensors/player_sensor.gd" id="11_7r346"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_67m5u"]
 radius = 8.99966
@@ -101,12 +102,37 @@ _data = {
 &"walk": SubResource("Animation_6iveu")
 }
 
+[sub_resource type="GDScript" id="GDScript_mwm2c"]
+script/source = "extends Label
+
+@onready var slime_2: Enemy = $\"..\"
+@onready var player_sensor: PlayerSensor = %PlayerSensor
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _physics_process(delta: float) -> void:
+	text = \"\"
+	text = \"target = \" 
+	text += slime_2.blackboard.target.name if slime_2.blackboard.target else \"\"
+	text += \"\\n dist = \"
+	text += str(slime_2.blackboard.distance_to_target)
+	
+	pass
+"
+
 [node name="Slime2" type="CharacterBody2D" unique_id=581010684]
 scale = Vector2(2, 2)
 collision_layer = 0
 collision_mask = 3
 script = ExtResource("1_4nksj")
-death_sound = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=838557964]
 position = Vector2(-3.7252903e-09, 0)
@@ -175,3 +201,17 @@ metadata/_custom_type_script = "uid://bmy3cwpn78wuv"
 [node name="DecisionEngineBasic" type="Node" parent="." unique_id=1439437512]
 script = ExtResource("10_cbhrs")
 metadata/_custom_type_script = "uid://bpe1t5rp3226g"
+
+[node name="Label" type="Label" parent="." unique_id=579293662]
+offset_right = 40.0
+offset_bottom = 15.0
+script = SubResource("GDScript_mwm2c")
+
+[node name="PlayerSensor" type="Area2D" parent="Label" unique_id=2020635698]
+unique_name_in_owner = true
+script = ExtResource("11_7r346")
+metadata/_custom_type_script = "uid://bdbjbg2tguwa6"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Label/PlayerSensor" unique_id=1124327571]
+position = Vector2(-14.5, 5)
+polygon = PackedVector2Array(15, 3, 57.5, -8.5, 57.5, 21)

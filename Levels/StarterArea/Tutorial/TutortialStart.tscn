@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://dm3x8kq5wn2vt" path="res://General/LevelSetup/CameraZone/camera_zone.tscn" id="22_1yiqg"]
 [ext_resource type="Texture2D" uid="uid://j3y8q5dinwh8" path="res://Assets/Sprites/Props/abilities_v2.png" id="23_rlwef"]
 [ext_resource type="Script" uid="uid://dtqnhr0k5w31e" path="res://General/LevelObjects/ThreeWayDoor/challenge_sign.gd" id="24_gtswx"]
+[ext_resource type="Script" uid="uid://bdbjbg2tguwa6" path="res://General/Enemies/Scripts/Sensors/player_sensor.gd" id="25_7r8us"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rubble"]
 atlas = ExtResource("21_fk077")
@@ -305,3 +306,9 @@ scale = Vector2(2.8, 2.8)
 texture = SubResource("AtlasTexture_jump")
 script = ExtResource("24_gtswx")
 challenge = "jump"
+
+[node name="PlayerSensor" type="Area2D" parent="." unique_id=1155463040]
+script = ExtResource("25_7r8us")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayerSensor" unique_id=1700773244]
+polygon = PackedVector2Array(0, 0, 256, -128, 256, 128)
