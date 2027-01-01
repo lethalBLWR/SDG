@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://bpe1t5rp3226g" path="res://General/Enemies/Scripts/DecisionEngines/decision_engine_basic.gd" id="10_cbhrs"]
 [ext_resource type="Script" uid="uid://bdbjbg2tguwa6" path="res://General/Enemies/Scripts/Sensors/player_sensor.gd" id="11_7r346"]
 [ext_resource type="Script" uid="uid://bq71ha5v84766" path="res://General/Enemies/Scripts/States/es_chase.gd" id="12_chase"]
+[ext_resource type="Script" uid="uid://cm5ppogppxi1b" path="res://General/Enemies/Scripts/enemy_hit_particles.gd" id="13_1dtkt"]
+[ext_resource type="Script" uid="uid://bqjvj2pqeo7n2" path="res://General/GlobalScripts/VisualEffects/hit_particle_settings.gd" id="14_jhong"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_67m5u"]
 radius = 8.99966
@@ -129,6 +131,37 @@ func _physics_process(delta: float) -> void:
 	pass
 "
 
+[sub_resource type="Gradient" id="Gradient_nh63n"]
+offsets = PackedFloat32Array(0.52866244, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sek4v"]
+gradient = SubResource("Gradient_nh63n")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="Resource" id="Resource_ko6gl"]
+script = ExtResource("14_jhong")
+count = 12
+color = Color(0.25490198, 0.46666667, 0.84705883, 1)
+texture = SubResource("GradientTexture2D_sek4v")
+metadata/_custom_type_script = "uid://bqjvj2pqeo7n2"
+
+[sub_resource type="Resource" id="Resource_srmy7"]
+script = ExtResource("14_jhong")
+count = 24
+color = Color(0.25490198, 0.46666667, 0.84705883, 1)
+metadata/_custom_type_script = "uid://bqjvj2pqeo7n2"
+
+[sub_resource type="Resource" id="Resource_mw24y"]
+script = ExtResource("14_jhong")
+color = Color(0.89275455, 0.9746094, 0.8860593, 1)
+metadata/_custom_type_script = "uid://bqjvj2pqeo7n2"
+
 [node name="Slime2" type="CharacterBody2D" unique_id=581010684]
 scale = Vector2(2, 2)
 collision_layer = 0
@@ -139,6 +172,7 @@ face_left_on_start = true
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=838557964]
 position = Vector2(-3.7252903e-09, 0)
 texture = ExtResource("2_bbf2e")
+flip_h = true
 hframes = 6
 vframes = 3
 
@@ -206,7 +240,7 @@ knockback_strength = null
 animation_name = null
 metadata/_custom_type_script = "uid://bmy3cwpn78wuv"
 
-[node name="ESChase" type="Node" parent="EnemyStateMachine"]
+[node name="ESChase" type="Node" parent="EnemyStateMachine" unique_id=287133680]
 unique_name_in_owner = true
 script = ExtResource("12_chase")
 stop_distance = 0.0
@@ -232,3 +266,10 @@ metadata/_custom_type_script = "uid://bdbjbg2tguwa6"
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Label/PlayerSensor" unique_id=1124327571]
 position = Vector2(-14.5, 5)
 polygon = PackedVector2Array(15, 3, 57.5, -8.5, 57.5, 21)
+
+[node name="EnemyHitParticles" type="Marker2D" parent="." unique_id=1570631614]
+position = Vector2(0, 7)
+script = ExtResource("13_1dtkt")
+hit_particles = Array[ExtResource("14_jhong")]([SubResource("Resource_ko6gl")])
+death_particles = Array[ExtResource("14_jhong")]([SubResource("Resource_srmy7"), SubResource("Resource_mw24y")])
+metadata/_custom_type_script = "uid://cm5ppogppxi1b"
