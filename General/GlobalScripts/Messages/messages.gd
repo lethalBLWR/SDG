@@ -40,6 +40,10 @@ signal player_debuff_changed(type : PlayerDebuffs.Type, is_active : bool)
 @warning_ignore("unused_signal")
 signal red_coins_changed()
 
+# The money dropped by enemies, not the red coins
+@warning_ignore("unused_signal")
+signal player_currency_changed(amount : int)
+
 # best_time is -1 when there is no record yet. is_full_run = started from a new game
 @warning_ignore("unused_signal")
 signal tutorial_finished(best_time : float, is_record : bool, is_full_run : bool)

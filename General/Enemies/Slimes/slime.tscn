@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://bixyq0yn2vc4j" path="res://General/Combat/HazardArea/hazard_area.gd" id="3_a1o1a"]
 [ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/Combat/DamageArea/damage_area.gd" id="4_puecu"]
 [ext_resource type="Script" uid="uid://dism1guti6fqx" path="res://General/Enemies/Scripts/Sensors/edge_detector.gd" id="6_a1o1a"]
+[ext_resource type="Script" uid="uid://dk1q6ou8tlq7d" path="res://General/ItemDropper/Scripts/loot_dropper.gd" id="loot_dropper"]
+[ext_resource type="Script" uid="uid://4tgt1m8fru8s" path="res://General/ItemDropper/Scripts/loot_data.gd" id="loot_data"]
+[ext_resource type="Resource" uid="uid://day7p7do5ppdk" path="res://General/ItemDropper/Drops/coins_small.tres" id="loot_coins"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6iveu"]
 radius = 8.99966
@@ -145,3 +148,8 @@ position = Vector2(10, 14)
 target_position = Vector2(0, 8.08)
 script = ExtResource("6_a1o1a")
 metadata/_custom_type_script = "uid://dism1guti6fqx"
+
+[node name="LootDropper" type="Marker2D" parent="."]
+position = Vector2(0, 7)
+script = ExtResource("loot_dropper")
+items = Array[ExtResource("loot_data")]([ExtResource("loot_coins")])

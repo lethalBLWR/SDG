@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bgn8rovjmpa46"]
+
+[ext_resource type="Script" uid="uid://oib4dn1uwl4f" path="res://General/Pickups/CurrencyCoin/currency_coin.gd" id="1_coin"]
+[ext_resource type="SpriteFrames" uid="uid://ckb1c7kpog43k" path="res://General/Pickups/CurrencyCoin/currency_coin_frames.tres" id="2_frames"]
+[ext_resource type="AudioStream" uid="uid://b7thrcojkb3y7" path="res://Assets/audio/ui/ui_bloop_audio.wav" id="3_audio"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 11.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 16.0
+
+[node name="CurrencyCoin" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_coin")
+pickup_audio = ExtResource("3_audio")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="PickupArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea"]
+shape = SubResource("CircleShape2D_pickup")

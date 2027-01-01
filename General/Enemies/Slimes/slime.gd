@@ -2,6 +2,9 @@
 
 class_name Slime extends CharacterBody2D
 
+# LootDropper listens for this, same as on Enemy
+signal was_killed()
+
 #region // Variables 
 @export var health : float = 20.0
 @export var move_speed : float = 30.0
@@ -97,6 +100,7 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 			Audio.play_spatial_sound(death_sound, global_position)
 		damage_area.queue_free()
 		hazard_area.queue_free()
+		was_killed.emit()
 	
 	
 	pass

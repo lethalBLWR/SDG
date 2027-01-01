@@ -80,6 +80,12 @@ var gravity_multiplier : float = 1.0
 
 var jump_count : int = 0
 
+# The money enemies drop. Kept in the save file
+var currency : int = 0 :
+	set(value):
+		currency = maxi(value, 0)
+		Messages.player_currency_changed.emit(currency)
+
 # Was jump held when the game got paused? See _notification()
 var jump_held_at_pause : bool = false
 var dash_count : int = 0

@@ -60,6 +60,7 @@ var hide_test_abilities : bool = false
 
 @onready var timer_label: Label = %TimerLabel
 @onready var coin_label: Label = %CoinLabel
+@onready var currency_label: Label = %CurrencyLabel
 
 @onready var finish_banner: VBoxContainer = %FinishBanner
 @onready var finish_time_label: Label = %FinishTimeLabel
@@ -81,6 +82,7 @@ func _ready() -> void:
 	Messages.player_spell_swapped.connect(update_spell)
 	Messages.player_debuff_changed.connect(update_debuff)
 	Messages.red_coins_changed.connect(update_red_coins)
+	Messages.player_currency_changed.connect(update_currency)
 	Messages.tutorial_finished.connect(_on_tutorial_finished)
 	SceneManager.load_scene_started.connect(hide_finish_banner)
 
@@ -141,6 +143,10 @@ func hide_finish_banner() -> void:
 
 func update_red_coins() -> void:
 	coin_label.text = "%d/%d" % [RedCoin.get_collected(), RedCoin.get_total()]
+
+
+func update_currency(amount : int) -> void:
+	currency_label.text = str(amount)
 
 
 # Only for testing, so players never see them in an exported game

@@ -16,6 +16,9 @@
 [ext_resource type="Script" uid="uid://bmy3cwpn78wuv" path="res://General/Enemies/Scripts/States/es_death.gd" id="14_6onh2"]
 [ext_resource type="AudioStream" uid="uid://b3yje11xtp6ft" path="res://Assets/audio/enemies/slime_death.wav" id="15_gfn8k"]
 [ext_resource type="Script" uid="uid://l2ss8hsadnwl" path="res://General/Enemies/Scripts/DecisionEngines/decision_engine_hunter.gd" id="16_kmut2"]
+[ext_resource type="Script" uid="uid://dk1q6ou8tlq7d" path="res://General/ItemDropper/Scripts/loot_dropper.gd" id="loot_dropper"]
+[ext_resource type="Script" uid="uid://4tgt1m8fru8s" path="res://General/ItemDropper/Scripts/loot_data.gd" id="loot_data"]
+[ext_resource type="Resource" uid="uid://diumrufx6msco" path="res://General/ItemDropper/Drops/coins_medium.tres" id="loot_coins"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_eee7k"]
 radius = 33.0
@@ -214,3 +217,8 @@ walk_state = NodePath("../EnemyStateMachine/ESWalk")
 chase_state = NodePath("../EnemyStateMachine/ESChase")
 stun_state = NodePath("../EnemyStateMachine/ESStun")
 death_state = NodePath("../EnemyStateMachine/ESDeath")
+
+[node name="LootDropper" type="Marker2D" parent="."]
+position = Vector2(0, -48)
+script = ExtResource("loot_dropper")
+items = Array[ExtResource("loot_data")]([ExtResource("loot_coins")])

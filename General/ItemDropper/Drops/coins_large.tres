@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LootData" format=3 uid="uid://xc0au776yywf"]
+
+[ext_resource type="Script" uid="uid://4tgt1m8fru8s" path="res://General/ItemDropper/Scripts/loot_data.gd" id="1_loot"]
+
+[resource]
+script = ExtResource("1_loot")
+item = "uid://bgn8rovjmpa46"
+minimum = 8
+maximum = 12
+drop_chance = 1.0

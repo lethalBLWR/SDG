@@ -133,6 +133,7 @@ func _create_new_game_save(slot  : int) -> void:
 		"wall_jump" : false,
 		"sand" : 0,
 		"ephemera" : 0,
+		"currency" : 0,
 		"weapon_slot" : PlayerWeapons.Slot.SAND,
 		"radiate_selected" : false,
 		"play_time" : 0.0,
@@ -175,6 +176,7 @@ func save_game() -> bool:
 		"wall_jump" : player.wall_jump,
 		"sand" : player.kairomancy.sand,
 		"ephemera" : player.kairomancy.ephemera,
+		"currency" : player.currency,
 		"weapon_slot" : player.weapons.current_slot,
 		"radiate_selected" : player.kairomancy.selected_spell == player.kairomancy.radiate,
 		"play_time" : play_time,
@@ -269,6 +271,10 @@ func set_up_player() -> void:
 
 	player.max_hp = save_data.get("max_hp", 20)
 	player.hp = save_data.get("hp", 20)
+
+	# Saves from before enemies dropped coins start at 0.
+	# int() because numbers come back from the save file as floats
+	player.currency = int(save_data.get("currency", 0))
 
 	player.dash = save_data.get("dash", false)
 	player.rewind = save_data.get("rewind", false)

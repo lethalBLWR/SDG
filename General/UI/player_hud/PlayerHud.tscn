@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://duygclavuhavb" path="res://General/GlobalScripts/HitParticleSettings/hit_wood_large.tres" id="3_ef7ai"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Player/crimson_thorns.png" id="4_thorns"]
 [ext_resource type="SpriteFrames" uid="uid://b0rr81adywm3u" path="res://General/LevelObjects/RedCoin/red_coin_frames.tres" id="5_coin"]
+[ext_resource type="SpriteFrames" uid="uid://ckb1c7kpog43k" path="res://General/Pickups/CurrencyCoin/currency_coin_frames.tres" id="6_currency"]
 
 [sub_resource type="Gradient" id="Gradient_ujrf5"]
 offsets = PackedFloat32Array(0)
@@ -289,6 +290,30 @@ horizontal_alignment = 2
 [node name="CoinIcon" type="AnimatedSprite2D" parent="Control"]
 position = Vector2(1860, 95)
 sprite_frames = ExtResource("5_coin")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="CurrencyLabel" type="Label" parent="Control"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -232.0
+offset_top = 124.0
+offset_right = -90.0
+offset_bottom = 166.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+text = "0"
+horizontal_alignment = 2
+
+[node name="CurrencyIcon" type="AnimatedSprite2D" parent="Control"]
+position = Vector2(1860, 145)
+scale = Vector2(1.5, 1.5)
+sprite_frames = ExtResource("6_currency")
 animation = &"spin"
 autoplay = "spin"
 
