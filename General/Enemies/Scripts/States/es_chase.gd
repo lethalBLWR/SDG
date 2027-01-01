@@ -21,10 +21,12 @@ const TURN_DISTANCE : float = 10.0
 
 
 func enter() -> void:
-	enemy.play_animation(animation_name if animation_name else "walk")
+	enemy.play_animation(animation_name if animation_name else "chase")
 
 
 func physics_update(_delta : float) -> void:
+	var dir : float = sin(blackboard.target.global_position.x - enemy.global_position.x)
+	enemy.velocity.x = dir * chase_speed
 	if(!blackboard.target):
 		if(blackboard.is_searching):
 			go_to_sound()

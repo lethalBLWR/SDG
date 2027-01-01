@@ -6,7 +6,6 @@ class_name ESAttack extends EnemyState
 
 #region / export variables
 # What hurts the player. Empty if this attack only shoots
-@export var attack_area : AttackArea
 
 # 0 = as long as the animation. Higher repeats it, if the animation loops
 @export_range(0.0, 10.0, 0.05, "suffix:s") var duration : float = 0.0
@@ -28,6 +27,8 @@ class_name ESAttack extends EnemyState
 
 @export_group("Movement")
 # 0 = stands still
+@export var attack_area : AttackArea
+@export var attack_range : float = 100.0	
 @export var move_speed : float = 0.0
 @export_range(0.0, 10.0, 0.01, "suffix:s") var move_start : float = 0.4
 @export_range(0.0, 10.0, 0.01, "suffix:s") var move_end : float = 0.6
@@ -37,6 +38,7 @@ class_name ESAttack extends EnemyState
 #region / standard variables
 var timer : float = 0.0
 var length : float = 0.0
+var on_cooldown = false
 var cooldown_left : float = 0.0
 #endregion
 
@@ -57,9 +59,13 @@ func can_use() -> bool:
 
 func enter() -> void:
 	# Locked in, so it can't change its mind or turn around halfway
-	blackboard.can_decide = false
+	duration = enemy.animation.current_animation_length
 	timer = 0.0
-
+	blackboard.can_decide = false
+	on_cooldown = true
+	enemy.velocity.x = move_speed * blackboard.dir
+	
+	
 	face_player()
 	if(attack_area):
 		attack_area.flip(blackboard.dir)
@@ -81,6 +87,8 @@ func re_enter() -> void:
 
 # Also runs when it gets hit in the middle of the attack
 func exit() -> void:
+	timer = 0.0
+	run_cooldown()
 	set_hit(false)
 	enemy.velocity.x = 0
 	enemy.sprite.modulate = Color.WHITE
@@ -91,7 +99,8 @@ func exit() -> void:
 
 func physics_update(delta : float) -> void:
 	timer += delta
-
+	if(timer >= duration):
+		blackboard.can_decide = true
 	set_hit(is_between(hit_start, hit_end))
 
 	# Never runs off an edge
@@ -103,7 +112,6 @@ func physics_update(delta : float) -> void:
 	if(timer >= length):
 		# Set here too, or it could pick this same attack again before exit() runs
 		cooldown_left = cooldown
-		blackboard.can_decide = true
 
 
 func face_player() -> void:
@@ -122,3 +130,17 @@ func is_between(start : float, end : float) -> bool:
 func set_hit(value : bool) -> void:
 	if(attack_area && attack_area.monitoring != value):
 		attack_area.set_active(value)
+
+
+func can_attack() -> bool: 
+	if(blackboard.distance_to_target <= attack_range && !on_cooldown):
+		return true 
+	
+	return false
+
+
+func run_cooldown() -> void:
+	
+	await get_tree().create_timer(cooldown).timeout
+	on_cooldown = false
+	pass
