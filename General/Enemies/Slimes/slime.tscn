@@ -124,6 +124,8 @@ visible = false
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("3_a1o1a")
+hitbox_size = Vector2(23, 16)
+hitbox_offset = Vector2(-0.5, 7)
 metadata/_custom_type_script = "uid://bixyq0yn2vc4j"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HazardArea" unique_id=1019448733]

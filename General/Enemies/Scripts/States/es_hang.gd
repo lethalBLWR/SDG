@@ -15,7 +15,10 @@ class_name ESHang extends EnemyState
 #region / standard variables
 # Where it hangs. The other flying states use this too
 var home : Vector2
-var found_ceiling : bool = false
+var found_home : bool = false
+
+# False if there was no ceiling above it. Then its home is just where it started
+var has_ceiling : bool = false
 #endregion
 
 
@@ -26,18 +29,24 @@ func enter() -> void:
 
 func physics_update(_delta : float) -> void:
 	enemy.velocity = Vector2.ZERO
-	if(!found_ceiling):
-		find_ceiling()
+	if(found_home):
+		enemy.global_position = home
 
 
+# The decision engine calls this before the first decision, so the home is always known,
+# even if the enemy starts out fighting and never hangs (like in an EnemyRush).
 # Not in enter(), because the level's collisions don't exist yet when it starts
-func find_ceiling() -> void:
-	found_ceiling = true
+func find_home() -> void:
+	found_home = true
+	home = enemy.global_position
 
 	var from : Vector2 = enemy.global_position
 	var ray := PhysicsRayQueryParameters2D.create(from, from + Vector2.UP * max_ceiling_distance, 1)
 	var hit : Dictionary = enemy.get_world_2d().direct_space_state.intersect_ray(ray)
 	if(hit):
-		enemy.global_position.y = hit.position.y + hang_length
+		has_ceiling = true
+		home.y = hit.position.y + hang_length
 
-	home = enemy.global_position
+
+func is_at_home() -> bool:
+	return enemy.global_position.distance_to(home) < 4.0

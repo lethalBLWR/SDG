@@ -26,7 +26,7 @@ func decide() -> EnemyState:
 	if(current_state is ESDeath || !blackboard.can_decide):
 		return null
 
-	hover_state.home = hang_state.home
+	set_home()
 
 	# current_state is empty until the first change, and it always starts by hanging
 	var is_hanging : bool = current_state == null || current_state == hang_state
@@ -36,12 +36,27 @@ func decide() -> EnemyState:
 		if(blackboard.is_searching):
 			return hover_state
 
-		if(is_hanging || (current_state == hover_state && hover_state.is_home())):
+		if(is_hanging || (current_state == hover_state && hang_state.is_at_home())):
 			return hang_state
 
 		return hover_state
 
-	if(is_hanging || (current_state == hover_state && hover_state.is_ready())):
+	# Only drops straight into a swoop if it really hangs up there. If it starts on the
+	# ground with a target already (like in an EnemyRush), it has to take off first
+	if(is_hanging && hang_state.has_ceiling && hang_state.is_at_home()):
+		return swoop_state
+
+	if(current_state == hover_state && hover_state.is_ready()):
 		return swoop_state
 
 	return hover_state
+
+
+func set_home() -> void:
+	if(hang_state.found_home):
+		return
+
+	hang_state.find_home()
+	hover_state.home = hang_state.home
+	if(hang_state.has_ceiling):
+		hover_state.highest_y = hang_state.home.y

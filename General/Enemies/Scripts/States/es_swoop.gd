@@ -7,10 +7,14 @@ class_name ESSwoop extends EnemyState
 #region / constant variables
 # The player's position is at their feet, so aim this much higher
 const PLAYER_CENTER : Vector2 = Vector2(0, -59)
+
+# Touching something in the first moment doesn't count as flying into it
+const START_TIME : float = 0.15
 #endregion
 
 
 #region / export variables
+# The average speed along the whole arc, so a deeper swoop takes longer
 @export var swoop_speed : float = 420.0
 
 # How far one swoop goes at least and at most, left or right
@@ -18,7 +22,7 @@ const PLAYER_CENTER : Vector2 = Vector2(0, -59)
 @export_range(0.0, 3000.0, 10.0, "suffix:px") var max_width : float = 800.0
 
 # The shortest a swoop can take, so the player always has time to react
-@export_range(0.1, 5.0, 0.05, "suffix:s") var min_duration : float = 0.9
+@export_range(0.1, 5.0, 0.05, "suffix:s") var min_duration : float = 1.2
 #endregion
 
 
@@ -46,7 +50,10 @@ func enter() -> void:
 	# The player is in the middle of the arc, so it's twice as wide
 	var width : float = clampf(absf(way.x) * 2.0, min_width, max_width)
 	depth = maxf(way.y, 0.0)
-	duration = maxf(width / swoop_speed, min_duration)
+
+	# Roughly how long the arc is: down one side and up the other
+	var path_length : float = Vector2(width, depth * 2.0).length()
+	duration = maxf(path_length / swoop_speed, min_duration)
 	enemy.velocity.x = width / duration * blackboard.dir
 
 	# Stretch the animation, so it points down on the way down, and up on the way up
@@ -55,19 +62,24 @@ func enter() -> void:
 	enemy.animation.play(anim, -1, enemy.animation.get_animation(anim).length / duration)
 
 
+# Keeps the sideways speed, so it glides out of the swoop instead of stopping in the air
 func exit() -> void:
-	enemy.velocity = Vector2.ZERO
+	enemy.velocity.y = 0
 	blackboard.can_decide = true
 
 
 func physics_update(delta : float) -> void:
 	timer += delta
 
-	# 0 at the start, 1 at the bottom, 0 at the end
+	# 0 at the start, 1 at the bottom, 0 at the end. The curve is flat at the start, the
+	# bottom and the end, so it dives and pulls up smoothly
 	var part : float = minf(timer / duration, 1.0)
-	var height : float = 4.0 * part * (1.0 - part)
+	var height : float = (1.0 - cos(part * TAU)) / 2.0
 
 	enemy.velocity.y = (start_y + depth * height - enemy.global_position.y) / delta
 
-	if(timer >= duration):
+	# Flew into a wall or the floor. End the swoop, or it would scrape along it.
+	# A flying enemy has no floor, so everything it touches counts as a wall
+	var is_blocked : bool = timer > START_TIME && enemy.is_on_wall()
+	if(timer >= duration || is_blocked):
 		blackboard.can_decide = true
