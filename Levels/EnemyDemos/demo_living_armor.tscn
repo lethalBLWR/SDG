@@ -50,6 +50,7 @@ target_area_name = "TransitionRight"
 position = Vector2(2016, 43)
 size = 6
 location = 1
+target_level = "uid://ced3s0yknak1m"
 target_area_name = "TransitionLeft"
 
 [node name="LivingArmor" parent="." instance=ExtResource("enemy")]

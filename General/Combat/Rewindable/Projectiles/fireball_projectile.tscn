@@ -84,6 +84,8 @@ fill_to = Vector2(1, 0.5)
 [node name="Fireball" type="CharacterBody2D" unique_id=59473228]
 collision_layer = 0
 script = ExtResource("1_2a4yn")
+move_speed = 400.0
+gravity_strength = 0.4
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1202066741]
 texture = ExtResource("1_rn610")
@@ -102,6 +104,7 @@ collision_layer = 0
 collision_mask = 16
 script = ExtResource("2_hazard")
 damage = 3.0
+burn_hits = 2
 hitbox_size = Vector2(26, 26)
 hitbox_offset = Vector2(0, 0)
 

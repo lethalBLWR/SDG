@@ -90,6 +90,10 @@ var currency : int = 0 :
 var jump_held_at_pause : bool = false
 var dash_count : int = 0
 
+# Made in _ready(), and only by the real player. A level's extra player gets deleted before it
+# could add it, so the node would stay in memory forever
+var burn : Burn
+
 # Abilities that were taken away with the test tools, so they can be given back
 var removed_abilities : Array[String] = []
 #endregion
@@ -114,7 +118,6 @@ var previous_state : PlayerState :
 # Here is a variable named sprite that holds
 # the character sprite
 @onready var sprite: PlayerSprite = $Sprite2D
-@onready var burn: Burn = Burn.new()
 @onready var attack_sprite: Sprite2D = %AttackSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -211,6 +214,7 @@ func _ready() -> void:
 	Messages.player_healed.connect(_on_player_healed)
 	Messages.back_to_title_screen.connect(queue_free)
 	damage_area.damage_taken.connect(_on_damage_taken)
+	burn = Burn.new()
 	add_child(burn)
 	hp = max_hp
 	pass

@@ -10923,7 +10923,7 @@ target_area_name = "TransitionL1Right"
 
 [node name="TransitionL2Right" parent="TransitionScenes" unique_id=344102151 instance=ExtResource("4_dw2sn")]
 position = Vector2(5568, -96)
-size = 5
+size = 8
 location = 1
 target_level = "uid://b3x03ibo40dja"
 target_area_name = "TransitionL3Left"

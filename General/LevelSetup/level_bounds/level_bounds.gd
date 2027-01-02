@@ -4,6 +4,12 @@
 class_name LevelBounds extends Node2D
 
 
+#region / constant variables
+# A player who falls this far below the level found a way out of it, see _physics_process()
+const FALL_MARGIN : float = 400.0
+#endregion
+
+
 #region / export variables
 # 480 represents miniumum level size/camera size, 2048 represnts the largrest value that the canera
 # can be used for a level.  32, is used to match grid size and the suffix shows that we are
@@ -22,6 +28,7 @@ func _ready() -> void:
 
 	# Checking if whether we are in the editor
 	if(Engine.is_editor_hint()):
+		set_physics_process(false)
 		return
 
 	var _camera : Camera2D = null
@@ -40,6 +47,13 @@ func _ready() -> void:
 	_camera.limit_bottom = int (global_position.y) + height
 
 	pass
+
+
+# A safety net for holes that have no OutOfBounds, so the player can't fall forever
+func _physics_process(_delta : float) -> void:
+	var player : Player = get_tree().get_first_node_in_group("Player")
+	if(player && player.global_position.y > global_position.y + height + FALL_MARGIN):
+		player.respawn_tracker.respawn()
 
 
 # A function called by Godot whenever, queue redraw is called, which allows

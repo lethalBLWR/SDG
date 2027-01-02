@@ -59,12 +59,24 @@ func fire() -> void:
 
 	# A sibling and not a child, so shots don't move with the enemy, and stay when it dies
 	enemy.add_sibling(projectile)
-	projectile.global_position = enemy.global_position + Vector2(muzzle.x * blackboard.dir, muzzle.y)
+	projectile.global_position = enemy.global_position + Vector2(get_reach() * blackboard.dir, muzzle.y)
 
 	projectile.attack_area.damage = damage
 	projectile.shooter = enemy
 	projectile.reflect = reflect
 	projectile.launch(get_direction(projectile.global_position))
+
+
+# A player right next to the enemy is closer than its muzzle, so don't shoot from behind them
+func get_reach() -> float:
+	if(!blackboard.target):
+		return muzzle.x
+
+	var ahead : float = (blackboard.target.global_position.x - enemy.global_position.x) * blackboard.dir
+	if(ahead < 0):
+		return muzzle.x
+
+	return minf(muzzle.x, ahead)
 
 
 func get_direction(from : Vector2) -> Vector2:

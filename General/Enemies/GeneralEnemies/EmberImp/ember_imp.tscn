@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://ccct43nuy4aj"]
+
+[ext_resource type="Script" uid="uid://dab0r71ys1b63" path="res://General/Enemies/Scripts/enemy.gd" id="1_qjoso"]
+[ext_resource type="Texture2D" uid="uid://8tbts4tpq22o" path="res://General/Enemies/GeneralEnemies/EmberImp/ember_imp.png" id="2_o0kph"]
+[ext_resource type="Script" uid="uid://bixyq0yn2vc4j" path="res://General/Combat/HazardArea/hazard_area.gd" id="3_d6kig"]
+[ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/Combat/DamageArea/damage_area.gd" id="4_we5k1"]
+[ext_resource type="AudioStream" uid="uid://cyeo6ro2lhcw6" path="res://Assets/audio/enemies/hit.wav" id="5_45upi"]
+[ext_resource type="Script" uid="uid://dism1guti6fqx" path="res://General/Enemies/Scripts/Sensors/edge_detector.gd" id="6_lfqt6"]
+[ext_resource type="Script" uid="uid://bdbjbg2tguwa6" path="res://General/Enemies/Scripts/Sensors/player_sensor.gd" id="7_squlm"]
+[ext_resource type="Script" uid="uid://kwoouicwpja1" path="res://General/Enemies/Scripts/enemy_state_machine.gd" id="8_pb7lu"]
+[ext_resource type="Script" uid="uid://bjwwodccesyrt" path="res://General/Enemies/Scripts/States/es_walk.gd" id="9_ha5np"]
+[ext_resource type="Script" uid="uid://j2jo4t25y0qv" path="res://General/Enemies/Scripts/States/es_throw.gd" id="10_f8vin"]
+[ext_resource type="PackedScene" uid="uid://ugn143d22o35" path="res://General/Combat/Rewindable/Projectiles/fireball_projectile.tscn" id="11_je508"]
+[ext_resource type="Script" uid="uid://bq71ha5v84766" path="res://General/Enemies/Scripts/States/es_chase.gd" id="12_jy2kp"]
+[ext_resource type="Script" uid="uid://dfknk8lnof1gd" path="res://General/Enemies/Scripts/States/es_stun.gd" id="13_7n4sn"]
+[ext_resource type="Script" uid="uid://bmy3cwpn78wuv" path="res://General/Enemies/Scripts/States/es_death.gd" id="14_yjs7t"]
+[ext_resource type="AudioStream" uid="uid://b3yje11xtp6ft" path="res://Assets/audio/enemies/slime_death.wav" id="15_4benu"]
+[ext_resource type="Script" uid="uid://l2ss8hsadnwl" path="res://General/Enemies/Scripts/DecisionEngines/decision_engine_hunter.gd" id="16_ik3rd"]
+[ext_resource type="Script" uid="uid://dk1q6ou8tlq7d" path="res://General/ItemDropper/Scripts/loot_dropper.gd" id="loot_dropper"]
+[ext_resource type="Script" uid="uid://4tgt1m8fru8s" path="res://General/ItemDropper/Scripts/loot_data.gd" id="loot_data"]
+[ext_resource type="Resource" uid="uid://day7p7do5ppdk" path="res://General/ItemDropper/Drops/coins_small.tres" id="loot_coins"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r5qbc"]
+radius = 18.0
+height = 56.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3pwdy"]
+size = Vector2(36, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jouv8"]
+size = Vector2(48, 60)
+
+[sub_resource type="Animation" id="Animation_hxx3x"]
+length = 0.001
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_qde3u"]
+length = 1.0
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_8x5sl"]
+length = 0.6000000000000001
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [18, 19, 20, 21, 22, 23]
+}
+
+[sub_resource type="Animation" id="Animation_a2mpx"]
+length = 0.48
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.24, 0.32, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15, 16, 17]
+}
+
+[sub_resource type="Animation" id="Animation_0xgp1"]
+length = 0.72
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.24, 0.36, 0.48, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bhlwr"]
+_data = {
+&"RESET": SubResource("Animation_hxx3x"),
+&"attack": SubResource("Animation_qde3u"),
+&"death": SubResource("Animation_8x5sl"),
+&"stun": SubResource("Animation_a2mpx"),
+&"walk": SubResource("Animation_0xgp1")
+}
+
+[node name="EmberImp" type="CharacterBody2D" unique_id=867536309]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_qjoso")
+health = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=817660059]
+position = Vector2(0, -63)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_o0kph")
+hframes = 6
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=429658752]
+position = Vector2(0, -28)
+shape = SubResource("CapsuleShape2D_r5qbc")
+
+[node name="HazardArea" type="Area2D" parent="." unique_id=1287285678]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("3_d6kig")
+damage = 2.0
+hitbox_size = Vector2(36, 40)
+hitbox_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardArea" unique_id=383975071]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_3pwdy")
+debug_color = Color(1, 0.5, 0, 0.35)
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=494485441]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("4_we5k1")
+audio = ExtResource("5_45upi")
+gives_resources = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=533502200]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_jouv8")
+
+[node name="EdgeDetector" type="RayCast2D" parent="." unique_id=286140161]
+position = Vector2(21, -20)
+target_position = Vector2(0, 44)
+script = ExtResource("6_lfqt6")
+
+[node name="PlayerSensor" type="Area2D" parent="." unique_id=1631824381]
+position = Vector2(0, -50)
+script = ExtResource("7_squlm")
+lose_range = 730.0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayerSensor"]
+polygon = PackedVector2Array(0, 0, 560, -240, 560, 240)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=185925872]
+root_node = NodePath("../Sprite2D")
+libraries/ = SubResource("AnimationLibrary_bhlwr")
+
+[node name="EnemyStateMachine" type="Node" parent="." unique_id=539342680]
+script = ExtResource("8_pb7lu")
+
+[node name="ESWalk" type="Node" parent="EnemyStateMachine" unique_id=1565582201]
+unique_name_in_owner = true
+script = ExtResource("9_ha5np")
+walk_speed = 45.0
+
+[node name="ESThrow" type="Node" parent="EnemyStateMachine" unique_id=822631363]
+unique_name_in_owner = true
+script = ExtResource("10_f8vin")
+projectile_scene = ExtResource("11_je508")
+muzzle = Vector2(36, -44)
+throw_time = 0.6
+cooldown = 1.5
+max_range = 480.0
+max_height = 220.0
+
+[node name="ESChase" type="Node" parent="EnemyStateMachine" unique_id=1139911386]
+unique_name_in_owner = true
+script = ExtResource("12_jy2kp")
+chase_speed = 80.0
+stop_distance = 320.0
+
+[node name="ESStun" type="Node" parent="EnemyStateMachine" unique_id=1469541615]
+unique_name_in_owner = true
+script = ExtResource("13_7n4sn")
+knockback_strength = 130.0
+
+[node name="ESDeath" type="Node" parent="EnemyStateMachine" unique_id=1504286952]
+unique_name_in_owner = true
+script = ExtResource("14_yjs7t")
+knockback_strength = 65.0
+death_audio = ExtResource("15_4benu")
+
+[node name="DecisionEngineHunter" type="Node" parent="." unique_id=1156697262 node_paths=PackedStringArray("walk_state", "chase_state", "stun_state", "death_state")]
+script = ExtResource("16_ik3rd")
+walk_state = NodePath("../EnemyStateMachine/ESWalk")
+chase_state = NodePath("../EnemyStateMachine/ESChase")
+stun_state = NodePath("../EnemyStateMachine/ESStun")
+death_state = NodePath("../EnemyStateMachine/ESDeath")
+
+[node name="LootDropper" type="Marker2D" parent="."]
+position = Vector2(0, -32)
+script = ExtResource("loot_dropper")
+items = Array[ExtResource("loot_data")]([ExtResource("loot_coins")])
