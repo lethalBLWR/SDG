@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://b5mxj5b2yccu6" path="res://SavePoint/save_point.tscn" id="save"]
 [ext_resource type="PackedScene" uid="uid://d1nijawtm0b8n" path="res://General/LevelObjects/AbilityStation/ability_station.tscn" id="station"]
 [ext_resource type="FontFile" uid="uid://c1xhovovrxx4k" path="res://Assets/fonts/alagard.ttf" id="font"]
+[ext_resource type="Script" path="res://General/LevelSetup/EnemyRush/rush_visit.gd" id="visit"]
+[ext_resource type="Script" path="res://General/LevelSetup/EnemyRush/rush_records.gd" id="records"]
 
 [node name="RushPrepare" type="Node2D"]
 
@@ -47,6 +49,49 @@ text = "Choose Your Abilities"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Records" type="Label" parent="."]
+offset_left = 330.0
+offset_top = -450.0
+offset_right = 1130.0
+offset_bottom = -398.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+text = "Fastest Run"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("records")
+
+[node name="LeaveSign" type="Label" parent="."]
+offset_left = 90.0
+offset_top = -310.0
+offset_right = 290.0
+offset_bottom = -270.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+text = "<- Leave"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RushSign" type="Label" parent="."]
+offset_left = 1060.0
+offset_top = -360.0
+offset_right = 1240.0
+offset_bottom = -320.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+text = "Rush ->"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="SavePoint" parent="." instance=ExtResource("save")]
 position = Vector2(260, -64)
 scale = Vector2(0.705, 0.705)
@@ -78,6 +123,8 @@ ability = "weapon_swap"
 [node name="TransitionLeft" parent="Transitions" instance=ExtResource("trans")]
 position = Vector2(32, 43)
 size = 6
+target_level = "uid://ds3ea1aujom5i"
+target_area_name = "TransitionRush"
 
 [node name="ArrivalSpot" type="Marker2D" parent="Transitions/TransitionLeft"]
 position = Vector2(108, -38)
@@ -88,6 +135,9 @@ size = 6
 location = 1
 target_level = "uid://cpljhtd4my7jd"
 target_area_name = "TransitionLeft"
+
+[node name="RushVisit" type="Node" parent="."]
+script = ExtResource("visit")
 
 [node name="LevelBounds" type="Node2D" parent="."]
 z_index = 256

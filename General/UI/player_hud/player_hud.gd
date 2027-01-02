@@ -105,6 +105,9 @@ func _ready() -> void:
 func _process(_delta : float) -> void:
 	timer_label.text = SaveManager.get_time_text(SaveManager.play_time)
 
+	# It is paused in the enemy rush, which shows its own timer
+	timer_label.visible = !RushRun.is_visiting()
+
 	if(SaveManager.is_tutorial_finished):
 		timer_label.modulate = FINISHED_COLOR
 	else:

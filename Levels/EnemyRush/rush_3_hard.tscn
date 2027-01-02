@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://c7s7k6gq2w7pe"]
 
+[ext_resource type="FontFile" uid="uid://c1xhovovrxx4k" path="res://Assets/fonts/alagard.ttf" id="font"]
 [ext_resource type="Script" uid="uid://b0wd5862hult6" path="res://General/LevelSetup/level_bounds/level_bounds.gd" id="bounds"]
 [ext_resource type="Script" uid="uid://wxldknjwh7cl" path="res://General/LevelSetup/MusicTrigger/music_auto_trigger.gd" id="music"]
 [ext_resource type="PackedScene" uid="uid://bjfv3trqh8c55" path="res://Player/player.tscn" id="player"]
@@ -20,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://bvfg4fgr3hw8d" path="res://General/Enemies/Marrowtide/ScrapLizard/scrap_lizard.tscn" id="scrap"]
 [ext_resource type="PackedScene" uid="uid://brb6lm7ylvuhf" path="res://General/Enemies/Marrowtide/SlimAutomous/slim_automous.tscn" id="slim"]
 [ext_resource type="PackedScene" uid="uid://bcw2hq76d5gjt" path="res://General/Enemies/Marrowtide/ThickAutomous/thick_automous.tscn" id="thick"]
+[ext_resource type="PackedScene" path="res://General/LevelSetup/EnemyRush/rush_start.tscn" id="rush_start"]
 
 [sub_resource type="Resource" id="Wave1"]
 script = ExtResource("wave")
@@ -78,6 +80,20 @@ position = Vector2(1436, 4)
 [node name="Torch4" parent="Props" instance=ExtResource("torch")]
 position = Vector2(1888, 4)
 
+[node name="RunAgainSign" type="Label" parent="."]
+offset_left = 1690.0
+offset_top = -330.0
+offset_right = 1950.0
+offset_bottom = -290.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+text = "Run Again ->"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Transitions" type="Node2D" parent="."]
 
 [node name="TransitionLeft" parent="Transitions" instance=ExtResource("trans")]
@@ -97,9 +113,13 @@ target_area_name = "TransitionLeft"
 
 [node name="EnemyRush" parent="." instance=ExtResource("rush")]
 title = "Hard Rush"
+timed_room = "hard"
 waves = Array[ExtResource("wave")]([SubResource("Wave1"), SubResource("Wave2"), SubResource("Wave3"), SubResource("Wave4"), SubResource("Wave5")])
 time_between_waves = 2.0
 heal_after_wave = 3.0
+
+[node name="RushStart" parent="EnemyRush" instance=ExtResource("rush_start")]
+position = Vector2(480, 4)
 
 [node name="Spawn1" type="Marker2D" parent="EnemyRush"]
 position = Vector2(340, 4)

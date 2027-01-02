@@ -38,6 +38,9 @@ var is_full_run : bool = false
 
 # The fastest tutorial of every save, in seconds. -1 = nobody finished it yet
 var best_time : float = -1.0
+
+# The fastest time of each room of the enemy rush, and of the whole run. See rush_run.gd
+var best_rush_times : Dictionary = {}
 #endregion
 
 
@@ -51,6 +54,10 @@ func _ready() -> void:
 # Doesn't run while the game is paused, so menus and level changes don't count
 func _process(delta : float) -> void:
 	if(is_tutorial_finished):
+		return
+
+	# The enemy rush is optional and has its own timer
+	if(RushRun.is_visiting()):
 		return
 
 	# There is no player on the title screen
@@ -94,6 +101,16 @@ func update_best_time(new_time : float) -> bool:
 		return false
 
 	best_time = new_time
+	save_records()
+	return true
+
+
+# The same for one room of the enemy rush, or the whole run
+func update_best_rush_time(record : String, new_time : float) -> bool:
+	if(best_rush_times.has(record) && new_time >= best_rush_times[record]):
+		return false
+
+	best_rush_times[record] = new_time
 	save_records()
 	return true
 
@@ -380,6 +397,7 @@ func _on_scene_entered(scene_uid : String) -> void:
 func save_records() -> void:
 	var records : ConfigFile = ConfigFile.new()
 	records.set_value("tutorial", "best_time", best_time)
+	records.set_value("enemy_rush", "best_times", best_rush_times)
 
 	var error : Error = records.save(RECORDS_FILE_PATH)
 	if(error != OK):
@@ -391,6 +409,7 @@ func load_records() -> void:
 	var records : ConfigFile = ConfigFile.new()
 	if(records.load(RECORDS_FILE_PATH) == OK):
 		best_time = records.get_value("tutorial", "best_time", -1.0)
+		best_rush_times = records.get_value("enemy_rush", "best_times", {})
 
 
 func save_configuration() -> void:

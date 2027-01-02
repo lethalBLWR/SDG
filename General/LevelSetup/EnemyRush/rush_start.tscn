@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://General/LevelSetup/EnemyRush/rush_start.gd" id="script"]
+[ext_resource type="PackedScene" uid="uid://c1twgw7cfrorl" path="res://General/LevelSetup/TutorialPrompt/tutorial_prompt.tscn" id="prompt"]
+[ext_resource type="FontFile" uid="uid://c1xhovovrxx4k" path="res://Assets/fonts/alagard.ttf" id="font"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stand"]
+size = Vector2(120, 160)
+
+[node name="RushStart" type="Area2D"]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -80)
+shape = SubResource("RectangleShape2D_stand")
+
+[node name="Sign" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="FloorPlate" type="ColorRect" parent="Sign"]
+offset_left = -60.0
+offset_top = -5.0
+offset_right = 60.0
+mouse_filter = 2
+color = Color(0.35, 1, 0.4, 1)
+
+[node name="Label" type="Label" parent="Sign"]
+offset_left = -160.0
+offset_top = -284.0
+offset_right = 160.0
+offset_bottom = -240.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.35, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36
+text = "Start"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TutorialPrompt" parent="." instance=ExtResource("prompt")]
+position = Vector2(0, -80)
+text = "Start the Rush"
+actions = Array[String](["interact"])
+icon_scale = 1.5
+size = Vector2(120, 160)

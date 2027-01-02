@@ -8,6 +8,8 @@ class_name EnemyRush extends Node2D
 #    A Door with Is Bridge on does the opposite: it shuts behind the player when the rush
 #    starts, and opens again at the end
 #  - An Area2D (optional). The rush then waits until the player walks into it
+#  - A RushStart (optional). The rush then waits until the player presses interact on it,
+#    and counts down from 3
 
 
 signal finished
@@ -16,6 +18,10 @@ signal finished
 #region / constant variables
 const BANNER_FADE_TIME : float = 0.3
 const BANNER_TIME : float = 1.0
+
+# How long each number of the countdown stays
+const COUNTDOWN_FROM : int = 3
+const COUNT_TIME : float = 0.8
 
 # The door behind the player has to shut before they can run back out
 const LOCK_SPEED : float = 4.0
@@ -32,8 +38,12 @@ const LOCK_SPEED : float = 4.0
 # Beating it turns on a light of the ThreeWayDoor. Boss is the one that opens the door
 @export_enum("none", "reflect", "dash", "jump", "boss") var finishes_challenge : String = "none"
 
+# Times the fight, and keeps the fastest time. Each room of a run needs another name,
+# see rush_run.gd
+@export_enum("none", "easy", "medium", "hard") var timed_room : String = "none"
+
 @export_group("Pacing")
-# Before the first wave, so the player can look around
+# Before the first wave, so the player can look around. Not used with a RushStart
 @export_range(0.0, 20.0, 0.1, "suffix:s") var start_delay : float = 2.0
 @export_range(0.0, 20.0, 0.1, "suffix:s") var time_between_waves : float = 2.5
 
@@ -54,23 +64,33 @@ var enemies_left : int = 0
 var spawn_points : Array[Marker2D] = []
 var last_point : Marker2D
 var start_area : Area2D
+var start_marker : RushStart
 var banner_tween : Tween
+
+# True from the end of the countdown until the last enemy is defeated
+var is_timing : bool = false
 #endregion
 
 
 #region / on-ready variables
 @onready var status_label: Label = %StatusLabel
 @onready var banner_label: Label = %BannerLabel
+@onready var time_label: Label = %TimeLabel
+@onready var result_label: Label = %ResultLabel
 #endregion
 
 
 func _ready() -> void:
 	banner_label.modulate.a = 0.0
+	time_label.text = ""
+	result_label.text = ""
 	status_label.text = title
 
 	for c in get_children():
 		if(c is Marker2D):
 			spawn_points.append(c)
+		elif(c is RushStart):
+			start_marker = c
 		elif(c is Area2D):
 			start_area = c
 
@@ -83,6 +103,10 @@ func _ready() -> void:
 		push_warning("EnemyRush needs at least one wave and one Marker2D child")
 		return
 
+	if(start_marker):
+		start_marker.started.connect(start_countdown)
+		return
+
 	if(start_area):
 		status_label.text = ""
 		start_area.body_entered.connect(_on_start_area_entered)
@@ -91,7 +115,28 @@ func _ready() -> void:
 	wait_for_wave(start_delay)
 
 
+# Doesn't run while the game is paused, so the pause menu doesn't cost any time
+func _process(delta : float) -> void:
+	if(!is_timing || get_living_player() == null):
+		return
+
+	RushRun.add_time(timed_room, delta)
+	update_time()
+
+
 #region // Starting and finishing
+# 3, 2, 1, and then the timer and the first wave start together
+func start_countdown() -> void:
+	var tween : Tween = create_tween()
+
+	for i in COUNTDOWN_FROM:
+		tween.tween_callback(show_count.bind(COUNTDOWN_FROM - i))
+		tween.tween_interval(COUNT_TIME)
+
+	tween.tween_callback(start_timer)
+	tween.tween_callback(start_wave)
+
+
 func _on_start_area_entered(body : Node2D) -> void:
 	if(body is not Player):
 		return
@@ -188,6 +233,7 @@ func finish(player : Player) -> void:
 
 	status_label.text = title
 	show_banner("Rush Complete!")
+	stop_timer()
 
 	open_doors()
 
@@ -200,6 +246,51 @@ func finish(player : Player) -> void:
 		SaveManager.finish_challenge(finishes_challenge)
 
 	finished.emit()
+#endregion
+
+
+#region // Timer
+func start_timer() -> void:
+	if(timed_room == "none"):
+		return
+
+	RushRun.start_room(timed_room)
+	is_timing = true
+
+
+func stop_timer() -> void:
+	if(!is_timing):
+		return
+
+	is_timing = false
+
+	var room_time : float = RushRun.get_room_time(timed_room)
+	result_label.text = "Time  " + SaveManager.get_time_text(room_time)
+	result_label.text += get_record_text(timed_room, room_time)
+
+	if(RushRun.is_last_room(timed_room) && RushRun.is_run_finished()):
+		var run_time : float = RushRun.get_run_time()
+		result_label.text += "\n\nWhole Run  " + SaveManager.get_time_text(run_time)
+		result_label.text += get_record_text(RushRun.WHOLE_RUN, run_time)
+
+	# The result says it all
+	time_label.text = ""
+
+
+# Keeps the time if it is a new record, and returns the line that tells the player
+func get_record_text(record : String, new_time : float) -> String:
+	if(SaveManager.update_best_rush_time(record, new_time)):
+		return "\nNew fastest time!"
+
+	return "\nFastest  " + SaveManager.get_time_text(SaveManager.best_rush_times[record])
+
+
+func update_time() -> void:
+	time_label.text = SaveManager.get_time_text(RushRun.get_room_time(timed_room))
+
+	# The same as the time of the room, until there is more than one
+	if(RushRun.room_times.size() > 1):
+		time_label.text += "    Run " + SaveManager.get_time_text(RushRun.get_run_time())
 #endregion
 
 
@@ -273,6 +364,19 @@ func fade_status() -> void:
 	var tween : Tween = create_tween()
 	tween.tween_interval(BANNER_TIME)
 	tween.tween_property(status_label, "modulate:a", 0.0, BANNER_FADE_TIME)
+
+
+# One number of the countdown. It fades out just before the next one
+func show_count(number : int) -> void:
+	if(banner_tween):
+		banner_tween.kill()
+
+	Audio.ui_focus_change()
+	banner_label.text = str(number)
+	banner_label.modulate.a = 1.0
+
+	banner_tween = create_tween()
+	banner_tween.tween_property(banner_label, "modulate:a", 0.0, COUNT_TIME).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 
 
 func show_banner(new_text : String) -> void:
