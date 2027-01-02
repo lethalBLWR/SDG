@@ -40,6 +40,11 @@ signal damage_taken
 @export var max_fall_velocity : float = 450.0
 @export_range(1.0, 5.0, 0.1) var fall_ease_power : float = 2.0
 
+# Attack
+# How fast every swing is. 1 = the animation's normal speed, 2 = twice as fast.
+# Each weapon's own swing_speed is multiplied on top of this
+@export_range(0.5, 3.0, 0.05) var attack_speed : float = 1.2
+
 # Health
 @export var max_hp : float = 40 :
 	set(value):

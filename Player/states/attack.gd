@@ -131,10 +131,14 @@ func do_attack() -> void:
 
 	var weapon : WeaponData = player.weapons.start_swing()
 
-	attack_sprite_2d.visible = true
-	player.animation_player.play(anim_name, -1, weapon.swing_speed)
+	# The player's speed and the weapon's speed together
+	var swing_speed : float = player.attack_speed * weapon.swing_speed
 
-	cooldown = player.animation_player.current_animation_length / weapon.swing_speed
+	attack_sprite_2d.visible = true
+	player.animation_player.play(anim_name, -1, swing_speed)
+
+	# A faster swing is also a shorter wait until the next one
+	cooldown = player.animation_player.current_animation_length / swing_speed
 
 	#Activate attack area + activate audio
 	player.attack_area.activate()
