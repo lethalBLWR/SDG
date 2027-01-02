@@ -41,5 +41,16 @@ func hit_particles(pos : Vector2, dir : Vector2, settings : HitParticleSettings 
 	pass
 
 
+# A small flash of light. size = how long its points are, in pixels
+func glint(pos : Vector2, color : Color, size : float) -> void:
+	var new_glint : Glint = Glint.new()
+	add_child(new_glint)
+	new_glint.global_position = pos
+
+	# In front of the player, which has a z_index of 1
+	new_glint.z_index = 2
+	new_glint.start(color, size)
+
+
 func camera_shake(strength : float = 1.0) -> void:
 	camera_shook.emit(strength)
