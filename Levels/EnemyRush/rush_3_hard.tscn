@@ -92,7 +92,7 @@ position = Vector2(108, -38)
 position = Vector2(2016, 43)
 size = 6
 location = 1
-target_level = "uid://cpljhtd4my7jd"
+target_level = "uid://dl2irm0el60wp"
 target_area_name = "TransitionLeft"
 
 [node name="EnemyRush" parent="." instance=ExtResource("rush")]

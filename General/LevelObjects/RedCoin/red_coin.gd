@@ -10,9 +10,6 @@ const COIN_SCENE : String = "res://General/LevelObjects/RedCoin/red_coin.tscn"
 # Every level in this folder (and the folders inside it) is searched for coins
 const LEVELS_FOLDER : String = "res://Levels/"
 
-# Old levels the player can't reach anymore, so their coins don't count
-const ARCHIVE_FOLDER : String = "Archive/"
-
 const COLLECT_AUDIO = preload("uid://dl8rjxir7krr6")
 
 # How far the coin floats up and down, and how fast
@@ -117,9 +114,6 @@ static func _get_all_ids() -> Array[String]:
 
 static func _find_coins(folder : String, levels : Array[PackedScene]) -> void:
 	for file in ResourceLoader.list_directory(folder):
-		if(file == ARCHIVE_FOLDER):
-			continue
-
 		var path : String = folder.path_join(file)
 
 		if(file.ends_with("/")):

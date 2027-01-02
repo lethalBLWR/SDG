@@ -512,9 +512,26 @@ func update_test_tools() -> void:
 		if(SaveManager.persistent_data.get(ability, "") == "acquired"):
 			continue
 
+		# Turned on at an AbilityStation, so the player keeps that one too
+		if(SaveManager.persistent_data.get("chosen_" + ability, false)):
+			continue
+
 		if(get(ability)):
 			set(ability, false)
 			removed_abilities.append(ability)
+
+	# Without the swap the player would be stuck with the second weapon
+	if(!weapon_swap):
+		weapons.equip(PlayerWeapons.Slot.SAND)
+
+
+# Turns an ability on or off (see ability_station.gd). Remembered in the save file
+func choose_ability(ability : String, is_on : bool) -> void:
+	set(ability, is_on)
+	SaveManager.persistent_data["chosen_" + ability] = is_on
+
+	# The test tools would give it back otherwise
+	removed_abilities.erase(ability)
 
 	# Without the swap the player would be stuck with the second weapon
 	if(!weapon_swap):

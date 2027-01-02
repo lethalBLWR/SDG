@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://d1nijawtm0b8n"]
+
+[ext_resource type="Script" path="res://General/LevelObjects/AbilityStation/ability_station.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://j3y8q5dinwh8" path="res://Assets/Sprites/Props/abilities_v2.png" id="2_icons"]
+[ext_resource type="FontFile" uid="uid://c1xhovovrxx4k" path="res://Assets/fonts/alagard.ttf" id="3_font"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stand"]
+size = Vector2(80, 96)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.1, 0.11, 0.13, 0.92)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Shader" id="Shader_white"]
+code = "shader_type canvas_item;
+
+varying vec4 parent_color;
+
+void vertex() {
+	parent_color = COLOR;
+}
+
+// Makes the blue icon white first, so it gets exactly the color of its parent
+void fragment() {
+	vec4 pixel = texture(TEXTURE, UV);
+	float light = max(pixel.r, max(pixel.g, pixel.b));
+	COLOR = vec4(vec3(light), pixel.a) * parent_color;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_white"]
+shader = SubResource("Shader_white")
+
+[node name="AbilityStation" type="Area2D"]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_stand")
+
+[node name="Colored" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Frame" type="Panel" parent="Colored"]
+offset_left = -46.0
+offset_top = -310.0
+offset_right = 46.0
+offset_bottom = -218.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="Icon" type="Sprite2D" parent="Colored"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_white")
+position = Vector2(0, -264)
+scale = Vector2(2, 2)
+texture = ExtResource("2_icons")
+hframes = 5
+vframes = 7
+
+[node name="FloorPlate" type="ColorRect" parent="Colored"]
+offset_left = -40.0
+offset_top = -5.0
+offset_right = 40.0
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Colored"]
+unique_name_in_owner = true
+offset_left = -80.0
+offset_top = -212.0
+offset_right = 80.0
+offset_bottom = -188.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 20
+text = "Ability"
+horizontal_alignment = 1
+vertical_alignment = 1
