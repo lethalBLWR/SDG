@@ -73,6 +73,15 @@ func get_middle() -> Vector2:
 	return global_position
 
 
+# The box around its collision shape, in the level. See nomads_halberd.gd
+func get_hit_rect() -> Rect2:
+	for c in get_children():
+		if(c is CollisionShape2D):
+			return c.global_transform * c.shape.get_rect()
+
+	return Rect2(global_position, Vector2.ZERO)
+
+
 func paralyze(stacks : int) -> void:
 	if(!paralysis):
 		paralysis = Paralysis.new()

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="WeaponData" format=3]
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dp3nbx2o7rlmg"]
 
-[ext_resource type="Script" path="res://Player/weapons/weapon_data.gd" id="1_data"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Player/weapons.png" id="2_sheet"]
+[ext_resource type="Script" uid="uid://cnjivkjwmct5y" path="res://Player/weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="Texture2D" uid="uid://d02w6qr8by1fd" path="res://Assets/Sprites/Player/weapons.png" id="2_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
 atlas = ExtResource("2_sheet")
@@ -10,7 +10,11 @@ region = Rect2(43, 320, 87, 87)
 [resource]
 script = ExtResource("1_data")
 weapon_name = "Nomad's Halberd"
-description = "Deals more damage at max range."
+description = "The tip of the blade deals more damage."
 icon = SubResource("AtlasTexture_icon")
+swing_speed = 0.8
+hitbox_size = Vector2(162.75, 78)
+hitbox_offset = Vector2(78.625, -40.25)
 texture = ExtResource("2_sheet")
+sprite_scale = 1.3
 sheet_row = 2

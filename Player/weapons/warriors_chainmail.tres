@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="WeaponData" format=3]
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dn3o46i70kdtw"]
 
-[ext_resource type="Script" path="res://Player/weapons/weapon_data.gd" id="1_data"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Player/weapons.png" id="2_sheet"]
+[ext_resource type="Script" uid="uid://cnjivkjwmct5y" path="res://Player/weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="Texture2D" uid="uid://d02w6qr8by1fd" path="res://Assets/Sprites/Player/weapons.png" id="2_sheet"]
 [ext_resource type="Material" path="res://Player/weapons/glass_armor.tres" id="3_armor"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icon"]

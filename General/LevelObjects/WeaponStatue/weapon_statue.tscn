@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cw3ap0nstatu3"]
+
+[ext_resource type="Script" path="res://General/LevelObjects/WeaponStatue/weapon_statue.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://6xt1c44sowx0" path="res://Assets/Sprites/Props/TempSavePointAssets/Statue_2.png" id="2_statue"]
+[ext_resource type="FontFile" uid="uid://c1xhovovrxx4k" path="res://Assets/fonts/alagard.ttf" id="3_font"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stand"]
+size = Vector2(130, 96)
+
+[node name="WeaponStatue" type="Area2D"]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_stand")
+
+[node name="StatueSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -119)
+scale = Vector2(2, 2)
+texture = ExtResource("2_statue")
+
+[node name="WeaponSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+position = Vector2(36, -150)
+scale = Vector2(1.9, 1.9)
+
+[node name="Words" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Words"]
+unique_name_in_owner = true
+offset_left = -200.0
+offset_top = -380.0
+offset_right = 200.0
+offset_bottom = -348.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 26
+text = "Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="DescriptionLabel" type="Label" parent="Words"]
+unique_name_in_owner = true
+offset_left = -200.0
+offset_top = -346.0
+offset_right = 200.0
+offset_bottom = -302.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 18
+text = "Description"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SlotLabel" type="Label" parent="Words"]
+unique_name_in_owner = true
+offset_left = -200.0
+offset_top = -298.0
+offset_right = 200.0
+offset_bottom = -272.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.9, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 18
+text = "Slot"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

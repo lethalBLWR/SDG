@@ -14,12 +14,8 @@ class_name Kairomancy extends Node
 @export_group("Sand")
 @export var max_sand : float = 60.0
 
-# For each enemy hit, so one swing through three enemies gives three times this
-@export var sand_per_hit : float = 8.5
-
 @export_group("Ephemera")
 @export var max_ephemera : float = 60.0
-@export var ephemera_per_hit : float = 8.5
 #endregion
 
 
@@ -240,15 +236,16 @@ func can_spend(sand_cost : float, ephemera_cost : float) -> bool:
 	return true
 
 
-# Runs once for every target the swing hits, so more enemies give more
+# Runs once for every target the swing hits, so more enemies give more.
+# How much one hit gives is set in the WeaponData
 func _on_hit_landed(damage_area : DamageArea) -> void:
 	if(!damage_area.gives_resources):
 		return
 
 	if(weapons.swing_slot == PlayerWeapons.Slot.SAND):
-		gain_sand(sand_per_hit)
+		gain_sand(weapons.swing_weapon.data.sand_per_hit)
 	else:
-		gain_ephemera(ephemera_per_hit)
+		gain_ephemera(weapons.swing_weapon.data.ephemera_per_hit)
 
 
 # A heal that is already running stops, and the player keeps what it didn't use yet

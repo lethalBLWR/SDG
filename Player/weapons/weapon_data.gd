@@ -21,6 +21,11 @@ class_name WeaponData extends Resource
 # 1 = normal speed, 2 = twice as fast
 @export_range(0.25, 4.0, 0.05) var swing_speed : float = 1.0
 
+@export_group("Resources")
+# What one hit gives. Only one of these is used, depending on the slot the weapon is in
+@export var sand_per_hit : float = 8.5
+@export var ephemera_per_hit : float = 8.5
+
 @export_group("Hitbox")
 # Reaches down to the floor, so a standing swing also hits low enemies
 @export var hitbox_size : Vector2 = Vector2(127.75, 78)
@@ -30,6 +35,9 @@ class_name WeaponData extends Resource
 # The swing animation goes through one row of this sprite sheet, from left to right
 @export var texture : Texture2D
 @export var hframes : int = 9
+
+# 1 = the same size as the other weapons. Only the picture, the hitbox is set above
+@export_range(0.5, 3.0, 0.05) var sprite_scale : float = 1.0
 
 # How many rows the sheet has, and which one is this weapon. The first row is 0
 @export var sheet_rows : int = 6

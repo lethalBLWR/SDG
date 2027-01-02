@@ -4,6 +4,9 @@ class_name AttackArea extends Area2D
 # Only sent when the hit really landed, so not when it was blocked or reflected
 signal hit_landed(damage_area : DamageArea)
 
+# Sent right before the damage, so the damage can still be changed for this target
+signal about_to_hit(damage_area : DamageArea)
+
 
 #region / export variables
 @export var damage : float = 1
@@ -70,6 +73,8 @@ func _on_body_entered(body : Node2D) -> void:
 
 
 func hit(damage_area : DamageArea) -> void:
+	about_to_hit.emit(damage_area)
+
 	if(damage_area.take_damage(self)):
 		hit_landed.emit(damage_area)
 

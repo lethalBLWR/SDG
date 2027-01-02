@@ -29,6 +29,13 @@ var current_slot : Slot = Slot.SAND
 # The weapon of the swing that is happening now. Swapping doesn't change it, so a hit
 # always gives what the swing started with
 var swing_slot : Slot = Slot.SAND
+var swing_weapon : Weapon
+
+# The damage of this swing, before the weapon's own bonus for each target
+var swing_damage : float = 0.0
+
+# Makes both weapons swing faster. 1 = normal speed (see patrons_daggers.gd)
+var speed_scale : float = 1.0
 
 # The two weapons from the Inspector, because the ones above change in the save point's menu
 var starting_sand_weapon : WeaponData
@@ -42,12 +49,18 @@ var starting_ephemera_weapon : WeaponData
 @onready var attack_sprite: Sprite2D = %AttackSprite2D
 @onready var player_sprite: Sprite2D = $"../Sprite2D"
 @onready var kairomancy: Kairomancy = %Kairomancy
+
+# Weapons with another sprite_scale are bigger or smaller than this
+@onready var normal_sprite_scale: Vector2 = attack_sprite.scale
 #endregion
 
 
 func _ready() -> void:
 	starting_sand_weapon = sand_weapon
 	starting_ephemera_weapon = ephemera_weapon
+
+	attack_area.about_to_hit.connect(_on_about_to_hit)
+	attack_area.hit_landed.connect(_on_hit_landed)
 
 	# A level's extra player gets deleted (see player.gd), so it can't change the HUD
 	if(get_tree().get_first_node_in_group("Player") == get_parent()):
@@ -142,18 +155,34 @@ func find_owned_weapon(id : String, fallback : WeaponData) -> WeaponData:
 #endregion
 
 
-# Called at the start of every swing (see attack.gd). Sets up the sword and its hitbox,
-# and returns the weapon that is being swung
-func start_swing() -> WeaponData:
+# The child node with what this weapon can do (see weapon.gd)
+func get_weapon_node(data : WeaponData) -> Weapon:
+	for c in get_children():
+		if(c is Weapon && c.data == data):
+			return c
+
+	# Nothing special about this one, so a general weapon is enough
+	var weapon : Weapon = Weapon.new()
+	weapon.name = data.get_id().to_pascal_case()
+	weapon.data = data
+	add_child(weapon)
+	return weapon
+
+
+# Called at the start of every swing (see attack.gd). Sets up the weapon and its hitbox
+func start_swing() -> void:
 	swing_slot = current_slot
 
 	var weapon : WeaponData = get_weapon(swing_slot)
-	attack_area.damage = weapon.damage * kairomancy.get_damage_multiplier()
+	swing_weapon = get_weapon_node(weapon)
+	swing_damage = weapon.damage * kairomancy.get_damage_multiplier()
+	attack_area.damage = swing_damage
 	attack_area.hitbox_size = weapon.hitbox_size
 	attack_area.hitbox_offset = weapon.hitbox_offset
 
 	attack_sprite.texture = weapon.texture
 	attack_sprite.hframes = weapon.hframes
+	attack_sprite.scale = normal_sprite_scale * weapon.sprite_scale
 	attack_sprite.show_behind_parent = weapon.behind_player
 
 	# Only use this weapon's row of the sheet
@@ -166,4 +195,16 @@ func start_swing() -> WeaponData:
 	else:
 		attack_sprite.modulate = ephemera_color
 
-	return weapon
+
+# The player's speed, the weapon's speed and the extra from the daggers together
+func get_swing_speed() -> float:
+	return player.attack_speed * swing_weapon.data.swing_speed * speed_scale
+
+
+# Starts from swing_damage every time, so a bonus on one target can't carry over to the next
+func _on_about_to_hit(damage_area : DamageArea) -> void:
+	attack_area.damage = swing_damage * swing_weapon.get_damage_multiplier(damage_area)
+
+
+func _on_hit_landed(damage_area : DamageArea) -> void:
+	swing_weapon.on_hit(damage_area)

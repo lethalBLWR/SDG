@@ -60,6 +60,10 @@
 [ext_resource type="Resource" path="res://Player/runes/rune_18.tres" id="r_18"]
 [ext_resource type="Resource" path="res://Player/runes/rune_19.tres" id="r_19"]
 [ext_resource type="Resource" path="res://Player/runes/rune_20.tres" id="r_20"]
+[ext_resource type="Script" path="res://Player/weapons/weapon.gd" id="30_weapon"]
+[ext_resource type="Script" path="res://Player/weapons/patrons_daggers.gd" id="31_daggers"]
+[ext_resource type="Script" path="res://Player/weapons/nomads_halberd.gd" id="32_halberd"]
+[ext_resource type="AudioStream" uid="uid://bq3qo62ofw5k2" path="res://Assets/audio/world/ability_crack.wav" id="35_tip"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -454,6 +458,19 @@ script = ExtResource("24_weapons")
 sand_weapon = ExtResource("25_idols")
 ephemera_weapon = ExtResource("25_idols")
 all_weapons = Array[ExtResource("w_script")]([ExtResource("25_idols"), ExtResource("w_patrons_daggers"), ExtResource("w_nomads_halberd"), ExtResource("w_shepherds_scythe"), ExtResource("w_monarchs_mantle"), ExtResource("w_warriors_chainmail")])
+
+[node name="IdolsBrand" type="Node" parent="PlayerWeapons"]
+script = ExtResource("30_weapon")
+data = ExtResource("25_idols")
+
+[node name="PatronsDaggers" type="Node" parent="PlayerWeapons"]
+script = ExtResource("31_daggers")
+data = ExtResource("w_patrons_daggers")
+
+[node name="NomadsHalberd" type="Node" parent="PlayerWeapons"]
+script = ExtResource("32_halberd")
+tip_sound = ExtResource("35_tip")
+data = ExtResource("w_nomads_halberd")
 
 [node name="PlayerRunes" type="Node" parent="."]
 unique_name_in_owner = true

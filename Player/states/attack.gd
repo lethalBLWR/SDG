@@ -129,10 +129,8 @@ func do_attack() -> void:
 	if(combo > 0 && player.animation_player.has_animation("attack_2")):
 		anim_name = "attack_2"
 
-	var weapon : WeaponData = player.weapons.start_swing()
-
-	# The player's speed and the weapon's speed together
-	var swing_speed : float = player.attack_speed * weapon.swing_speed
+	player.weapons.start_swing()
+	var swing_speed : float = player.weapons.get_swing_speed()
 
 	attack_sprite_2d.visible = true
 	player.animation_player.play(anim_name, -1, swing_speed)

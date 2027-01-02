@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="RuneData" format=3]
+[gd_resource type="Resource" script_class="RuneData" format=3 uid="uid://d3475ww0phib2"]
 
-[ext_resource type="Script" path="res://Player/runes/rune_data.gd" id="1_data"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/runes.png" id="2_sheet"]
+[ext_resource type="Script" uid="uid://c0vdldbrkow3s" path="res://Player/runes/rune_data.gd" id="1_data"]
+[ext_resource type="Texture2D" uid="uid://7nrggrur4hcj" path="res://Assets/Sprites/UI/runes.png" id="2_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
 atlas = ExtResource("2_sheet")
