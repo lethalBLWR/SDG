@@ -1,6 +1,6 @@
 class_name ThreeWayDoor extends Node2D
-# The big door in the hub. Each finished challenge turns one of its three lights green, and
-# it opens once all three are lit. The player walks up to it and presses interact to go in
+# The big door to level_1. Each finished challenge turns one of its three lights green, and
+# it opens once all three are lit and the boss in front of it is beaten (see needs_boss). The player walks up to it and presses interact to go in
 
 
 #region / constant variables
@@ -20,6 +20,12 @@ const LOCKED_COLOR : Color = Color(1.8, 1.8, 1.8)
 
 # Remembers in the save which lights the player has already seen turn on
 const SEEN_KEY : String = "door_light_"
+
+# The challenge that an EnemyRush with a boss finishes
+const BOSS : String = "boss"
+
+# Lights turn on without a sound or a shake when the player is further away than this
+const WATCH_DISTANCE : float = 1000.0
 #endregion
 
 
@@ -29,6 +35,9 @@ const SEEN_KEY : String = "door_light_"
 
 # Going in stops the tutorial's timer
 @export var finishes_tutorial : bool = false
+
+# Stays shut until the boss is beaten, even with all three lights on
+@export var needs_boss : bool = false
 #endregion
 
 
@@ -63,14 +72,20 @@ func _ready() -> void:
 	for challenge in lights:
 		_set_light(challenge, _was_seen(challenge))
 
-	# All three were seen before, so it was already open
-	if(_get_lit_count() == lights.size()):
+	# Everything was seen before, so it was already open
+	if(_get_lit_count() == lights.size() && (!needs_boss || _was_seen(BOSS))):
 		is_open = true
 		_show_open()
 
 	area_2d.body_entered.connect(_on_player_entered)
 	area_2d.body_exited.connect(_on_player_exited)
 	SceneManager.load_scene_finished.connect(_light_new_ones)
+	Messages.challenge_finished.connect(_on_challenge_finished)
+
+
+# Finished in this level, like the boss
+func _on_challenge_finished(_challenge : String) -> void:
+	_light_new_ones()
 
 
 # Lights the ones that were finished since the last visit, while the player is watching
@@ -78,6 +93,7 @@ func _light_new_ones() -> void:
 	if(is_open):
 		return
 
+	var is_watching : bool = _is_player_watching()
 	var tween : Tween = create_tween()
 
 	for challenge in lights:
@@ -85,12 +101,21 @@ func _light_new_ones() -> void:
 			continue
 
 		SaveManager.persistent_data[SEEN_KEY + challenge] = "lit"
+
+		if(!is_watching):
+			_set_light(challenge, true)
+			continue
+
 		tween.tween_interval(LIGHT_PAUSE)
 		tween.tween_callback(_play_light_sound.bind(challenge))
 		tween.tween_property(lights[challenge], "modulate:a", 1.0, LIGHT_TIME)
 		tween.parallel().tween_property(icons[challenge], "modulate", ICON_LIT, LIGHT_TIME)
 
-	if(_get_lit_count() == lights.size()):
+	if(_can_open()):
+		# Right away, so leaving during the animation can't make it play twice
+		is_open = true
+		SaveManager.persistent_data[SEEN_KEY + BOSS] = "lit"
+
 		tween.tween_interval(LIGHT_PAUSE)
 		tween.tween_property(light_center, "modulate:a", 1.0, LIGHT_TIME)
 		tween.tween_callback(_open)
@@ -99,13 +124,27 @@ func _light_new_ones() -> void:
 	tween.tween_interval(0.01)
 
 
+func _can_open() -> bool:
+	if(needs_boss && !SaveManager.is_challenge_done(BOSS)):
+		return false
+
+	return _get_lit_count() == lights.size()
+
+
+func _is_player_watching() -> bool:
+	var player : Player = get_tree().get_first_node_in_group("Player")
+	if(player == null):
+		return false
+
+	return player.global_position.distance_to(global_position) < WATCH_DISTANCE
+
+
 func _play_light_sound(challenge : String) -> void:
 	Audio.play_spatial_sound(LIGHT_AUDIO, lights[challenge].global_position)
 	VisualEffects.camera_shake(4.0)
 
 
 func _open() -> void:
-	is_open = true
 	Audio.play_spatial_sound(OPEN_AUDIO, global_position)
 	VisualEffects.camera_shake(10.0)
 
@@ -214,6 +253,11 @@ func _show_missing() -> void:
 			icons[challenge].modulate = LOCKED_COLOR
 			locked_tween.tween_property(icons[challenge], "modulate", ICON_DARK, LIGHT_TIME)
 
-	# Every light is on and the door is just about to open
+	# Only the boss is missing
+	if(_get_lit_count() == lights.size()):
+		light_center.modulate.a = 1.0
+		locked_tween.tween_property(light_center, "modulate:a", 0.0, LIGHT_TIME)
+
+	# An empty tween gives an error
 	locked_tween.tween_interval(0.01)
 #endregion

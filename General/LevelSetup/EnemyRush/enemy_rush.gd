@@ -4,7 +4,10 @@ class_name EnemyRush extends Node2D
 #
 # How to use it: add enemy_rush.tscn to a level, fill in Waves, and give it these children:
 #  - Marker2D nodes, the spots where enemies can appear. Put them just above the floor
-#  - Door nodes (optional), which open when the rush is finished. They don't need a Switch
+#  - Door nodes (optional), which open when the rush is finished. They don't need a Switch.
+#    A Door with Is Bridge on does the opposite: it shuts behind the player when the rush
+#    starts, and opens again at the end
+#  - An Area2D (optional). The rush then waits until the player walks into it
 
 
 signal finished
@@ -13,12 +16,21 @@ signal finished
 #region / constant variables
 const BANNER_FADE_TIME : float = 0.3
 const BANNER_TIME : float = 1.0
+
+# The door behind the player has to shut before they can run back out
+const LOCK_SPEED : float = 4.0
 #endregion
 
 
 #region / export variables
 @export var title : String = "Enemy Rush"
 @export var waves : Array[EnemyWave] = []
+
+# Once beaten, the doors stay open and the enemies don't come back
+@export var stays_cleared : bool = false
+
+# Beating it turns on a light of the ThreeWayDoor. Boss is the one that opens the door
+@export_enum("none", "reflect", "dash", "jump", "boss") var finishes_challenge : String = "none"
 
 @export_group("Pacing")
 # Before the first wave, so the player can look around
@@ -41,6 +53,7 @@ var enemies_left : int = 0
 
 var spawn_points : Array[Marker2D] = []
 var last_point : Marker2D
+var start_area : Area2D
 var banner_tween : Tween
 #endregion
 
@@ -58,12 +71,64 @@ func _ready() -> void:
 	for c in get_children():
 		if(c is Marker2D):
 			spawn_points.append(c)
+		elif(c is Area2D):
+			start_area = c
+
+	if(stays_cleared && SaveManager.persistent_data.get(unique_name(), "") == "cleared"):
+		status_label.text = ""
+		open_doors_at_once()
+		return
 
 	if(waves.is_empty() || spawn_points.is_empty()):
 		push_warning("EnemyRush needs at least one wave and one Marker2D child")
 		return
 
+	if(start_area):
+		status_label.text = ""
+		start_area.body_entered.connect(_on_start_area_entered)
+		return
+
 	wait_for_wave(start_delay)
+
+
+#region // Starting and finishing
+func _on_start_area_entered(body : Node2D) -> void:
+	if(body is not Player):
+		return
+
+	start_area.body_entered.disconnect(_on_start_area_entered)
+	status_label.text = title
+
+	for c in get_children():
+		if(c is Door && c.is_bridge):
+			c.open(LOCK_SPEED)
+
+	wait_for_wave(start_delay)
+
+
+func open_doors() -> void:
+	for c in get_children():
+		if(c is not Door):
+			continue
+
+		if(c.is_bridge):
+			c.close()
+		else:
+			c.open()
+
+
+# The doors behind the player start open, so only the others have to change
+func open_doors_at_once() -> void:
+	for c in get_children():
+		if(c is Door && !c.is_bridge):
+			c.open_at_once()
+
+
+# Builds an ID like "uid://abc123/EnemyRush", so the save file can tell rushes apart.
+# Renaming or re-parenting a rush gives it a new ID
+func unique_name() -> String:
+	return ResourceUID.path_to_uid(owner.scene_file_path) + "/" + str(owner.get_path_to(self))
+#endregion
 
 
 #region // Waves
@@ -124,9 +189,15 @@ func finish(player : Player) -> void:
 	status_label.text = title
 	show_banner("Rush Complete!")
 
-	for c in get_children():
-		if(c is Door):
-			c.open()
+	open_doors()
+
+	# Kept in the save file the next time the player uses a save point
+	if(stays_cleared):
+		SaveManager.persistent_data[unique_name()] = "cleared"
+		fade_status()
+
+	if(finishes_challenge != "none"):
+		SaveManager.finish_challenge(finishes_challenge)
 
 	finished.emit()
 #endregion
@@ -195,6 +266,13 @@ func get_living_player() -> Player:
 #region // Text
 func update_status() -> void:
 	status_label.text = "%s    Wave %d/%d    %d left" % [title, wave_number, waves.size(), enemies_left]
+
+
+# The player may stay in the level for a while, so don't leave the title on the screen
+func fade_status() -> void:
+	var tween : Tween = create_tween()
+	tween.tween_interval(BANNER_TIME)
+	tween.tween_property(status_label, "modulate:a", 0.0, BANNER_FADE_TIME)
 
 
 func show_banner(new_text : String) -> void:

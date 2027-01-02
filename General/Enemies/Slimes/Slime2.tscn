@@ -120,6 +120,9 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	# Only for testing, same as the state name above the player
+	visible = PlayerHud.has_test_tools()
+
 	text = \"target = \" 
 	if(slime_2.blackboard.target):
 		text += slime_2.blackboard.target.name

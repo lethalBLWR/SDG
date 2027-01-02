@@ -55,7 +55,7 @@ position = Vector2(1184, 43)
 size = 6
 location = 1
 target_level = "uid://vdryvomxjb33"
-target_area_name = "ThreeWayDoorArrival"
+target_area_name = "TransitionRight"
 
 [node name="SavePoint" parent="." unique_id=1585015498 instance=ExtResource("save")]
 position = Vector2(512, -64)

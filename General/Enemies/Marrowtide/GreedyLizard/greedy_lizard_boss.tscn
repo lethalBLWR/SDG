@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cj5xt840bgxeo"]
+
+[ext_resource type="PackedScene" uid="uid://b08po50iyacd6" path="res://General/Enemies/Marrowtide/GreedyLizard/greedy_lizard.tscn" id="lizard"]
+
+[node name="GreedyLizardBoss" instance=ExtResource("lizard")]
+health = 16.0

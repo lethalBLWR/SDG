@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://do8sjg4k3vall"]
+
+[ext_resource type="Script" uid="uid://r4a8bt717uql" path="res://General/LevelObjects/Breakables/breakable.gd" id="brk"]
+[ext_resource type="Script" uid="uid://eoeuaqth3pva" path="res://General/Combat/DamageArea/damage_area.gd" id="damage"]
+[ext_resource type="Texture2D" uid="uid://br32no2om6lff" path="res://Assets/Tilesets/Sprites/forgotten_forest_example_tileset.png" id="tileset"]
+[ext_resource type="Script" uid="uid://bqjvj2pqeo7n2" path="res://General/GlobalScripts/VisualEffects/hit_particle_settings.gd" id="chips_script"]
+[ext_resource type="Resource" uid="uid://b100ce4vfg3xu" path="res://General/GlobalScripts/HitParticleSettings/hit_wood_medium.tres" id="chips"]
+[ext_resource type="Script" uid="uid://dk1q6ou8tlq7d" path="res://General/ItemDropper/Scripts/loot_dropper.gd" id="loot"]
+[ext_resource type="Script" uid="uid://4tgt1m8fru8s" path="res://General/ItemDropper/Scripts/loot_data.gd" id="loot_data"]
+[ext_resource type="Resource" uid="uid://xc0au776yywf" path="res://General/ItemDropper/Drops/coins_large.tres" id="coins"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wall"]
+atlas = ExtResource("tileset")
+region = Rect2(352, 288, 64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(64, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_damage"]
+size = Vector2(64, 160)
+
+[node name="TreasureWall" type="Node2D"]
+script = ExtResource("brk")
+texture = SubResource("AtlasTexture_wall")
+tile_count = Vector2(1, 2.5)
+emission_offset = Vector2(0, -80)
+hit_particles = Array[ExtResource("chips_script")]([ExtResource("chips")])
+destroy_particles = Array[ExtResource("chips_script")]([ExtResource("chips")])
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -80)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="DamageArea" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("damage")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
+position = Vector2(0, -80)
+shape = SubResource("RectangleShape2D_damage")
+
+[node name="LootDropper" type="Marker2D" parent="."]
+position = Vector2(0, -80)
+script = ExtResource("loot")
+items = Array[ExtResource("loot_data")]([ExtResource("coins")])

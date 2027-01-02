@@ -108,15 +108,26 @@ func _apply_size(visible_height : float) -> void:
 	collision_shape_2d.position = Vector2(0, top + TOP_MARGIN + collision_height / 2.0)
 
 
-# Called by the Switch child, or by an EnemyRush once every wave is beaten
-func open() -> void:
+# Called by the Switch child, or by an EnemyRush or EnemyGroup once the room is beaten
+func open(speed : float = 1.0) -> void:
 	Audio.play_spatial_sound(DOOR_CRASH_AUDIO, global_position)
-	animation_player.play("open")
+	animation_player.play("open", -1, speed)
+
+
+# The same animation in reverse
+func close() -> void:
+	Audio.play_spatial_sound(DOOR_CRASH_AUDIO, global_position)
+	animation_player.play_backwards("open")
+
+
+# Without the animation or the sound, for rooms that were beaten on an earlier visit
+func open_at_once() -> void:
+	animation_player.play("opened")
 
 
 func _on_switch_is_open() -> void:
 	# Already opened earlier (saved), so jump straight to the end
-	animation_player.play("opened")
+	open_at_once()
 
 
 func _on_children_changed(_node : Node) -> void:
@@ -129,8 +140,11 @@ func _get_configuration_warnings() -> PackedStringArray:
 	if(get_tree().edited_scene_root == self):
 		return []
 
-	# An EnemyRush opens its doors by itself
-	if(_check_for_switch() == false && get_parent() is not EnemyRush):
+	# These open their doors by themselves
+	if(get_parent() is EnemyRush || get_parent() is EnemyGroup):
+		return []
+
+	if(_check_for_switch() == false):
 		return ["Requires a Switch node"]
 
 	return []

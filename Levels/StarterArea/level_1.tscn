@@ -9447,7 +9447,7 @@ metadata/_custom_type_script = "uid://wxldknjwh7cl"
 [node name="TransitionL1Left" parent="." unique_id=880911805 instance=ExtResource("6_xsrem")]
 position = Vector2(-377, 10)
 size = 4
-target_level = "uid://vdryvomxjb33"
+target_level = "uid://ds3ea1aujom5i"
 target_area_name = "ThreeWayDoorArrival"
 
 [node name="ArrivalSpot" type="Marker2D" parent="TransitionL1Left" unique_id=681566036]

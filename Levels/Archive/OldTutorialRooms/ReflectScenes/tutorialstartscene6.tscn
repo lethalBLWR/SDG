@@ -64,7 +64,7 @@ position = Vector2(160, -448)
 size = 5
 location = 2
 target_level = "uid://vdryvomxjb33"
-target_area_name = "TransitionBridge"
+target_area_name = "TransitionRight"
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=79076252]
 z_index = 256

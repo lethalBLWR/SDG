@@ -31,7 +31,7 @@ const COINS_DELAY : float = 0.8
 # plank, with this speed. 0 = off
 @export_range(0.0, 1000.0, 10.0, "suffix:px/s") var lift_speed : float = 0.0
 
-# Opens by itself when the player comes in with every red coin
+# Opens by itself when the player comes in with every red coin, or steps on the CoinSeal
 @export var needs_all_coins : bool = false
 
 @export var hatch_particles : HitParticleSettings
@@ -40,6 +40,9 @@ const COINS_DELAY : float = 0.8
 
 #region / standard variables
 var is_open : bool = false
+
+# True from the moment every coin was found until the hatch breaks
+var is_waiting : bool = false
 
 # The player that is being carried up right now
 var lifted_player : Player = null
@@ -74,6 +77,11 @@ func _ready() -> void:
 	if(needs_all_coins):
 		SceneManager.load_scene_finished.connect(_check_coins)
 
+		# For when the last coin is in the same level
+		for c in get_children():
+			if(c is CoinSeal):
+				c.body_entered.connect(_on_seal_entered)
+
 	_set_transition_enabled(false)
 	for plank in planks:
 		plank.visible = false
@@ -98,9 +106,16 @@ func open() -> void:
 	_set_transition_enabled(true)
 
 
+func _on_seal_entered(body : Node2D) -> void:
+	if(body is Player):
+		_check_coins()
+
+
 func _check_coins() -> void:
-	if(is_open || RedCoin.get_left() > 0):
+	if(is_open || is_waiting || RedCoin.get_left() > 0):
 		return
+
+	is_waiting = true
 
 	# Timers and tweens that belong to this node stop when the player leaves early
 	var tween : Tween = create_tween()

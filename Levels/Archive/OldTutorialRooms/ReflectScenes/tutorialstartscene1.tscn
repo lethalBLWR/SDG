@@ -50,7 +50,7 @@ position = Vector2(1664, 4)
 position = Vector2(32, 43)
 size = 6
 target_level = "uid://vdryvomxjb33"
-target_area_name = "TransitionReflect"
+target_area_name = "TransitionRight"
 
 [node name="TransitionRight" parent="Transitions" unique_id=547756575 instance=ExtResource("trans")]
 position = Vector2(1888, 43)
