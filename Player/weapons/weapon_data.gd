@@ -9,6 +9,12 @@ class_name WeaponData extends Resource
 @export var weapon_name : String = ""
 @export_multiline var description : String = ""
 
+# The picture in the save point's weapon menu, and of the pickup in a level
+@export var icon : Texture2D
+
+# Can this weapon be in both slots at the same time?
+@export var can_pair_with_itself : bool = false
+
 @export_group("Attack")
 @export var damage : float = 1.0
 
@@ -35,3 +41,9 @@ class_name WeaponData extends Resource
 # Goes on the player's sprite while this weapon is in hand, like the glass armor
 @export var player_material : ShaderMaterial
 #endregion
+
+
+# The file's name without .tres, like "idols_brand". Saves use this to remember the weapon, so
+# renaming the file makes old saves forget it
+func get_id() -> String:
+	return resource_path.get_file().get_basename()

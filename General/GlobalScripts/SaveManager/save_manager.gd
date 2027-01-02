@@ -150,6 +150,9 @@ func _create_new_game_save(slot  : int) -> void:
 		"ephemera" : 0,
 		"currency" : 0,
 		"weapon_slot" : PlayerWeapons.Slot.SAND,
+		"sand_weapon" : "",       # empty = the weapon the player starts with
+		"ephemera_weapon" : "",
+		"attached_runes" : [],
 		"radiate_selected" : false,
 		"play_time" : 0.0,
 		"is_tutorial_finished" : false,
@@ -193,6 +196,9 @@ func save_game() -> bool:
 		"ephemera" : player.kairomancy.ephemera,
 		"currency" : player.currency,
 		"weapon_slot" : player.weapons.current_slot,
+		"sand_weapon" : player.weapons.sand_weapon.get_id(),
+		"ephemera_weapon" : player.weapons.ephemera_weapon.get_id(),
+		"attached_runes" : player.runes.get_attached_ids(),
 		"radiate_selected" : player.kairomancy.selected_spell == player.kairomancy.radiate,
 		"play_time" : play_time,
 		"is_tutorial_finished" : is_tutorial_finished,
@@ -317,6 +323,13 @@ func set_up_player() -> void:
 		player.kairomancy.select_spell(player.kairomancy.radiate)
 	else:
 		player.kairomancy.select_spell(player.kairomancy.bask)
+
+	# Which ones the player owns is in persistent_data, so that has to be loaded before this
+	player.weapons.load_weapons(
+		save_data.get("sand_weapon", ""),
+		save_data.get("ephemera_weapon", "")
+	)
+	player.runes.load_attached(save_data.get("attached_runes", []))
 
 	# Without the ability the player couldn't swap back, so always give them the sand weapon.
 	# int() because numbers come back from the save file as floats

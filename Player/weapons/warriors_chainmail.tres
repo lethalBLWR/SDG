@@ -4,10 +4,15 @@
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Player/weapons.png" id="2_sheet"]
 [ext_resource type="Material" path="res://Player/weapons/glass_armor.tres" id="3_armor"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_sheet")
+region = Rect2(64, 772, 41, 41)
+
 [resource]
 script = ExtResource("1_data")
 weapon_name = "Warrior's Chainmail"
 description = "Attuned kairomancy is replaced with Compression, which gives shalemail."
+icon = SubResource("AtlasTexture_icon")
 texture = ExtResource("2_sheet")
 sheet_row = 5
 player_material = ExtResource("3_armor")

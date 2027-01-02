@@ -9,6 +9,8 @@ const SAVE_SOUND_END   : float = 1.2    # seconds into the clip to stop
 const SAVED_TEXT : String = "Game Saved"
 const FAILED_TEXT : String = "Saving failed,\nplease try again"
 const FAILED_COLOR : Color = Color("#FF7A6B")
+
+const LOADOUT_MENU : PackedScene = preload("res://General/UI/Loadout Menu/LoadoutMenu.tscn")
 #endregion
 
 
@@ -35,6 +37,10 @@ func _ready() -> void:
 	save_sound_timer.one_shot = true
 	save_sound_timer.timeout.connect(save_audio.stop)
 	add_child(save_sound_timer)
+
+	# The menu pauses the game, and the sound has to keep playing while it opens
+	save_audio.process_mode = Node.PROCESS_MODE_ALWAYS
+	save_sound_timer.process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func _on_player_entered(node: Node2D) -> void:
@@ -65,14 +71,35 @@ func _on_player_interacted(player : Player) -> void:
 	player.burn.stop()
 	Messages.player_healed.emit(999)
 
-	if(SaveManager.save_game()):
+	# Nothing was saved, so let the player see that and try again instead of opening the menu
+	if(!SaveManager.save_game()):
+		show_save_result(false)
+		return
+
+	play_save_sound()
+
+	var menu : LoadoutMenu = LOADOUT_MENU.instantiate()
+	menu.closed.connect(_on_loadout_menu_closed)
+	player.add_child(menu)
+
+
+# Saves once more, because the weapons and runes may have changed in the menu
+func _on_loadout_menu_closed() -> void:
+	show_save_result(SaveManager.save_game())
+
+
+func play_save_sound() -> void:
+	save_audio.play(SAVE_SOUND_START)
+
+	# Starting it again resets it, so saving twice never cuts the newer sound short
+	save_sound_timer.start(SAVE_SOUND_END - SAVE_SOUND_START)
+
+
+# The text above the save point
+func show_save_result(is_saved : bool) -> void:
+	if(is_saved):
 		save_label.text = SAVED_TEXT
 		save_label.self_modulate = Color.WHITE
-
-		save_audio.play(SAVE_SOUND_START)
-
-		# Starting it again resets it, so saving twice never cuts the newer sound short
-		save_sound_timer.start(SAVE_SOUND_END - SAVE_SOUND_START)
 	else:
 		# self_modulate and not modulate, because the animation fades that one
 		save_label.text = FAILED_TEXT

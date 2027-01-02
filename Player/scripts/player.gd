@@ -64,7 +64,14 @@ signal damage_taken
 # Abilities
 @export var dash : bool = false
 @export var rewind : bool = false
-@export var weapon_swap : bool = false
+@export var weapon_swap : bool = false :
+	set(value):
+		weapon_swap = value
+
+		# Changes which weapon is in hand. The weapons don't exist yet while the scene loads
+		if(is_node_ready()):
+			weapons.update_player_look()
+
 @export var wall_jump : bool = false
 @export var pocket_anchor : bool = false
 @export var double_jump : bool = false
@@ -140,6 +147,7 @@ var previous_state : PlayerState :
 
 @onready var attack_area: AttackArea = $AttackArea
 @onready var weapons: PlayerWeapons = %PlayerWeapons
+@onready var runes: PlayerRunes = %PlayerRunes
 @onready var kairomancy: Kairomancy = %Kairomancy
 @onready var debuffs: PlayerDebuffs = %PlayerDebuffs
 @onready var damage_area: DamageArea = %DamageArea
@@ -272,7 +280,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		last_pressed_x = 1.0
 
 	# Debug code:
-	# - and = change the hp by 3, or by 10 while holding Shift. 0 gives the crimson debuff
+	# - and = change the hp by 3, or by 10 while holding Shift. 0 gives the crimson debuff.
+	# 9 gives the next rune and the next weapon that the player doesn't have yet
 	if(PlayerHud.has_test_tools() && event is InputEventKey && event.pressed):
 		var amount : float = 3.0
 		if(event.shift_pressed):
@@ -284,6 +293,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			hp += amount
 		elif(event.keycode == KEY_0 && !event.is_echo()):
 			debuffs.add(PlayerDebuffs.Type.CRIMSON)
+		elif(event.keycode == KEY_9 && !event.is_echo()):
+			give_next_gear()
 
 	change_state( current_state.handle_input( event ))
 
@@ -491,6 +502,21 @@ func _on_damage_taken(incoming_attack : AttackArea) -> void:
 
 	if(incoming_attack.crimson):
 		debuffs.add(PlayerDebuffs.Type.CRIMSON)
+
+
+# Only for testing, until there are runes and weapons to find in the levels
+func give_next_gear() -> void:
+	for rune in runes.all_runes:
+		if(!runes.is_owned(rune)):
+			runes.unlock(rune)
+			break
+
+	for weapon in weapons.all_weapons:
+		if(!weapons.is_owned(weapon)):
+			weapons.unlock(weapon)
+			break
+
+	Audio.ui_success()
 
 
 # Gives the jumps and dash back when the player lands without leaving their state, like in

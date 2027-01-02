@@ -3,8 +3,14 @@
 [ext_resource type="Script" uid="uid://cnjivkjwmct5y" path="res://Player/weapons/weapon_data.gd" id="1_data"]
 [ext_resource type="Texture2D" uid="uid://d02w6qr8by1fd" path="res://Assets/Sprites/Player/weapons.png" id="2_sheet"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_sheet")
+region = Rect2(57, 47, 49, 49)
+
 [resource]
 script = ExtResource("1_data")
 weapon_name = "Idol's Brand"
 description = "Allrounder. Can be paired with itself."
+icon = SubResource("AtlasTexture_icon")
+can_pair_with_itself = true
 texture = ExtResource("2_sheet")

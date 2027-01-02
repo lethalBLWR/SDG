@@ -3,10 +3,15 @@
 [ext_resource type="Script" path="res://Player/weapons/weapon_data.gd" id="1_data"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Player/weapons.png" id="2_sheet"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_sheet")
+region = Rect2(18, 625, 50, 50)
+
 [resource]
 script = ExtResource("1_data")
 weapon_name = "Monarch's Mantle"
 description = "Attuned kairomancy is replaced with Refraction, which paralyzes enemies."
+icon = SubResource("AtlasTexture_icon")
 texture = ExtResource("2_sheet")
 sheet_row = 4
 behind_player = true

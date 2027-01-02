@@ -32,6 +32,34 @@
 [ext_resource type="Resource" uid="uid://dgbice8at3hcf" path="res://Player/spells/bask.tres" id="26_bask"]
 [ext_resource type="Resource" uid="uid://b6qnhfqcojxut" path="res://Player/spells/radiate.tres" id="27_radiate"]
 [ext_resource type="Script" uid="uid://bnggx37w637g3" path="res://Player/scripts/player_debuffs.gd" id="28_debuffs"]
+[ext_resource type="Resource" path="res://Player/weapons/patrons_daggers.tres" id="w_patrons_daggers"]
+[ext_resource type="Resource" path="res://Player/weapons/nomads_halberd.tres" id="w_nomads_halberd"]
+[ext_resource type="Resource" path="res://Player/weapons/shepherds_scythe.tres" id="w_shepherds_scythe"]
+[ext_resource type="Resource" path="res://Player/weapons/monarchs_mantle.tres" id="w_monarchs_mantle"]
+[ext_resource type="Resource" path="res://Player/weapons/warriors_chainmail.tres" id="w_warriors_chainmail"]
+[ext_resource type="Script" path="res://Player/weapons/weapon_data.gd" id="w_script"]
+[ext_resource type="Script" path="res://Player/runes/rune_data.gd" id="r_script"]
+[ext_resource type="Script" path="res://Player/scripts/player_runes.gd" id="r_node"]
+[ext_resource type="Resource" path="res://Player/runes/rune_1.tres" id="r_1"]
+[ext_resource type="Resource" path="res://Player/runes/rune_2.tres" id="r_2"]
+[ext_resource type="Resource" path="res://Player/runes/rune_3.tres" id="r_3"]
+[ext_resource type="Resource" path="res://Player/runes/rune_4.tres" id="r_4"]
+[ext_resource type="Resource" path="res://Player/runes/rune_5.tres" id="r_5"]
+[ext_resource type="Resource" path="res://Player/runes/rune_6.tres" id="r_6"]
+[ext_resource type="Resource" path="res://Player/runes/rune_7.tres" id="r_7"]
+[ext_resource type="Resource" path="res://Player/runes/rune_8.tres" id="r_8"]
+[ext_resource type="Resource" path="res://Player/runes/rune_9.tres" id="r_9"]
+[ext_resource type="Resource" path="res://Player/runes/rune_10.tres" id="r_10"]
+[ext_resource type="Resource" path="res://Player/runes/rune_11.tres" id="r_11"]
+[ext_resource type="Resource" path="res://Player/runes/rune_12.tres" id="r_12"]
+[ext_resource type="Resource" path="res://Player/runes/rune_13.tres" id="r_13"]
+[ext_resource type="Resource" path="res://Player/runes/rune_14.tres" id="r_14"]
+[ext_resource type="Resource" path="res://Player/runes/rune_15.tres" id="r_15"]
+[ext_resource type="Resource" path="res://Player/runes/rune_16.tres" id="r_16"]
+[ext_resource type="Resource" path="res://Player/runes/rune_17.tres" id="r_17"]
+[ext_resource type="Resource" path="res://Player/runes/rune_18.tres" id="r_18"]
+[ext_resource type="Resource" path="res://Player/runes/rune_19.tres" id="r_19"]
+[ext_resource type="Resource" path="res://Player/runes/rune_20.tres" id="r_20"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -425,6 +453,12 @@ unique_name_in_owner = true
 script = ExtResource("24_weapons")
 sand_weapon = ExtResource("25_idols")
 ephemera_weapon = ExtResource("25_idols")
+all_weapons = Array[ExtResource("w_script")]([ExtResource("25_idols"), ExtResource("w_patrons_daggers"), ExtResource("w_nomads_halberd"), ExtResource("w_shepherds_scythe"), ExtResource("w_monarchs_mantle"), ExtResource("w_warriors_chainmail")])
+
+[node name="PlayerRunes" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("r_node")
+all_runes = Array[ExtResource("r_script")]([ExtResource("r_1"), ExtResource("r_2"), ExtResource("r_3"), ExtResource("r_4"), ExtResource("r_5"), ExtResource("r_6"), ExtResource("r_7"), ExtResource("r_8"), ExtResource("r_9"), ExtResource("r_10"), ExtResource("r_11"), ExtResource("r_12"), ExtResource("r_13"), ExtResource("r_14"), ExtResource("r_15"), ExtResource("r_16"), ExtResource("r_17"), ExtResource("r_18"), ExtResource("r_19"), ExtResource("r_20")])
 
 [node name="AudioStreams" type="Node2D" parent="." unique_id=1125298781]
 

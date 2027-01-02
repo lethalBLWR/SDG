@@ -1,0 +1,277 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://General/UI/Loadout Menu/Scripts/loadout_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://General/UI/Loadout Menu/Scripts/weapons_page.gd" id="2_weapons"]
+[ext_resource type="Script" path="res://General/UI/Loadout Menu/Scripts/runes_page.gd" id="3_runes"]
+[ext_resource type="PackedScene" path="res://General/UI/Loadout Menu/GearButton.tscn" id="4_button"]
+[ext_resource type="Theme" path="res://General/UI/Loadout Menu/loadout_theme.tres" id="5_theme"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_pages"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_slots"]
+
+[node name="LoadoutMenu" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_menu")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_theme")
+
+[node name="Background" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1234731, 0.123473026, 0.123473085, 1)
+
+[node name="TopBar" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 123.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 1)
+
+[node name="WeaponsButton" type="Button" parent="Control/TopBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 28.0
+offset_right = 360.0
+offset_bottom = 96.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_pages")
+text = "Weapons"
+
+[node name="RunesButton" type="Button" parent="Control/TopBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 380.0
+offset_top = 28.0
+offset_right = 680.0
+offset_bottom = 96.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_pages")
+text = "Runes"
+
+[node name="SavedLabel" type="Label" parent="Control/TopBar"]
+layout_mode = 0
+offset_left = 1120.0
+offset_top = 28.0
+offset_right = 1580.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0.7, 0.68, 0.74, 1)
+text = "Game Saved"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Control/TopBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1620.0
+offset_top = 28.0
+offset_right = 1860.0
+offset_bottom = 96.0
+text = "Close"
+
+[node name="WeaponsPage" type="Control" parent="Control"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_weapons")
+
+[node name="EquippedTitle" type="Label" parent="Control/WeaponsPage"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 160.0
+offset_right = 1860.0
+offset_bottom = 220.0
+theme_override_font_sizes/font_size = 48
+text = "Equipped"
+horizontal_alignment = 1
+
+[node name="Slots" type="HBoxContainer" parent="Control/WeaponsPage"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 250.0
+offset_right = 1860.0
+offset_bottom = 500.0
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="SandSlot" type="VBoxContainer" parent="Control/WeaponsPage/Slots"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SandTitle" type="Label" parent="Control/WeaponsPage/Slots/SandSlot"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8235, 0.4784, 1)
+theme_override_font_sizes/font_size = 36
+text = "Sand"
+horizontal_alignment = 1
+
+[node name="SandButton" parent="Control/WeaponsPage/Slots/SandSlot" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 180)
+layout_mode = 2
+button_group = SubResource("ButtonGroup_slots")
+
+[node name="EphemeraSlot" type="VBoxContainer" parent="Control/WeaponsPage/Slots"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="EphemeraTitle" type="Label" parent="Control/WeaponsPage/Slots/EphemeraSlot"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7255, 0.6471, 1, 1)
+theme_override_font_sizes/font_size = 36
+text = "Ephemera"
+horizontal_alignment = 1
+
+[node name="EphemeraButton" parent="Control/WeaponsPage/Slots/EphemeraSlot" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 180)
+layout_mode = 2
+button_group = SubResource("ButtonGroup_slots")
+
+[node name="OwnedSection" type="Control" parent="Control/WeaponsPage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 560.0
+offset_right = 1860.0
+offset_bottom = 900.0
+mouse_filter = 2
+
+[node name="OwnedTitle" type="Label" parent="Control/WeaponsPage/OwnedSection"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1800.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 48
+text = "Your weapons"
+horizontal_alignment = 1
+
+[node name="OwnedList" type="HBoxContainer" parent="Control/WeaponsPage/OwnedSection"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 80.0
+offset_right = 1800.0
+offset_bottom = 330.0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="WeaponDescription" type="Label" parent="Control/WeaponsPage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 950.0
+offset_right = 1860.0
+offset_bottom = 1030.0
+theme_override_colors/font_color = Color(0.7, 0.68, 0.74, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="RunesPage" type="Control" parent="Control"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_runes")
+
+[node name="TopLine" type="ColorRect" parent="Control/RunesPage"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 150.0
+offset_right = 1860.0
+offset_bottom = 153.0
+mouse_filter = 2
+color = Color(0.3, 0.28, 0.33, 1)
+
+[node name="AttachedTitle" type="Label" parent="Control/RunesPage"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 166.0
+offset_right = 1860.0
+offset_bottom = 222.0
+theme_override_font_sizes/font_size = 44
+text = "Runes attached"
+horizontal_alignment = 1
+
+[node name="NothingAttachedLabel" type="Label" parent="Control/RunesPage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 236.0
+offset_right = 1860.0
+offset_bottom = 312.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.3)
+text = "None"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AttachedRow" type="HBoxContainer" parent="Control/RunesPage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 236.0
+offset_right = 1860.0
+offset_bottom = 312.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BottomLine" type="ColorRect" parent="Control/RunesPage"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 330.0
+offset_right = 1860.0
+offset_bottom = 333.0
+mouse_filter = 2
+color = Color(0.3, 0.28, 0.33, 1)
+
+[node name="RuneGrid" type="GridContainer" parent="Control/RunesPage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 95.0
+offset_top = 366.0
+offset_right = 1825.0
+offset_bottom = 896.0
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="RuneDescription" type="Label" parent="Control/RunesPage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 950.0
+offset_right = 1860.0
+offset_bottom = 1030.0
+theme_override_colors/font_color = Color(0.7, 0.68, 0.74, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
