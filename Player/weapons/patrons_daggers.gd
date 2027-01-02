@@ -1,4 +1,5 @@
 class_name PatronsDaggers extends Weapon
+# Held backwards, one in each hand. The hands take turns: one swing each.
 # Every enemy hit makes the swings faster, until the player stops hitting for a while
 
 
@@ -11,11 +12,17 @@ class_name PatronsDaggers extends Weapon
 
 # All the extra speed is lost after this long without a hit
 @export_range(0.1, 10.0, 0.1, "suffix:s") var reset_time : float = 2.0
+
+# The row of the sprite sheet with the swing of the other hand
+@export var other_hand_row : int = 6
 #endregion
 
 
 #region / standard variables
 var time_left : float = 0.0
+
+# Changes with every swing. Starts as true, so the first swing is with the front hand
+var is_other_hand : bool = true
 #endregion
 
 
@@ -26,6 +33,17 @@ func _process(delta : float) -> void:
 	time_left -= delta
 	if(time_left <= 0):
 		weapons.speed_scale = 1.0
+
+
+func start_swing(_is_held : bool) -> void:
+	is_other_hand = !is_other_hand
+
+
+func get_sheet_row() -> int:
+	if(is_other_hand):
+		return other_hand_row
+
+	return data.sheet_row
 
 
 func on_hit(damage_area : DamageArea) -> void:

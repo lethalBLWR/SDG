@@ -169,28 +169,48 @@ func get_weapon_node(data : WeaponData) -> Weapon:
 	return weapon
 
 
-# Called at the start of every swing (see attack.gd). Sets up the weapon and its hitbox
-func start_swing() -> void:
+func get_weapon_node_in_hand() -> Weapon:
+	return get_weapon_node(get_weapon(current_slot))
+
+
+# Called at the start of every swing (see attack.gd). Sets up the weapon and its hitbox.
+# is_held = do the weapon's hold attack, if it has one
+func start_swing(is_held : bool = false) -> void:
 	swing_slot = current_slot
+	swing_weapon = get_weapon_node_in_hand()
+	swing_weapon.start_swing(is_held)
 
-	var weapon : WeaponData = get_weapon(swing_slot)
-	swing_weapon = get_weapon_node(weapon)
-	swing_damage = weapon.damage * kairomancy.get_damage_multiplier()
+	swing_damage = swing_weapon.data.damage * kairomancy.get_damage_multiplier()
 	attack_area.damage = swing_damage
-	attack_area.hitbox_size = weapon.hitbox_size
-	attack_area.hitbox_offset = weapon.hitbox_offset
+	attack_area.hitbox_size = swing_weapon.get_hitbox_size()
+	attack_area.hitbox_offset = swing_weapon.get_hitbox_offset()
 
-	attack_sprite.texture = weapon.texture
-	attack_sprite.hframes = weapon.hframes
-	attack_sprite.scale = normal_sprite_scale * weapon.sprite_scale
-	attack_sprite.show_behind_parent = weapon.behind_player
+	set_up_attack_sprite(swing_weapon)
 
-	# Only use this weapon's row of the sheet
-	var row_size : Vector2 = weapon.texture.get_size() / Vector2(1, weapon.sheet_rows)
+
+# While attack is being held: the weapon is pulled back, ready for its hold attack.
+# That is the last picture of the hold attack's row
+func show_ready_pose() -> void:
+	var weapon : Weapon = get_weapon_node_in_hand()
+	weapon.start_swing(true)
+	set_up_attack_sprite(weapon)
+	attack_sprite.frame = weapon.data.hframes - 1
+
+
+func set_up_attack_sprite(weapon : Weapon) -> void:
+	var data : WeaponData = weapon.data
+
+	attack_sprite.texture = data.texture
+	attack_sprite.hframes = data.hframes
+	attack_sprite.scale = normal_sprite_scale * data.sprite_scale
+	attack_sprite.show_behind_parent = data.behind_player
+
+	# Only use this swing's row of the sheet
+	var row_size : Vector2 = data.texture.get_size() / Vector2(1, data.sheet_rows)
 	attack_sprite.region_enabled = true
-	attack_sprite.region_rect = Rect2(Vector2(0, row_size.y * weapon.sheet_row), row_size)
+	attack_sprite.region_rect = Rect2(Vector2(0, row_size.y * weapon.get_sheet_row()), row_size)
 
-	if(swing_slot == Slot.SAND):
+	if(current_slot == Slot.SAND):
 		attack_sprite.modulate = sand_color
 	else:
 		attack_sprite.modulate = ephemera_color

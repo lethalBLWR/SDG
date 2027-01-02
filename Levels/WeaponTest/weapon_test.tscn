@@ -73,15 +73,6 @@ texture = ExtResource("8_5t6at")
 region_enabled = true
 region_rect = Rect2(0, 288, 144, 144)
 
-[node name="NameLabel" parent="HalberdStatue/Words" index="0"]
-layout_mode = 0
-
-[node name="DescriptionLabel" parent="HalberdStatue/Words" index="1"]
-layout_mode = 0
-
-[node name="SlotLabel" parent="HalberdStatue/Words" index="2"]
-layout_mode = 0
-
 [node name="TestDummy1" parent="." unique_id=1322286160 instance=ExtResource("dummy")]
 position = Vector2(940, 0)
 

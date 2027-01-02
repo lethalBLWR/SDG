@@ -1,5 +1,5 @@
 class_name NomadsHalberd extends Weapon
-# The tip of the blade does more damage
+# Tap attack to slash, hold it to thrust. The tip of the blade does more damage in both
 
 
 #region / export variables
@@ -10,13 +10,78 @@ class_name NomadsHalberd extends Weapon
 @export_range(0.05, 1.0, 0.05) var tip_size : float = 0.2
 
 @export var tip_sound : AudioStream
+
+@export_group("Thrust")
+# How long attack has to be held. Letting go before this is a slash
+@export_range(0.05, 1.0, 0.01, "suffix:s") var hold_time : float = 0.2
+
+# Longer than the slash, but only a thin line
+@export var thrust_hitbox_size : Vector2 = Vector2(192.75, 36)
+@export var thrust_hitbox_offset : Vector2 = Vector2(93.625, -42)
+
+# The step forward. Only on the ground, and it slows down until it stops
+@export var lunge_speed : float = 300.0
+@export_range(0.0, 1.0, 0.01, "suffix:s") var lunge_time : float = 0.3
+
+# The row of the sprite sheet with the thrust
+@export var thrust_row : int = 7
 #endregion
 
 
 #region / standard variables
 # Decided right before the hit, so on_hit() knows if it should play the sound
 var is_tip_hit : bool = false
+
+# False while it is a slash
+var is_thrusting : bool = false
 #endregion
+
+
+func start_swing(is_held : bool) -> void:
+	is_thrusting = is_held
+
+
+func has_hold_attack() -> bool:
+	return true
+
+
+func get_hold_time() -> float:
+	return hold_time
+
+
+func get_sheet_row() -> int:
+	if(is_thrusting):
+		return thrust_row
+
+	return data.sheet_row
+
+
+func get_hitbox_size() -> Vector2:
+	if(is_thrusting):
+		return thrust_hitbox_size
+
+	return data.hitbox_size
+
+
+func get_hitbox_offset() -> Vector2:
+	if(is_thrusting):
+		return thrust_hitbox_offset
+
+	return data.hitbox_offset
+
+
+func get_lunge_speed() -> float:
+	if(is_thrusting):
+		return lunge_speed
+
+	return 0.0
+
+
+func get_lunge_time() -> float:
+	if(is_thrusting):
+		return lunge_time
+
+	return 0.0
 
 
 func get_damage_multiplier(damage_area : DamageArea) -> float:

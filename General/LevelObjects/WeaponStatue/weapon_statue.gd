@@ -61,7 +61,7 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 
 
-# Shows the first picture of the weapon's swing, also in the editor
+# Shows the weapon held still, also in the editor
 func update_weapon_sprite() -> void:
 	# The Inspector values load before the child nodes are ready
 	if(!is_node_ready()):
@@ -74,7 +74,7 @@ func update_weapon_sprite() -> void:
 	var picture_size : Vector2 = weapon.texture.get_size() / Vector2(weapon.hframes, weapon.sheet_rows)
 	weapon_sprite.texture = weapon.texture
 	weapon_sprite.region_enabled = true
-	weapon_sprite.region_rect = Rect2(Vector2(0, picture_size.y * weapon.sheet_row), picture_size)
+	weapon_sprite.region_rect = Rect2(picture_size * Vector2(weapon.still_picture, weapon.sheet_row), picture_size)
 
 
 func _on_body_entered(body : Node2D) -> void:

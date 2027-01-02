@@ -10,7 +10,7 @@ region = Rect2(43, 320, 87, 87)
 [resource]
 script = ExtResource("1_data")
 weapon_name = "Nomad's Halberd"
-description = "The tip of the blade deals more damage."
+description = "Tap to slash, hold to thrust. The tip of the blade deals more damage."
 icon = SubResource("AtlasTexture_icon")
 swing_speed = 0.8
 hitbox_size = Vector2(162.75, 78)

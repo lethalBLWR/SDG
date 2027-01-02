@@ -17,9 +17,49 @@ class_name Weapon extends Node
 #endregion
 
 
-# How far this weapon reaches in front of the player
+# Runs at the start of every swing. is_held = the attack button was held long enough for
+# the hold attack
+func start_swing(_is_held : bool) -> void:
+	pass
+
+
+#region // The hold attack. Only for weapons that do something else when attack is held
+func has_hold_attack() -> bool:
+	return false
+
+
+# How long attack has to be held
+func get_hold_time() -> float:
+	return 0.0
+#endregion
+
+
+#region // What this swing looks like, and where it hits
+func get_sheet_row() -> int:
+	return data.sheet_row
+
+
+func get_hitbox_size() -> Vector2:
+	return data.hitbox_size
+
+
+func get_hitbox_offset() -> Vector2:
+	return data.hitbox_offset
+
+
+# How far this swing reaches in front of the player
 func get_max_range() -> float:
-	return data.hitbox_offset.x + data.hitbox_size.x / 2.0
+	return get_hitbox_offset().x + get_hitbox_size().x / 2.0
+#endregion
+
+
+# The step forward at the start of this swing. 0 = no step
+func get_lunge_speed() -> float:
+	return 0.0
+
+
+func get_lunge_time() -> float:
+	return 0.0
 
 
 # Runs right before a hit, once for every target. 1 = normal damage

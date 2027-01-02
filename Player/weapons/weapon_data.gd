@@ -40,8 +40,11 @@ class_name WeaponData extends Resource
 @export_range(0.5, 3.0, 0.05) var sprite_scale : float = 1.0
 
 # How many rows the sheet has, and which one is this weapon. The first row is 0
-@export var sheet_rows : int = 6
+@export var sheet_rows : int = 8
 @export var sheet_row : int = 0
+
+# The picture where the weapon is held still, for the statues. The first picture is 0
+@export var still_picture : int = 0
 
 # Draws the swing behind the player, like a cape on their back
 @export var behind_player : bool = false

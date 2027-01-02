@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
 atlas = ExtResource("2_sheet")
-region = Rect2(59, 195, 39, 39)
+region = Rect2(1188, 198, 52, 52)
 
 [resource]
 script = ExtResource("1_data")
@@ -16,3 +16,4 @@ hitbox_size = Vector2(102.75, 78)
 hitbox_offset = Vector2(48.625, -40.25)
 texture = ExtResource("2_sheet")
 sheet_row = 1
+still_picture = 8
