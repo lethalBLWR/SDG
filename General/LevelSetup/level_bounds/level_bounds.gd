@@ -46,8 +46,6 @@ func _ready() -> void:
 	_camera.limit_right = int (global_position.x) + width
 	_camera.limit_bottom = int (global_position.y) + height
 
-	pass
-
 
 # A safety net for holes that have no OutOfBounds, so the player can't fall forever
 func _physics_process(_delta : float) -> void:
@@ -64,16 +62,12 @@ func _draw() -> void:
 		draw_rect(r,Color(0.494, 0.334, 0.0, 0.6), false, 3)
 		draw_rect(r,Color(0.923, 0.961, 0.0, 1.0), false, 1)
 
-	pass
-
 
 func _on_width_changed(new_width: int) -> void:
 	width = new_width
 	queue_redraw()
-	pass
 
 
 func _on_height_changed(new_height: int) -> void:
 	height = new_height
 	queue_redraw()
-	pass

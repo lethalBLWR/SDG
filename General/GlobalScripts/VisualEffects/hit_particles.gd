@@ -14,5 +14,3 @@ func start(dir : Vector2, settings : HitParticleSettings) -> void:
 	emitting = true
 	await finished
 	queue_free()
-
-	pass

@@ -31,10 +31,9 @@ var floor_y : float = 0.0
 
 func _ready() -> void:
 	fog.material.set_shader_parameter("strength", 0.0)
-	pass
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# The player is moved between levels, so look for them until they show up
 	if(!is_instance_valid(player)):
 		player = get_tree().get_first_node_in_group("Player") as Player
@@ -42,7 +41,8 @@ func _process(delta: float) -> void:
 			return
 
 		floor_y = player.global_position.y
-		global_position.y = floor_y
+		global_position = Vector2(player.global_position.x, floor_y)
+		reset_physics_interpolation()
 
 	var target_strength : float = air_strength
 	if(player.is_on_floor()):
@@ -57,4 +57,3 @@ func _process(delta: float) -> void:
 
 	strength = lerpf(strength, target_strength, 1.0 - exp(-fade_speed * delta))
 	fog.material.set_shader_parameter("strength", strength)
-	pass

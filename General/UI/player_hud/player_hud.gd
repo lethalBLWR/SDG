@@ -97,9 +97,7 @@ func _ready() -> void:
 	SceneManager.new_scene_ready.connect(_update_tile_overlays.unbind(2))
 	SceneManager.load_scene_finished.connect(_update_tile_overlays)
 
-	update_red_coins()
 	_show_debug_buttons(true)
-	pass
 
 
 func _process(_delta : float) -> void:
@@ -148,7 +146,12 @@ func hide_finish_banner() -> void:
 	finish_banner.visible = false
 
 
+# Counting the coins has to look through every level the first time. Waiting until the HUD is
+# used keeps the title screen fast, and then it happens while the screen is black
 func update_red_coins() -> void:
+	if(!visible):
+		return
+
 	coin_label.text = "%d/%d" % [RedCoin.get_collected(), RedCoin.get_total()]
 
 
@@ -175,7 +178,7 @@ func toggle_test_tools() -> void:
 
 	var player : Player = get_tree().get_first_node_in_group("Player")
 	if(player):
-		player.update_test_tools()
+		player.test_tools.update()
 
 
 # The tile layers are set to "Force Show" their collision, which also tints them blue in the
@@ -199,6 +202,7 @@ func _update_tile_overlays() -> void:
 # No health bar or test buttons on the title screen
 func _update_visibility(scene_uid : String) -> void:
 	visible = scene_uid != ResourceUID.path_to_uid(SaveManager.TITLE_SCREEN_PATH)
+	update_red_coins()
 
 
 func update_health_bar(hp : float, max_hp : float) -> void:
@@ -305,7 +309,6 @@ func show_game_over() -> void:
 
 	# parallel() makes this one run together with the load button's fade
 	game_over_tween.parallel().tween_property(quit_button, "modulate:a", 1.0, BUTTON_FADE_TIME)
-	pass
 
 
 func _show_game_over_buttons() -> void:
@@ -317,8 +320,6 @@ func _show_game_over_buttons() -> void:
 	else:
 		load_button.grab_focus()
 
-	pass
-
 
 # Runs on every scene change (connected in _ready), while the fade covers the screen
 func clear_game_over(_scene_uid : String) -> void:
@@ -326,12 +327,10 @@ func clear_game_over(_scene_uid : String) -> void:
 		game_over_tween.kill()
 	game_over.visible = false
 	_show_debug_buttons(true)
-	pass
 
 
 func _on_load_pressed() -> void:
 	SaveManager.load_game(SaveManager.current_slot)
-	pass
 
 
 func _on_quit_pressed() -> void:
@@ -341,9 +340,7 @@ func _on_quit_pressed() -> void:
 	# Same as the pause menu: free the player once the fade covers the screen
 	SceneManager.scene_entered.connect(_on_title_scene_entered, CONNECT_ONE_SHOT)
 	SceneManager.transition_scene("res://TitleScreen/TitleScreen.tscn", "", Vector2.ZERO, "up")
-	pass
 
 
 func _on_title_scene_entered(_scene_uid : String) -> void:
 	Messages.back_to_title_screen.emit()
-	pass

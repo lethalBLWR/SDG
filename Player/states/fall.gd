@@ -21,11 +21,6 @@ const LAND_AUDIO = preload("res://Assets/audio/player/land.wav")
 #endregion
 
 
-#what happens when the state is initialized?
-func init() -> void:
-	pass
-
-
 #what happens when we enter this state?
 func enter() -> void:
 	#Play animation
@@ -49,8 +44,6 @@ func enter() -> void:
 	else:
 		coyote_timer = coyote_time
 
-	pass
-
 
 #what happens when we exit this state?
 func exit() -> void:
@@ -58,19 +51,12 @@ func exit() -> void:
 	# Printing the fall speed of Silas, in order to determine how the range of where the animation
 	# should be playing
 
-	pass
-
 
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
-	if(_event.is_action_pressed("dash") && player._can_dash()):
-		return dash
-
-	if(_event.is_action_pressed("attack")):
-		return attack
-
-	if(_event.is_action_pressed("rewind")):
-		return rewind
+	var action_state : PlayerState = get_action_state(_event)
+	if(action_state):
+		return action_state
 
 	if(_event.is_action_pressed("jump")):
 		if(coyote_timer > 0):
@@ -130,4 +116,3 @@ func set_jump_frame() -> void:
 	var frame : float = remap(player.velocity.y, 0.0, player.max_fall_velocity, 1.0, 2.0)
 
 	player.animation_player.seek(frame, true)
-	pass

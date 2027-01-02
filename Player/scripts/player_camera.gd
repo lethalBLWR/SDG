@@ -31,7 +31,8 @@ func _ready() -> void:
 	VisualEffects.camera_shook.connect(_apply_shake)
 
 
-func _process(delta: float) -> void:
+# In the physics step, because that is when the player moves
+func _physics_process(delta: float) -> void:
 	# LevelBounds sets its limits just after the level starts, so make sure the zone wins
 	if(!zones.is_empty()):
 		_set_limits(zones.back().get_camera_rect())
@@ -42,12 +43,10 @@ func _process(delta: float) -> void:
 	)
 
 	shake_strength = lerp(shake_strength, 0.0, shake_decay_rate * delta)
-	pass
 
 
 func _apply_shake(strength : float) -> void:
 	shake_strength = min(strength, max_shake_effect)
-	pass
 
 
 func enter_zone(zone : CameraZone) -> void:
@@ -86,6 +85,7 @@ func forget_zone(zone : CameraZone) -> void:
 	slide_offset = Vector2.ZERO
 	zoom = normal_zoom
 	position = normal_position
+	reset_physics_interpolation()
 
 
 # The new limits are used right away. The jump that would cause is saved in slide_offset,
@@ -95,7 +95,7 @@ func _move_to(limits : Rect2i, new_zoom : Vector2, new_position : Vector2, time 
 	_set_limits(limits)
 	slide_offset = old_view - _get_view_center()
 
-	# Now and not in the next _process(), so there is no flicker
+	# Now and not in the next _physics_process(), so there is no flicker
 	offset = slide_offset
 
 	if(zone_tween):
@@ -109,6 +109,7 @@ func _move_to(limits : Rect2i, new_zoom : Vector2, new_position : Vector2, time 
 		return
 
 	zone_tween = create_tween().set_parallel()
+	zone_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	zone_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	zone_tween.tween_property(self, "slide_offset", Vector2.ZERO, time)
 	zone_tween.tween_property(self, "zoom", new_zoom, time)

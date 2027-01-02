@@ -23,6 +23,9 @@ class_name Player extends CharacterBody2D
 #region / constant variables
 # The names of the ability variables below. Pickups save themselves under the same names
 const ABILITIES : Array[String] = ["dash", "rewind", "weapon_swap", "wall_jump", "double_jump"]
+
+# The player's position is at their feet. Add this to get the middle of their body
+const CENTER : Vector2 = Vector2(0, -59)
 #endregion
 
 
@@ -105,9 +108,6 @@ var dash_count : int = 0
 # Made in _ready(), and only by the real player. A level's extra player gets deleted before it
 # could add it, so the node would stay in memory forever
 var burn : Burn
-
-# Abilities that were taken away with the test tools, so they can be given back
-var removed_abilities : Array[String] = []
 #endregion
 
 
@@ -150,16 +150,15 @@ var previous_state : PlayerState :
 @onready var runes: PlayerRunes = %PlayerRunes
 @onready var kairomancy: Kairomancy = %Kairomancy
 @onready var debuffs: PlayerDebuffs = %PlayerDebuffs
+@onready var test_tools: PlayerTestTools = %PlayerTestTools
 @onready var damage_area: DamageArea = %DamageArea
 @onready var da_stand: CollisionShape2D = %DAStand
 
 @onready var drop_timer : Timer = $Timer
-@onready var debug_timer: Timer = %DebugTimer
 
 # Remembers safe ground and respawns the player there (see OutOfBounds)
 @onready var respawn_tracker: RespawnTracker = %RespawnTracker
 #endregion
-# Added random comment
 
 
 func drop_through() -> void:
@@ -207,12 +206,8 @@ func _ready() -> void:
 	# This connects the timer for the one way plat collision and the
 	# function that allows for the one way platform to collide with players
 	drop_timer.timeout.connect(_on_timer_timeout)
-	debug_timer.timeout.connect(_on_debug_timer_timeout)
 
 	hp = max_hp
-
-	# The state name above the player is only for testing
-	$Label.visible = PlayerHud.has_test_tools()
 
 	# Creates the player's states
 	initialize_states()
@@ -229,8 +224,6 @@ func _ready() -> void:
 	damage_area.damage_taken.connect(_on_damage_taken)
 	burn = Burn.new()
 	add_child(burn)
-	hp = max_hp
-	pass
 
 
 # Letting go of jump while the game is paused sends no input to the player, so cut the
@@ -279,26 +272,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif(event.is_action_pressed("right")):
 		last_pressed_x = 1.0
 
-	# Debug code:
-	# - and = change the hp by 3, or by 10 while holding Shift. 0 gives the crimson debuff.
-	# 9 gives the next rune and the next weapon that the player doesn't have yet
-	if(PlayerHud.has_test_tools() && event is InputEventKey && event.pressed):
-		var amount : float = 3.0
-		if(event.shift_pressed):
-			amount = 10.0
-
-		if(event.keycode == KEY_MINUS):
-			hp -= amount
-		elif(event.keycode == KEY_EQUAL):
-			hp += amount
-		elif(event.keycode == KEY_0 && !event.is_echo()):
-			debuffs.add(PlayerDebuffs.Type.CRIMSON)
-		elif(event.keycode == KEY_9 && !event.is_echo()):
-			give_next_gear()
-
 	change_state( current_state.handle_input( event ))
-
-	pass
 
 
 # True if this event pressed or let go of an action, instead of only moving a stick or
@@ -315,7 +289,6 @@ func is_new_press(event : InputEvent) -> bool:
 func _process(_delta: float) -> void:
 	update_direction()
 	change_state( current_state.process( _delta ))
-	pass
 
 
 func _physics_process(_delta: float) -> void:
@@ -336,7 +309,6 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	change_state(current_state.physics_process(_delta))
 	check_death()
-	pass
 
 
 # Checked every physics frame, so anything that lowers hp to 0 can kill the player
@@ -378,8 +350,6 @@ func initialize_states() -> void:
 			states.append( c )
 			c.player = self
 
-		pass
-
 	# If there are no states, then exit out of the function
 	if(states.size() == 0):
 		return
@@ -397,7 +367,6 @@ func initialize_states() -> void:
 
 	# Track the current state's name in a label
 	$Label.text = current_state.name
-	pass
 
 
 # Pass to a new state, if the new state is null, leave the current state and
@@ -436,7 +405,6 @@ func change_state( new_state : PlayerState) -> void:
 	# This name is then going to be displayed, above the
 	# player
 	$Label.text = current_state.name
-	pass
 
 
 func update_direction() -> void:
@@ -451,8 +419,6 @@ func update_direction() -> void:
 	if(prev_direction.x != direction.x):
 		face(direction.x)
 
-	pass
-
 
 # Turns the body, sword and attack area together. 0 keeps the current facing
 func face(direction_x : float) -> void:
@@ -463,13 +429,22 @@ func face(direction_x : float) -> void:
 		# Allows for the sprite to be flipped
 		sprite.flip_h = true
 		attack_sprite.flip_h = true
-		attack_sprite.position.x = -24
+		move_attack_sprite(-24)
 
 	#Right Direction
 	elif(direction_x > 0):
 		sprite.flip_h = false
 		attack_sprite.flip_h = false
-		attack_sprite.position.x = 24
+		move_attack_sprite(24)
+
+
+# Jumps to the other side, instead of being drawn sliding through the player
+func move_attack_sprite(new_x : float) -> void:
+	if(attack_sprite.position.x == new_x):
+		return
+
+	attack_sprite.position.x = new_x
+	attack_sprite.reset_physics_interpolation()
 
 
 # Called at the start of every swing, so the attack goes the way the player is pressing
@@ -480,10 +455,6 @@ func face_attack_direction() -> void:
 	# Left and right held together cancel out to 0, so use whichever was pressed last
 	if(Input.is_action_pressed("left") && Input.is_action_pressed("right")):
 		face(last_pressed_x)
-
-
-func _on_debug_timer_timeout() -> void:
-	print("Current state: ", current_state.name)
 
 
 func _on_player_healed(heal_amount : float) -> void:
@@ -504,21 +475,6 @@ func _on_damage_taken(incoming_attack : AttackArea) -> void:
 		debuffs.add(PlayerDebuffs.Type.CRIMSON)
 
 
-# Only for testing, until there are runes and weapons to find in the levels
-func give_next_gear() -> void:
-	for rune in runes.all_runes:
-		if(!runes.is_owned(rune)):
-			runes.unlock(rune)
-			break
-
-	for weapon in weapons.all_weapons:
-		if(!weapons.is_owned(weapon)):
-			weapons.unlock(weapon)
-			break
-
-	Audio.ui_success()
-
-
 # Gives the jumps and dash back when the player lands without leaving their state, like in
 # the middle of a swing
 func reset_air_moves() -> void:
@@ -527,46 +483,27 @@ func reset_air_moves() -> void:
 		dash_count = 0
 
 
-# Called when the test tools are turned on or off, and after a save is loaded
-func update_test_tools() -> void:
-	$Label.visible = PlayerHud.has_test_tools()
-
-	if(!PlayerHud.hide_test_abilities):
-		for ability in removed_abilities:
-			set(ability, true)
-
-		removed_abilities.clear()
-		return
-
-	for ability in ABILITIES:
-		# Picked up for real, so the player keeps it
-		if(SaveManager.persistent_data.get(ability, "") == "acquired"):
-			continue
-
-		# Turned on at an AbilityStation, so the player keeps that one too
-		if(SaveManager.persistent_data.get("chosen_" + ability, false)):
-			continue
-
-		if(get(ability)):
-			set(ability, false)
-			removed_abilities.append(ability)
-
-	# Without the swap the player would be stuck with the second weapon
-	if(!weapon_swap):
-		weapons.equip(PlayerWeapons.Slot.SAND)
-
-
 # Turns an ability on or off (see ability_station.gd). Remembered in the save file
 func choose_ability(ability : String, is_on : bool) -> void:
 	set(ability, is_on)
 	SaveManager.persistent_data["chosen_" + ability] = is_on
 
 	# The test tools would give it back otherwise
-	removed_abilities.erase(ability)
+	test_tools.removed_abilities.erase(ability)
+	equip_usable_weapon()
 
-	# Without the swap the player would be stuck with the second weapon
+
+# Without the swap the player would be stuck with the second weapon
+func equip_usable_weapon() -> void:
 	if(!weapon_swap):
 		weapons.equip(PlayerWeapons.Slot.SAND)
+
+
+# Moves the player somewhere else at once. Without the reset, the game would draw them sliding
+# there (see Physics Interpolation in the Project Settings)
+func teleport(new_position : Vector2) -> void:
+	global_position = new_position
+	reset_physics_interpolation()
 
 
 func _can_dash() -> bool:

@@ -17,7 +17,6 @@ func _ready() -> void:
 		enemy.change_dir(1.0)
 
 
-
 func decide() -> EnemyState:
 	# Decisions & conditions/checks go here
 	return null

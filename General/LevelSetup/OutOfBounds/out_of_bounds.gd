@@ -11,6 +11,12 @@ enum DamageType {
 }
 
 
+#region / constant variables
+# Enemies stand on the floor of a pit, so their feet end up this far below the box
+const ENEMY_MARGIN : float = 80.0
+#endregion
+
+
 #region / export variables
 @export var damage_type : DamageType = DamageType.NONE
 @export_range(0.0, 100.0, 0.5, "or_greater", "suffix:hp") var light_damage : float = 3.0
@@ -46,6 +52,13 @@ func get_damage() -> float:
 			return heavy_damage
 
 	return 0.0
+
+
+# True if an enemy was knocked into this, where the player can't reach it. Used by the rooms
+# that only open once every enemy is defeated (enemy_group.gd and enemy_rush.gd)
+func has_caught(enemy : Enemy) -> bool:
+	var box : Rect2 = Rect2(global_position - size / 2.0, size)
+	return box.grow_side(SIDE_BOTTOM, ENEMY_MARGIN).has_point(enemy.global_position)
 
 
 func _on_body_entered(body : Node2D) -> void:

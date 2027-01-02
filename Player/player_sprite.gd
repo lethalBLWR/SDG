@@ -77,6 +77,7 @@ func ghost() -> void:
 	effect.get_parent().move_child(effect, p.get_index())
 	effect.z_index = p.z_index
 	effect.global_position = p.global_position
+	effect.reset_physics_interpolation()
 	effect.modulate = GOLD
 
 	var sprite_copy : Sprite2D = duplicate()

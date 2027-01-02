@@ -30,8 +30,11 @@ var save_sound_timer : Timer = Timer.new()
 
 
 func _ready() -> void:
-	area_2d.body_entered.connect(_on_player_entered)
-	area_2d.body_exited.connect(_on_player_exited)
+	var listener : InteractListener = InteractListener.new()
+	listener.interacted.connect(_on_player_interacted)
+	add_child(listener)
+	listener.watch(area_2d)
+
 	save_audio.volume_linear = 0.5
 
 	save_sound_timer.one_shot = true
@@ -41,28 +44,6 @@ func _ready() -> void:
 	# The menu pauses the game, and the sound has to keep playing while it opens
 	save_audio.process_mode = Node.PROCESS_MODE_ALWAYS
 	save_sound_timer.process_mode = Node.PROCESS_MODE_ALWAYS
-
-
-func _on_player_entered(node: Node2D) -> void:
-	if(node is not Player):
-		return
-
-	if(!Messages.player_interacted.is_connected(_on_player_interacted)):
-		Messages.player_interacted.connect(_on_player_interacted)
-
-	Messages.input_hint_changed.emit("interact")
-	pass
-
-
-func _on_player_exited(node : Node2D) -> void:
-	if(node is not Player):
-		return
-
-	if(Messages.player_interacted.is_connected(_on_player_interacted)):
-		Messages.player_interacted.disconnect(_on_player_interacted)
-
-	Messages.input_hint_changed.emit("")
-	pass
 
 
 func _on_player_interacted(player : Player) -> void:

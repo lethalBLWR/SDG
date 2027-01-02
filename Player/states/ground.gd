@@ -7,11 +7,6 @@ class_name PlayerStateGround extends PlayerState
 #endregion
 
 
-#what happens when the state is initialized?
-func init() -> void:
-	pass
-
-
 #what happens when we enter this state?
 func enter() -> void:
 	# Hard landings skip Idle, so give the jumps and dash back here too
@@ -22,21 +17,11 @@ func enter() -> void:
 	player.animation_player.play("Landing", -1, animation_speed)
 
 
-#what happens when we exit this state?
-func exit() -> void:
-	pass
-
-
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
-	if(_event.is_action_pressed("dash") && player._can_dash()):
-		return dash
-
-	if(_event.is_action_pressed("attack")):
-		return attack
-
-	if(_event.is_action_pressed("rewind")):
-		return rewind
+	var action_state : PlayerState = get_action_state(_event)
+	if(action_state):
+		return action_state
 
 	# Allow jumping out of the landing early
 	if(_event.is_action_pressed("jump")):

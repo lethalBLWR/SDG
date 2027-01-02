@@ -64,6 +64,7 @@
 [ext_resource type="Script" path="res://Player/weapons/patrons_daggers.gd" id="31_daggers"]
 [ext_resource type="Script" path="res://Player/weapons/nomads_halberd.gd" id="32_halberd"]
 [ext_resource type="AudioStream" uid="uid://bq3qo62ofw5k2" path="res://Assets/audio/world/ability_crack.wav" id="35_tip"]
+[ext_resource type="Script" path="res://Player/scripts/player_test_tools.gd" id="99_tools"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6k8r"]
 radius = 21.0
@@ -362,12 +363,13 @@ process_mode = 3
 visible = false
 position = Vector2(-2, 0)
 zoom = Vector2(1.705, 1.705)
+process_callback = 0
 position_smoothing_speed = 0.0
 script = ExtResource("13_e7oew")
 
-[node name="DebugTimer" type="Timer" parent="." unique_id=266277771]
+[node name="PlayerTestTools" type="Node" parent="."]
 unique_name_in_owner = true
-wait_time = 60.0
+script = ExtResource("99_tools")
 
 [node name="InputHints" type="Node2D" parent="." unique_id=696790733]
 visible = false

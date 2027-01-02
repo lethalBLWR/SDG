@@ -44,6 +44,7 @@ const WATCH_DISTANCE : float = 1000.0
 #region / standard variables
 var is_open : bool = false
 var locked_tween : Tween
+var listener : InteractListener
 #endregion
 
 
@@ -77,8 +78,11 @@ func _ready() -> void:
 		is_open = true
 		_show_open()
 
-	area_2d.body_entered.connect(_on_player_entered)
-	area_2d.body_exited.connect(_on_player_exited)
+	listener = InteractListener.new()
+	listener.interacted.connect(_on_player_interacted)
+	add_child(listener)
+	listener.watch(area_2d)
+
 	SceneManager.load_scene_finished.connect(_light_new_ones)
 	Messages.challenge_finished.connect(_on_challenge_finished)
 
@@ -159,7 +163,7 @@ func _open() -> void:
 		tween.tween_property(part, "modulate:a", 0.0, OPEN_TIME * 0.35)
 
 	# The player may already be standing in front of it
-	tween.chain().tween_callback(_update_hint)
+	tween.chain().tween_callback(listener.show_hint)
 
 
 func _show_open() -> void:
@@ -201,30 +205,6 @@ func _get_lit_count() -> int:
 
 
 #region // Going in
-func _on_player_entered(node : Node2D) -> void:
-	if(node is not Player):
-		return
-
-	if(!Messages.player_interacted.is_connected(_on_player_interacted)):
-		Messages.player_interacted.connect(_on_player_interacted)
-
-	_update_hint()
-
-
-func _on_player_exited(node : Node2D) -> void:
-	if(node is not Player):
-		return
-
-	if(Messages.player_interacted.is_connected(_on_player_interacted)):
-		Messages.player_interacted.disconnect(_on_player_interacted)
-		Messages.input_hint_changed.emit("")
-
-
-func _update_hint() -> void:
-	if(Messages.player_interacted.is_connected(_on_player_interacted)):
-		Messages.input_hint_changed.emit("interact")
-
-
 func _on_player_interacted(_player : Player) -> void:
 	if(SceneManager.is_transitioning):
 		return
@@ -236,7 +216,7 @@ func _on_player_interacted(_player : Player) -> void:
 	if(finishes_tutorial):
 		SaveManager.finish_tutorial()
 
-	Messages.input_hint_changed.emit("")
+	listener.stop()
 	SceneManager.transition_scene(target_level, target_area_name, Vector2.ZERO, "up")
 
 

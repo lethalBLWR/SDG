@@ -37,6 +37,7 @@ func spawn(scene : PackedScene, pos : Vector2) -> void:
 	var drop : Node2D = scene.instantiate()
 	owner.add_sibling(drop)
 	drop.global_position = pos
+	drop.reset_physics_interpolation()
 
 	if(drop is Droppable):
 		drop.launch()

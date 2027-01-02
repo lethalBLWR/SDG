@@ -14,10 +14,6 @@ signal cleared
 
 #region / constant variables
 const FADE_TIME : float = 0.6
-
-# A knocked back enemy can land in a fire pit, where the player can't reach it. Its feet end
-# up this far below the OutOfBounds box
-const PIT_MARGIN : float = 80.0
 #endregion
 
 
@@ -43,7 +39,7 @@ func _ready() -> void:
 	if(Engine.is_editor_hint()):
 		return
 
-	if(SaveManager.persistent_data.get(unique_name(), "") == "cleared"):
+	if(SaveManager.persistent_data.get(SaveManager.get_save_id(self), "") == "cleared"):
 		skip()
 		return
 
@@ -52,7 +48,11 @@ func _ready() -> void:
 			enemies_left += 1
 			c.was_killed.connect(_on_enemy_killed)
 		elif(c is Cannon && c.health > 0):
-			# 0 health = can't be destroyed, so waiting for it would lock the room forever
+			# 0 health = can't be destroyed, so waiting for it would lock the room forever.
+			# The same goes for one that was destroyed on an earlier visit
+			if(c.was_destroyed_before()):
+				continue
+
 			enemies_left += 1
 			c.destroyed.connect(_on_enemy_killed)
 
@@ -81,25 +81,15 @@ func skip() -> void:
 func _physics_process(_delta : float) -> void:
 	for c in get_children():
 		if(c is Enemy && c.blackboard.health > 0 && is_in_pit(c)):
-			burn_up(c)
+			c.burn_up()
 
 
 func is_in_pit(enemy : Enemy) -> bool:
 	for pit in pits:
-		var box : Rect2 = Rect2(pit.global_position - pit.size / 2.0, pit.size)
-		box = box.grow_side(SIDE_BOTTOM, PIT_MARGIN)
-		if(box.has_point(enemy.global_position)):
+		if(pit.has_caught(enemy)):
 			return true
 
 	return false
-
-
-# Counts as defeated, and still drops its coins
-func burn_up(enemy : Enemy) -> void:
-	enemy.blackboard.health = 0
-	VisualEffects.hit_dust(enemy.global_position)
-	enemy.was_killed.emit()
-	enemy.queue_free()
 
 
 func _on_enemy_killed() -> void:
@@ -114,7 +104,7 @@ func clear() -> void:
 	set_physics_process(false)
 
 	# Kept in the save file the next time the player uses a save point
-	SaveManager.persistent_data[unique_name()] = "cleared"
+	SaveManager.persistent_data[SaveManager.get_save_id(self)] = "cleared"
 
 	for c in get_children():
 		if(c is Door):
@@ -136,9 +126,3 @@ func update_status() -> void:
 	var tween : Tween = create_tween()
 	tween.tween_interval(FADE_TIME * 2.0)
 	tween.tween_property(status_label, "modulate:a", 0.0, FADE_TIME)
-
-
-# Builds an ID like "uid://abc123/EnemyGroup", so the save file can tell rooms apart.
-# Renaming or re-parenting a group gives it a new ID
-func unique_name() -> String:
-	return ResourceUID.path_to_uid(owner.scene_file_path) + "/" + str(owner.get_path_to(self))

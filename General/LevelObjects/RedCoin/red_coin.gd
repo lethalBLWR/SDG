@@ -40,14 +40,14 @@ var bob_time : float = 0.0
 
 
 func _ready() -> void:
-	if(SaveManager.persistent_data.get(unique_name(), "") == "collected"):
+	if(SaveManager.persistent_data.get(SaveManager.get_save_id(self), "") == "collected"):
 		queue_free()
 		return
 
 	body_entered.connect(_on_body_entered)
 
 
-func _process(delta : float) -> void:
+func _physics_process(delta : float) -> void:
 	bob_time += delta
 	sprite.position.y = sin(bob_time * BOB_SPEED) * BOB_HEIGHT
 
@@ -60,7 +60,7 @@ func _on_body_entered(body : Node2D) -> void:
 	set_deferred("monitoring", false)
 
 	# Written to the save file the next time the player uses a save point
-	SaveManager.persistent_data[unique_name()] = "collected"
+	SaveManager.persistent_data[SaveManager.get_save_id(self)] = "collected"
 	Messages.red_coins_changed.emit()
 
 	Audio.play_spatial_sound(COLLECT_AUDIO, global_position)
@@ -72,12 +72,6 @@ func _on_body_entered(body : Node2D) -> void:
 	tween.tween_property(self, "position:y", position.y - 60.0, COLLECT_TIME)
 	tween.tween_property(self, "modulate:a", 0.0, COLLECT_TIME)
 	tween.chain().tween_callback(queue_free)
-
-
-# Builds an ID like "uid://abc123/RedCoins/RedCoin1" from the level and where this coin
-# sits in it. Renaming or re-parenting a coin gives it a new ID
-func unique_name() -> String:
-	return ResourceUID.path_to_uid(owner.scene_file_path) + "/" + str(owner.get_path_to(self))
 
 
 #region // Counting

@@ -32,6 +32,7 @@ func fire() -> void:
 	add_sibling(projectile)
 
 	projectile.global_position = global_position
+	projectile.reset_physics_interpolation()
 	projectile.shooter = self
 	projectile.reflect = reflect
 	projectile.launch(direction)

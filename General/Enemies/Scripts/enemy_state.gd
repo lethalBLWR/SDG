@@ -7,18 +7,18 @@ var state_machine : EnemyStateMachine
 var enemy : Enemy
 var blackboard : Blackboard
 
-func enter() -> void: 
+func enter() -> void:
 	pass
-	
-	
-func re_enter() -> void: 
+
+
+func re_enter() -> void:
 	pass
-	
-	
-func exit() -> void: 
+
+
+func exit() -> void:
 	pass
-	
-	
+
+
 func physics_update( _delta : float ) -> void:
 	pass
 

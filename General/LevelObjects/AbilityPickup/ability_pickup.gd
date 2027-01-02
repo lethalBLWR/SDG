@@ -11,32 +11,29 @@ enum Type{
 	set(value):
 		type = value
 		_set_animation()
-		
+
 @onready var abilty_sprite: Sprite2D = %AbiltySprite
 @onready var orb_sprite: Sprite2D = %OrbSprite
 @onready var ability_anim: AnimationPlayer = %AbilityAnim
 @onready var orb_anim: AnimationPlayer = %OrbAnim
 @onready var breakable: Breakable = %Breakable
 
-	
-		
-		
-		
+
 func _ready() -> void:
 	_set_animation()
-	
+
 	if(Engine.is_editor_hint()):
-		
+
 		return
 	if(SaveManager.persistent_data.get_or_add
 	(get_ability_name(),"") == "acquired"):
 		queue_free()
 		return
-		
-	
+
+
 	breakable.destroyed.connect(_on_destroyed)
 	breakable.damage_taken.connect(_on_damage_taken)
-	pass
+
 
 func _on_destroyed() -> void:
 	SaveManager.persistent_data[get_ability_name()] = "acquired"
@@ -46,9 +43,9 @@ func _on_destroyed() -> void:
 	queue_free()
 
 
-func _reward_ability() -> void: 
+func _reward_ability() -> void:
 	var player : Player = get_tree().get_first_node_in_group("Player")
-	match type: 
+	match type:
 		Type.DASH:
 			player.dash = true
 		Type.DOUBLE_JUMP:
@@ -59,24 +56,20 @@ func _reward_ability() -> void:
 			player.rewind = true
 		Type.WEAPON_SWAP:
 			player.weapon_swap = true
-	
-	
-	
+
+
 func _on_damage_taken() -> void:
 	orb_sprite.frame += 1
-	
-	
-	
-	
-func _set_animation() -> void: 
-	if(!ability_anim): 
+
+
+func _set_animation() -> void:
+	if(!ability_anim):
 		ability_anim = %AbilityAnim
 	ability_anim.play(get_ability_name())
-	pass
-	
-	
+
+
 func get_ability_name() -> String:
-	match type: 
+	match type:
 		Type.DOUBLE_JUMP:
 			return "double_jump"
 		Type.DASH:
@@ -87,5 +80,5 @@ func get_ability_name() -> String:
 			return "rewind"
 		Type.WEAPON_SWAP:
 			return "weapon_swap"
-	
+
 	return ""

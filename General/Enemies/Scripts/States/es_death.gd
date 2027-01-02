@@ -8,27 +8,24 @@ class_name ESDeath extends EnemyState
 @export var knockback_strength : float = 100.0
 @export var death_audio : AudioStream
 var vel_x : float = 0.0
-var duration : float = 0.0 
+var duration : float = 0.0
 var timer : float = 0.0
-
 
 
 func enter() -> void:
 	play_state_animation("death")
 	if(death_audio):
 		Audio.play_spatial_sound( death_audio, enemy.global_position )
-	
+
 	duration = enemy.animation.current_animation_length
 	timer = 0
-	
+
 	_calc_velocity( blackboard.damage_source )
 	blackboard.damage_source = null
 	blackboard.can_decide = false
-	
+
 	await enemy.animation.animation_finished
 	enemy.queue_free()
-	pass
-	pass
 
 
 func re_enter() -> void:
@@ -46,8 +43,7 @@ func physics_update( _delta : float ) -> void:
 	enemy.velocity.x = vel_x * (1 - (timer / duration))
 	if(timer >= duration):
 		blackboard.can_decide = true
-	pass
 
-	
+
 func _calc_velocity(a : AttackArea) -> void:
 	vel_x = get_knockback_dir(a) * knockback_strength

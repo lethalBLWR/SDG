@@ -71,11 +71,8 @@ func update_node() -> void:
 					if(c is LevelBounds):
 						new_size = Vector2(c.width, c.height)
 						indicator_offset = get_level_position(c)
-						pass
 					elif(c is LevelTransition):
 						transitions.append(c)
-
-						pass
 
 				instance.queue_free()
 
@@ -83,7 +80,6 @@ func update_node() -> void:
 	size = (new_size / SCALE_FACTOR).round()
 	create_entrance_data(transitions)
 	create_transition_blocks()
-	pass
 
 
 func update_node_label(scene : Node) -> void:
@@ -93,8 +89,6 @@ func update_node_label(scene : Node) -> void:
 	# These run every time, not only when the label was missing
 	var level_name : String = scene.scene_file_path.get_file().get_basename()
 	level_name_label.text = level_name
-
-	pass
 
 
 func create_entrance_data(transitions : Array[LevelTransition]) -> void:
@@ -118,8 +112,6 @@ func create_entrance_data(transitions : Array[LevelTransition]) -> void:
 		elif(t.location == LevelTransition.SIDE.BOTTOM):
 			var offset : float = clampf(pos.x, 2.0, self.size.x - 5)
 			entrances_bottom.append(offset)
-
-	pass
 
 
 # Where a node is in its level, counting every parent it is grouped under.

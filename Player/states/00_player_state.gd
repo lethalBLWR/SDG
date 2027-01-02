@@ -50,6 +50,21 @@ func handle_input(_event : InputEvent) -> PlayerState:
 	return next_state
 
 
+# Dash, attack and rewind work the same way in every state where the player is free to act.
+# Returns the state that was asked for, or null if it was another button
+func get_action_state(event : InputEvent) -> PlayerState:
+	if(event.is_action_pressed("dash") && player._can_dash()):
+		return dash
+
+	if(event.is_action_pressed("attack")):
+		return attack
+
+	if(event.is_action_pressed("rewind")):
+		return rewind
+
+	return null
+
+
 #what happens each process tick of this state?
 func process(_delta: float) -> PlayerState:
 	return next_state

@@ -50,8 +50,6 @@ func _ready() -> void:
 	if(player):
 		player_position = player.global_position
 
-	pass
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if(event.is_action_pressed("pause")):
@@ -66,7 +64,6 @@ func show_pause_screen() -> void:
 
 	# Controllers need a selected button to start from
 	system_menu_button.grab_focus()
-	pass
 
 
 # The timer and the red coins at the top. Neither can change while the game is paused
@@ -98,7 +95,6 @@ func show_system_menu() -> void:
 	pause_screen.visible = false
 	system.visible = true
 	back_to_map_button.grab_focus()
-	pass
 
 
 func setup_system_menu() -> void:
@@ -141,7 +137,6 @@ func _on_back_to_title_pressed() -> void:
 func _on_title_scene_entered(_uid : String) -> void:
 	# This frees the player, and this menu along with it (it's the player's child)
 	Messages.back_to_title_screen.emit()
-	pass
 
 
 func _on_music_slider_changed(v : float) -> void:

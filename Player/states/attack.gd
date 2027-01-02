@@ -47,7 +47,6 @@ var lunge_speed : float = 0
 #what happens when the state is initialized?
 func init() -> void:
 	attack_sprite_2d.visible = false
-	pass
 
 
 # Godot's own _process, not the state's process(), because this has to run
@@ -80,7 +79,6 @@ func exit() -> void:
 
 	next_state = null
 	attack_sprite_2d.visible = false
-	pass
 
 
 #what happens when an input is pressed?
@@ -204,7 +202,6 @@ func do_attack(is_held : bool = false) -> void:
 	#Activate attack area + activate audio
 	player.attack_area.activate()
 	Audio.play_spatial_sound(AUDIO_ATTACK, player.global_position, false, true, 0.75)
-	pass
 
 
 # Only on the ground, so a thrust in the air doesn't change the jump
@@ -237,8 +234,6 @@ func _end_attack() -> void:
 		else:
 			next_state = idle
 
-	pass
-
 
 # Pressed mid-swing and still held, with a weapon that has a hold attack
 func is_hold_waiting() -> bool:
@@ -252,4 +247,3 @@ func _on_animation_finished(_anim_name : String) -> void:
 		return
 
 	_end_attack()
-	pass

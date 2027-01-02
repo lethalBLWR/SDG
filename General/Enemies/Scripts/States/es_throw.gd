@@ -5,9 +5,6 @@ class_name ESThrow extends ESAttack
 
 
 #region / constant variables
-# The player's position is at their feet, so aim this much higher
-const PLAYER_CENTER : Vector2 = Vector2(0, -59)
-
 # Where it throws if the player isn't in front anymore, when the enemy faces right
 const FORWARD_TARGET : Vector2 = Vector2(300, 0)
 #endregion
@@ -53,6 +50,7 @@ func throw() -> void:
 	# After the line above, because start() aims from where the projectile is in the level
 	projectile.global_position = start
 	projectile.start(get_target(start))
+	projectile.reset_physics_interpolation()
 
 
 # How far in front of the enemy the player is. Negative = behind it
@@ -73,4 +71,4 @@ func get_target(start : Vector2) -> Vector2:
 	if(!blackboard.target || get_distance_ahead() < 0):
 		return start + FORWARD_TARGET * Vector2(blackboard.dir, 1)
 
-	return blackboard.target.global_position + PLAYER_CENTER
+	return blackboard.target.global_position + Player.CENTER

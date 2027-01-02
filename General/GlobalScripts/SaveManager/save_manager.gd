@@ -22,6 +22,9 @@ const SAVE_SLOTS : Array [String] = [
 #region / standard variables
 var save_data : Dictionary
 
+# The tests change this, so they never touch the real saves (see tests/run_tests.gd)
+var save_folder : String = "user://"
+
 var discovered_areas : Array = []
 var persistent_data : Dictionary = {}
 var current_slot : int = 0
@@ -48,7 +51,6 @@ func _ready() -> void:
 	load_configuration()
 	load_records()
 	SceneManager.scene_entered.connect(_on_scene_entered)
-	pass
 
 
 # Doesn't run while the game is paused, so menus and level changes don't count
@@ -166,8 +168,6 @@ func _create_new_game_save(slot  : int) -> void:
 
 	load_game(slot)
 
-	pass
-
 
 # Returns true only if the game really was saved, so the save point can tell the player
 func save_game() -> bool:
@@ -211,9 +211,14 @@ func save_game() -> bool:
 
 
 # Writes save_data to the current slot. Returns false if the file can't be opened or
-# written, like on a full disk, so the game keeps running instead of crashing
+# written, like on a full disk, so the game keeps running instead of crashing.
+# Opening a file for writing empties it right away, so this writes to a second file first. The
+# old save is only replaced once the new one is complete
 func write_save() -> bool:
-	var save_file : FileAccess = FileAccess.open(get_file_name(current_slot), FileAccess.WRITE)
+	var file_name : String = get_file_name(current_slot)
+	var temporary_name : String = file_name + ".tmp"
+
+	var save_file : FileAccess = FileAccess.open(temporary_name, FileAccess.WRITE)
 	if(save_file == null):
 		push_error("Couldn't save the game: %s" % error_string(FileAccess.get_open_error()))
 		return false
@@ -224,6 +229,9 @@ func write_save() -> bool:
 	save_file.flush()
 	var error : Error = save_file.get_error()
 	save_file.close()
+
+	if(error == OK):
+		error = DirAccess.rename_absolute(temporary_name, file_name)
 
 	if(error != OK):
 		push_error("Couldn't save the game: %s" % error_string(error))
@@ -271,8 +279,6 @@ func load_game(save : int) -> void:
 	if(!changed && SceneManager.new_scene_ready.is_connected(_on_load_scene_ready)):
 		SceneManager.new_scene_ready.disconnect(_on_load_scene_ready)
 
-	pass
-
 
 func _on_load_scene_ready(_target_name : String, _offset : Vector2) -> void:
 	set_up_player()
@@ -304,13 +310,10 @@ func set_up_player() -> void:
 	player.double_jump = save_data.get("double_jump",false)
 
 	# The save decides which abilities there are, so forget the ones from before
-	player.removed_abilities.clear()
-	player.update_test_tools()
+	player.test_tools.removed_abilities.clear()
+	player.test_tools.update()
 
-	player.global_position = Vector2(
-		save_data.get("x", 0),
-		save_data.get("y",0)
-	)
+	player.teleport(Vector2(save_data.get("x", 0), save_data.get("y", 0)))
 
 	player.revive()
 
@@ -338,11 +341,9 @@ func set_up_player() -> void:
 	else:
 		player.weapons.equip(PlayerWeapons.Slot.SAND)
 
-	pass
-
 
 func get_file_name(slot : int) -> String:
-	return "user://" + SAVE_SLOTS[slot ] + ".sav"
+	return save_folder + SAVE_SLOTS[slot] + ".sav"
 
 
 func save_file_exists(current_save : int) -> bool:
@@ -390,6 +391,17 @@ func get_time_text(time : float) -> String:
 	return text
 
 
+# Builds an ID like "uid://abc123/Doors/Door/Switch" from the level and where a node sits in
+# it, so the save file can tell two switches, coins or breakables apart.
+# Renaming or re-parenting the node gives it a new ID
+func get_save_id(node : Node) -> String:
+	# Made by code instead of placed in a level
+	if(node.owner == null):
+		return str(node.get_path())
+
+	return ResourceUID.path_to_uid(node.owner.scene_file_path) + "/" + str(node.owner.get_path_to(node))
+
+
 func is_area_discovered(scene_uid : String) -> bool:
 	return discovered_areas.has(scene_uid)
 
@@ -403,8 +415,6 @@ func _on_scene_entered(scene_uid : String) -> void:
 		return
 	else:
 		discovered_areas.append(scene_uid)
-
-	pass
 
 
 func save_records() -> void:
@@ -450,5 +460,3 @@ func load_configuration() -> void:
 	AudioServer.set_bus_volume_linear(2,config.get_value("audio", "music", 0.8))
 	AudioServer.set_bus_volume_linear(3,config.get_value("audio", "sfx", 1.0))
 	AudioServer.set_bus_volume_linear(4,config.get_value("audio", "ui", 1.0))
-
-	pass

@@ -37,7 +37,5 @@ func _physics_process(delta : float) -> void:
 
 	super(delta)
 
-
-func _process(delta : float) -> void:
 	sprite.rotation_degrees += spin_speed * delta
 	sprite.scale = Vector2.ONE * lerpf(end_scale, 1.0, time_left / lifetime)

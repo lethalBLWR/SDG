@@ -1,31 +1,31 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bmt2f8yw5xkt1"]
 
-[ext_resource type="Script" path="res://General/UI/Loadout Menu/Scripts/gear_button.gd" id="1_script"]
-[ext_resource type="Theme" path="res://General/UI/Loadout Menu/loadout_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://ww10htrfa0o" path="res://General/UI/Loadout Menu/Scripts/gear_button.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://c5i5qhtgsnd84" path="res://General/UI/Loadout Menu/loadout_theme.tres" id="2_theme"]
 
-[node name="GearButton" type="Button"]
+[node name="GearButton" type="Button" unique_id=1811417485]
 custom_minimum_size = Vector2(270, 250)
 theme = ExtResource("2_theme")
 toggle_mode = true
 script = ExtResource("1_script")
 
-[node name="Gear" type="BoxContainer" parent="."]
+[node name="Gear" type="BoxContainer" parent="." unique_id=2764895]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 offset_left = 16.0
 offset_top = 8.0
 offset_right = -16.0
 offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="IconRect" type="TextureRect" parent="Gear"]
+[node name="IconRect" type="TextureRect" parent="Gear" unique_id=1115244193]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
@@ -34,12 +34,12 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="NameLabel" type="Label" parent="Gear"]
+[node name="NameLabel" type="Label" parent="Gear" unique_id=1997646529]
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
 
-[node name="EmptyLabel" type="Label" parent="."]
+[node name="EmptyLabel" type="Label" parent="." unique_id=1953122592]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -52,4 +52,3 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.3)
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 vertical_alignment = 1
-

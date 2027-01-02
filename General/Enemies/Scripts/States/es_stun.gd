@@ -8,7 +8,7 @@ class_name ESStun extends EnemyState
 
 @export var knockback_strength : float = 100.0
 var vel_x : float = 0.0
-var duration : float = 0.0 
+var duration : float = 0.0
 var timer : float = 0.0
 
 func enter() -> void:
@@ -21,8 +21,7 @@ func enter() -> void:
 	_calc_velocity(blackboard.damage_source)
 	blackboard.damage_source = null
 	blackboard.can_decide = false
-	
-	pass
+
 
 func re_enter() -> void:
 	# Hit again while stunned, so start the stun and the knockback over
@@ -32,7 +31,6 @@ func re_enter() -> void:
 func exit() -> void:
 	blackboard.can_decide = true
 	# What do we need to clean up when exiting this state?
-	pass
 
 
 func physics_update( _delta : float ) -> void:
@@ -41,7 +39,7 @@ func physics_update( _delta : float ) -> void:
 	if(timer >= duration):
 		blackboard.can_decide = true
 	# What physics do we need to influence while in this state?
-	pass
-	
+
+
 func _calc_velocity(a : AttackArea) -> void:
 	vel_x = get_knockback_dir(a) * knockback_strength

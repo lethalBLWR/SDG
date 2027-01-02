@@ -57,8 +57,15 @@ func _ready() -> void:
 	words.modulate.a = 0.0
 	weapon_sprite.visible = !SaveManager.persistent_data.has("owned_" + weapon.get_id())
 
-	body_entered.connect(_on_body_entered)
-	body_exited.connect(_on_body_exited)
+	var listener : InteractListener = InteractListener.new()
+	listener.interacted.connect(_on_player_interacted)
+	listener.player_entered.connect(_on_player_entered)
+	listener.player_exited.connect(fade_words.bind(0.0))
+	add_child(listener)
+	listener.watch(self)
+
+	# The text says which slot the weapon goes in, and that changes with the weapon in hand
+	Messages.player_weapon_swapped.connect(_on_weapon_swapped)
 
 
 # Shows the weapon held still, also in the editor
@@ -77,45 +84,9 @@ func update_weapon_sprite() -> void:
 	weapon_sprite.region_rect = Rect2(picture_size * Vector2(weapon.still_picture, weapon.sheet_row), picture_size)
 
 
-func _on_body_entered(body : Node2D) -> void:
-	if(body is not Player):
-		return
-
-	update_slot_text(body)
+func _on_player_entered(player : Player) -> void:
+	update_slot_text(player)
 	fade_words(1.0)
-
-	# Deferred, so leaving another object in the same frame can't hide this hint again
-	Messages.input_hint_changed.emit.call_deferred("interact")
-
-	if(!Messages.player_interacted.is_connected(_on_player_interacted)):
-		Messages.player_interacted.connect(_on_player_interacted)
-
-	if(!Messages.player_weapon_swapped.is_connected(_on_weapon_swapped)):
-		Messages.player_weapon_swapped.connect(_on_weapon_swapped)
-
-
-func _on_body_exited(body : Node2D) -> void:
-	# Removing the level also counts as leaving
-	if(body is not Player || !is_inside_tree()):
-		return
-
-	stop_listening()
-	fade_words(0.0)
-
-
-# The player survives scene changes, so take the hint down with the level
-func _exit_tree() -> void:
-	if(!Engine.is_editor_hint()):
-		stop_listening()
-
-
-func stop_listening() -> void:
-	if(Messages.player_weapon_swapped.is_connected(_on_weapon_swapped)):
-		Messages.player_weapon_swapped.disconnect(_on_weapon_swapped)
-
-	if(Messages.player_interacted.is_connected(_on_player_interacted)):
-		Messages.player_interacted.disconnect(_on_player_interacted)
-		Messages.input_hint_changed.emit("")
 
 
 func _on_player_interacted(player : Player) -> void:
@@ -142,7 +113,10 @@ func _on_player_interacted(player : Player) -> void:
 
 
 func _on_weapon_swapped(_slot : PlayerWeapons.Slot) -> void:
-	update_slot_text(get_tree().get_first_node_in_group("Player"))
+	# This also runs while the player is still being set up, or far away from the statue
+	var player : Player = get_tree().get_first_node_in_group("Player")
+	if(player && player.is_node_ready()):
+		update_slot_text(player)
 
 
 func play_take_animation() -> void:

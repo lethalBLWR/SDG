@@ -26,27 +26,25 @@ func setup( e : Enemy, b : Blackboard ) -> void:
 	# After the loop, so only the first state is entered, and only once
 	if(current_state):
 		current_state.enter()
-	pass
-	
-	
+
+
 func change_state( new_state : EnemyState ) -> void:
 	if(!new_state):
 		return
-	
+
 	if(new_state == current_state):
 		current_state.re_enter()
 		return
-	
+
 	if(current_state):
 		current_state.exit()
-	
+
 	states.push_front( new_state )
 	current_state.enter()
-	
+
 	if(enemy):
 		enemy.decision_engine.current_state = new_state
 	states.resize( 2 )
-	pass
 
 
 # Called by the enemy every physics frame. Only the current state runs

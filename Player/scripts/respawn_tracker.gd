@@ -86,7 +86,7 @@ func respawn(damage : float = 0.0) -> void:
 
 
 func _move_to_safe_position() -> void:
-	player.global_position = safe_position
+	player.teleport(safe_position)
 	player.velocity = Vector2.ZERO
 	player.attack_area.set_active(false)
 

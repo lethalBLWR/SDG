@@ -361,13 +361,13 @@ scale = Vector2(0.705, 0.705)
 z_index = 256
 position = Vector2(30, -546)
 script = ExtResource("bounds")
-width = 5632
+width = 5592
 height = 552
 
 [node name="CameraZone" parent="." unique_id=1176525146 instance=ExtResource("zone")]
 z_index = 256
 position = Vector2(55, -504)
-width = 5632
+width = 5568
 height = 512
 zoom_amount = 0.95
 

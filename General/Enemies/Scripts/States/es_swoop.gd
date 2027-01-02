@@ -5,9 +5,6 @@ class_name ESSwoop extends EnemyState
 
 
 #region / constant variables
-# The player's position is at their feet, so aim this much higher
-const PLAYER_CENTER : Vector2 = Vector2(0, -59)
-
 # Touching something in the first moment doesn't count as flying into it
 const START_TIME : float = 0.15
 #endregion
@@ -42,7 +39,7 @@ func enter() -> void:
 	# The aim is locked here, so moving away dodges it
 	var way : Vector2 = Vector2.ZERO
 	if(blackboard.target):
-		way = blackboard.target.global_position + PLAYER_CENTER - enemy.global_position
+		way = blackboard.target.global_position + Player.CENTER - enemy.global_position
 
 	if(way.x * blackboard.dir < 0):
 		enemy.change_dir(signf(way.x))

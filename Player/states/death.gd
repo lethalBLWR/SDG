@@ -6,11 +6,6 @@ const DEATH_AUDIO = preload("res://Assets/audio/player/death.wav")
 #endregion
 
 
-#what happens when the state is initialized?
-func init() -> void:
-	pass
-
-
 #what happens when we enter this state?
 func enter() -> void:
 	# Freeze the player where they died: no movement, no gravity, no turning around.

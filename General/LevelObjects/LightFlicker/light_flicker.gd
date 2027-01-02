@@ -23,4 +23,3 @@ func flicker() -> void:
 func _ready() -> void:
 	og_energy = energy
 	flicker()
-	pass

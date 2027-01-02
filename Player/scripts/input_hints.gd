@@ -149,7 +149,6 @@ func _ready() -> void:
 	Messages.tutorial_prompt_entered.connect(_on_tutorial_prompt_entered)
 	Messages.tutorial_prompt_exited.connect(_on_tutorial_prompt_exited)
 	Input.joy_connection_changed.connect(_on_joy_connection_changed)
-	pass
 
 
 func _on_joy_connection_changed(device_id : int, connected : bool) -> void:
@@ -163,8 +162,6 @@ func _on_joy_connection_changed(device_id : int, connected : bool) -> void:
 		controller_checked = false
 		refresh_hint()
 
-	pass
-
 
 func _input(event: InputEvent) -> void:
 	if(event is InputEventKey || event is InputEventMouseButton):
@@ -177,13 +174,10 @@ func _input(event: InputEvent) -> void:
 		controller_type = type_from_device(event.device)
 		refresh_hint()
 
-	pass
-
 
 func _on_hint_changed(hint : String) -> void:
 	current_hint = hint
 	refresh_hint()
-	pass
 
 
 func _on_tutorial_prompt_entered(prompt : TutorialPrompt) -> void:
@@ -211,8 +205,6 @@ func refresh_hint() -> void:
 		sprite_2d.frame = HINT_MAP[controller_type].get(current_hint, 0)
 	elif(show_tutorial):
 		_fill_tutorial_row(active_prompts.back())
-
-	pass
 
 
 # Builds the "Dash -> [SHIFT]" row from the prompt's text and actions

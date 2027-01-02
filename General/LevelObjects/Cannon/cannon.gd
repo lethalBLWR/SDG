@@ -13,9 +13,6 @@ signal destroyed
 # How far the barrel kicks back after a shot, in pixels
 const RECOIL : float = 10.0
 
-# The player's position is at their feet, so aim this much higher
-const PLAYER_CENTER : Vector2 = Vector2(0, -59)
-
 # Dark purple, for the circle that shows Fire Range
 const RANGE_COLOR : Color = Color("#5A189A")
 const RANGE_FILL_ALPHA : float = 0.2
@@ -130,7 +127,7 @@ func _physics_process(delta: float) -> void:
 			return
 
 		if(aim_at_player):
-			var target : Vector2 = player.global_position + PLAYER_CENTER
+			var target : Vector2 = player.global_position + Player.CENTER
 			barrel.global_rotation = (target - barrel.global_position).angle()
 			limit_turn()
 
@@ -181,6 +178,7 @@ func fire() -> void:
 	# cannon is attached to something like a moving platform
 	projectile.top_level = true
 	projectile.global_position = muzzle.global_position
+	projectile.reset_physics_interpolation()
 
 	projectile.attack_area.damage = damage
 	projectile.shooter = self
@@ -251,7 +249,7 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 func destroy() -> void:
 	is_destroyed = true
 	if(stays_destroyed):
-		SaveManager.persistent_data[unique_name()] = "destroyed"
+		SaveManager.persistent_data[SaveManager.get_save_id(self)] = "destroyed"
 
 	destroyed.emit()
 
@@ -265,10 +263,4 @@ func destroy() -> void:
 
 # True if it was destroyed on an earlier visit, so it doesn't come back. Also used by switch.gd
 func was_destroyed_before() -> bool:
-	return stays_destroyed && SaveManager.persistent_data.get(unique_name(), "") == "destroyed"
-
-
-# An ID for the save file, made from the level and where this cannon sits in it.
-# Renaming or re-parenting a cannon gives it a new ID
-func unique_name() -> String:
-	return ResourceUID.path_to_uid(owner.scene_file_path) + "/" + str(owner.get_path_to(self))
+	return stays_destroyed && SaveManager.persistent_data.get(SaveManager.get_save_id(self), "") == "destroyed"

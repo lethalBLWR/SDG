@@ -56,8 +56,10 @@ func _ready() -> void:
 	icon.frame = ROWS[ability] * FRAMES_PER_ABILITY
 	colored.modulate = OFF_COLOR
 
-	body_entered.connect(_on_body_entered)
-	body_exited.connect(_on_body_exited)
+	var listener : InteractListener = InteractListener.new()
+	listener.interacted.connect(_on_player_interacted)
+	add_child(listener)
+	listener.watch(self)
 
 
 # Looks at the player instead of only reacting to the button, so the icon is also right
@@ -91,34 +93,6 @@ func update_color() -> void:
 
 	color_tween = create_tween()
 	color_tween.tween_property(colored, "modulate", new_color, FADE_TIME)
-
-
-func _on_body_entered(body : Node2D) -> void:
-	if(body is not Player):
-		return
-
-	# Deferred, because a fast dash can leave one station and enter the next in the same
-	# frame. Then the old one would hide this hint again
-	Messages.input_hint_changed.emit.call_deferred("interact")
-
-	if(!Messages.player_interacted.is_connected(_on_player_interacted)):
-		Messages.player_interacted.connect(_on_player_interacted)
-
-
-func _on_body_exited(body : Node2D) -> void:
-	if(body is Player):
-		stop_listening()
-
-
-# The player survives scene changes, so take the hint down with the level
-func _exit_tree() -> void:
-	stop_listening()
-
-
-func stop_listening() -> void:
-	if(Messages.player_interacted.is_connected(_on_player_interacted)):
-		Messages.player_interacted.disconnect(_on_player_interacted)
-		Messages.input_hint_changed.emit("")
 
 
 func _on_player_interacted(player : Player) -> void:

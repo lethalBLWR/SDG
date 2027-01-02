@@ -61,15 +61,13 @@ func _ready() -> void:
 		return
 
 	# Broken earlier, so don't bring it back
-	if(save_when_broken && SaveManager.persistent_data.get(unique_name(), "") == "broken"):
+	if(save_when_broken && SaveManager.persistent_data.get(SaveManager.get_save_id(self), "") == "broken"):
 		queue_free()
 		return
 
 	for c in get_children():
 		if(c is DamageArea):
 			c.damage_taken.connect(_on_damage_taken)
-
-	pass
 
 
 # Every hit counts as one, no matter how much damage the weapon does
@@ -99,7 +97,7 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 
 		# Kept in the save file the next time the player uses a save point
 		if(save_when_broken):
-			SaveManager.persistent_data[unique_name()] = "broken"
+			SaveManager.persistent_data[SaveManager.get_save_id(self)] = "broken"
 
 		destroyed.emit()
 
@@ -107,16 +105,6 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 		tween.tween_property(self, "modulate", Color(modulate, 0), 0.4)
 		await tween.finished
 		queue_free()
-
-
-# Builds an ID like "uid://abc123/Walls/Breakable" from the level and where
-# this node sits in it, so the save file can tell breakables apart.
-# Renaming or re-parenting a breakable gives it a new ID
-func unique_name() -> String:
-	# Made by code instead of placed in a level
-	if(owner == null):
-		return str(get_path())
-	return ResourceUID.path_to_uid(owner.scene_file_path) + "/" + str(owner.get_path_to(self))
 
 
 func _spawn_particles(list : Array[HitParticleSettings], pos : Vector2, dir : Vector2) -> void:
@@ -261,8 +249,6 @@ func clear_collision() -> void:
 	for c in get_children():
 		if(c is StaticBody2D):
 			c.queue_free()
-
-	pass
 
 
 func _check_for_damage_area() -> bool:

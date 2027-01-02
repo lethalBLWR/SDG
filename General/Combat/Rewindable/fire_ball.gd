@@ -19,9 +19,10 @@ func _ready() -> void:
 	flame.frame = randi_range(0, 4)
 
 
-# The flame is drawn pointing up, so turn it to trail behind the ball. Every frame,
+# The flame is drawn pointing up, so turn it to trail behind the ball. Every step,
 # because a reflected ball can keep turning
-func _process(_delta : float) -> void:
+func _physics_process(delta : float) -> void:
+	super(delta)
 	flame_pivot.rotation = velocity.angle() - PI / 2.0
 
 

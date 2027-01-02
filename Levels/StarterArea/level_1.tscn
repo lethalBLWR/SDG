@@ -9466,7 +9466,6 @@ position = Vector2(213.8213, -1123.5625)
 rotation = 0.2617994
 scale = Vector2(2.1711853, 2.1507158)
 color = Color(0.926145, 0.99, 0.5643, 1)
-shadow_enabled = true
 texture = ExtResource("12_4vkce")
 offset = Vector2(0, 256)
 

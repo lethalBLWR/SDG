@@ -10,5 +10,3 @@ func _ready() -> void:
 
 	# Layer 9 (Hazard) lets the respawn system stay away from this area
 	set_collision_layer_value(9, true)
-
-	pass

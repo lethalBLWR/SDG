@@ -28,11 +28,6 @@ var rewind_queued : bool = false
 #endregion
 
 
-#what happens when the state is initialized?
-func init() -> void:
-	pass
-
-
 #what happens when we enter this state?
 func enter() -> void:
 	#Play animation

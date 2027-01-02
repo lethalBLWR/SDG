@@ -3,7 +3,6 @@ extends Node
 enum REVERB_TYPE {NONE, SMALL, MEDIUM, LARGE}
 
 
-
 signal player_made_sound(pos : Vector2, volume : float)
 #region / export variables
 @export var ui_focus_audio : AudioStream
@@ -28,7 +27,7 @@ var audio_index : int = 0
 @onready var music_1: AudioStreamPlayer = %Music
 @onready var music_2: AudioStreamPlayer = %Music2
 @onready var ui: AudioStreamPlayer = %UI
-@onready var total_audio_players: int = 32 
+@onready var total_audio_players: int = 32
 #endregion
 
 
@@ -40,7 +39,6 @@ func _ready() -> void:
 		add_child(audio_player)
 		audio_player.bus = ("SFX")
 		audio_pool.append(audio_player)
-	pass
 
 
 func play_music(audio : AudioStream) -> void:
@@ -68,7 +66,6 @@ func play_music(audio : AudioStream) -> void:
 	fade_track_in(next_player)
 
 	current_track = next_track
-	pass
 
 
 # Fades out the current track and leaves nothing playing
@@ -112,16 +109,12 @@ func play_ui_audio(audio : AudioStream) -> void:
 	if(ui_audio_player):
 		ui_audio_player.play_stream(audio)
 
-	pass
-
-
-
 
 func play_spatial_sound(
-	audio : AudioStream, 
-	pos : Vector2, 
+	audio : AudioStream,
+	pos : Vector2,
 	ignore_pool : bool = false,
-	was_player : bool = false, 
+	was_player : bool = false,
 	volume : float = 0.5
 	) -> void:
 
@@ -135,7 +128,7 @@ func play_spatial_sound(
 
 		ap.finished.connect(ap.queue_free)
 		ap.play()
-	else: 
+	else:
 		var ap : AudioStreamPlayer2D = audio_pool[audio_index]
 		ap.global_position = pos
 		ap.stream = audio
@@ -146,8 +139,6 @@ func play_spatial_sound(
 		audio_index = wrapi(audio_index + 1, 0, audio_pool.size())
 	if(was_player):
 		player_made_sound.emit(pos, volume)
-
-
 
 
 func set_reverb(type : REVERB_TYPE) -> void:
@@ -170,38 +161,32 @@ func set_reverb(type : REVERB_TYPE) -> void:
 			reverb_fx.room_size = 0.8
 			AudioServer.set_bus_effect_enabled(1, 0, true)
 
-	pass
-
 
 #region // UI functions
 func ui_focus_change() -> void:
 	play_ui_audio(ui_focus_audio)
-	pass
 
 
 func ui_select_change() -> void:
 	play_ui_audio(ui_select_audio)
-	pass
 
 
 func ui_cancel() -> void:
 	play_ui_audio(ui_cancel_audio)
-	pass
 
 
 func ui_success() -> void:
 	play_ui_audio(ui_success_audio)
-	pass
 
 
 func ui_error() -> void:
 	play_ui_audio(ui_error_audio)
-	pass
 
 #endregion
 
 
 func setup_button_audio(node : Node) -> void:
-	for c in node.find_children("*", "Button"):
+	# false = also finds buttons that were made by code, like the runes in the save point's menu
+	for c in node.find_children("*", "Button", true, false):
 		c.pressed.connect(ui_select_change)
 		c.focus_entered.connect(ui_focus_change)

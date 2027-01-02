@@ -7,14 +7,8 @@ class_name PlayerSensor extends Area2D
 
 
 signal player_entered
-signal player_exited 
-signal started_searching 
-
-
-#region / constant variables
-# The player's position is at their feet, so look this much higher
-const PLAYER_CENTER : Vector2 = Vector2(0, -59)
-#endregion
+signal player_exited
+signal started_searching
 
 
 #region / export variables
@@ -55,7 +49,7 @@ var player_in_shape : bool = false
 func _ready() -> void:
 	set_collision_mask_value(1, false)
 	set_collision_layer_value(1, false)
-	
+
 	if(owner is Enemy):
 		enemy = owner
 		set_collision_mask_value(5, true)
@@ -67,18 +61,18 @@ func _ready() -> void:
 		set_physics_process(false)
 
 
-func _on_body_entered(n : Node2D) -> void: 
+func _on_body_entered(n : Node2D) -> void:
 	if(n is Player):
 		player_in_shape = true
 
 
-func _on_body_exited(n : Node2D) -> void: 
+func _on_body_exited(n : Node2D) -> void:
 	if(n is Player):
 		player_in_shape = false
 
 
-func _on_direction_changed(dir : float) -> void: 
-	if(dir < 0): 
+func _on_direction_changed(dir : float) -> void:
+	if(dir < 0):
 		scale.x = -1
 	elif(dir > 0):
 		scale.x = 1
@@ -123,7 +117,7 @@ func forget_player() -> void:
 
 
 func can_see(player : Player) -> bool:
-	var spot : Vector2 = player.global_position + PLAYER_CENTER
+	var spot : Vector2 = player.global_position + Player.CENTER
 
 	# Has to be in the shape to get noticed. After that only the distance counts, so
 	# jumping over the enemy doesn't make it forget the player
@@ -141,7 +135,7 @@ func can_see(player : Player) -> bool:
 	return get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
 
 
-func _on_player_sound(pos : Vector2, volume : float) -> void: 
+func _on_player_sound(pos : Vector2, volume : float) -> void:
 	# Already knows where the player is
 	if(!use_audio_sensor || enemy.blackboard.target):
 		return

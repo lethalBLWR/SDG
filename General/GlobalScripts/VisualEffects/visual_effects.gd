@@ -19,7 +19,6 @@ func _create_dust_effect(pos : Vector2) -> DustEffect:
 func jump_dust(pos : Vector2) -> void:
 	var dust : DustEffect = _create_dust_effect(pos)
 	dust.start(DustEffect.TYPE.JUMP)
-	pass
 
 
 func land_dust(pos : Vector2) -> void:
@@ -30,15 +29,14 @@ func land_dust(pos : Vector2) -> void:
 func hit_dust(pos : Vector2) -> void:
 	var dust : DustEffect = _create_dust_effect(pos)
 	dust.start(DustEffect.TYPE.HIT)
-	pass
 
 
 func hit_particles(pos : Vector2, dir : Vector2, settings : HitParticleSettings ) -> void:
 	var particles : HitParticles = HIT_PARTICLES.instantiate()
 	add_child(particles)
 	particles.global_position = pos
+	particles.reset_physics_interpolation()
 	particles.start(dir, settings)
-	pass
 
 
 # A small flash of light. size = how long its points are, in pixels
@@ -46,6 +44,7 @@ func glint(pos : Vector2, color : Color, size : float) -> void:
 	var new_glint : Glint = Glint.new()
 	add_child(new_glint)
 	new_glint.global_position = pos
+	new_glint.reset_physics_interpolation()
 
 	# In front of the player, which has a z_index of 1
 	new_glint.z_index = 2

@@ -29,8 +29,14 @@ func enter() -> void:
 
 func physics_update(_delta : float) -> void:
 	enemy.velocity = Vector2.ZERO
-	if(found_home):
-		enemy.global_position = home
+	if(!found_home):
+		return
+
+	# The first time it can be far below the ceiling, so don't draw it flying up there
+	var is_far_away : bool = !is_at_home()
+	enemy.global_position = home
+	if(is_far_away):
+		enemy.reset_physics_interpolation()
 
 
 # The decision engine calls this before the first decision, so the home is always known,

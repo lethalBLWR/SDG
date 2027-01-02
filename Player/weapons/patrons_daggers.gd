@@ -39,6 +39,7 @@ func start_swing(_is_held : bool) -> void:
 	is_other_hand = !is_other_hand
 
 
+
 func get_sheet_row() -> int:
 	if(is_other_hand):
 		return other_hand_row
@@ -47,7 +48,7 @@ func get_sheet_row() -> int:
 
 
 func on_hit(damage_area : DamageArea) -> void:
-	# Walls and cannons don't count
+	# Walls and cannons don't 
 	if(!damage_area.gives_resources):
 		return
 

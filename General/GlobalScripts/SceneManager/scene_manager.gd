@@ -27,7 +27,6 @@ func _ready() -> void:
 	current_scene_uid = ResourceUID.path_to_uid(current_scene)
 	scene_entered.emit(current_scene_uid)
 	load_scene_finished.emit()
-	pass
 
 
 func transition_scene(new_scene : String, target_area : String,
@@ -88,18 +87,12 @@ func get_fade_pos(direction : String) -> Vector2:
 
 	match direction:
 		"left":
-			position *= Vector2(-1,0)
-
-	match direction:
+			position *= Vector2(-1, 0)
 		"right":
-			position *= Vector2(1,0)
-
-	match direction:
+			position *= Vector2(1, 0)
 		"up":
-			position *= Vector2(0,-1)
-
-	match direction:
+			position *= Vector2(0, -1)
 		"down":
-			position *= Vector2(0,1)
+			position *= Vector2(0, 1)
 
 	return position

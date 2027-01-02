@@ -26,7 +26,6 @@ const HURT_SOUND = preload("res://Assets/audio/player/aargh.wav")
 #what happens when the state is initialized?
 func init() -> void:
 	damage_area.damage_taken.connect(_on_damage_taken)
-	pass
 
 
 #what happens when we enter this state?
@@ -37,12 +36,6 @@ func enter() -> void:
 	time = knockback_duration
 	damage_area.make_invulnerable(invulnerable_duration)
 	Audio.play_spatial_sound(HURT_SOUND, player.global_position, false, true, 0.4)
-	pass
-
-
-#what happens when we exit this state?
-func exit() -> void:
-	pass
 
 
 #what happens when an input is pressed?
@@ -84,5 +77,3 @@ func _on_damage_taken(attack_area : AttackArea) -> void:
 		dir = 1.0
 	else:
 		dir = -1.0
-
-	pass

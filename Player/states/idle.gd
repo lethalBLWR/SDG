@@ -1,11 +1,6 @@
 class_name PlayerStateIdle extends PlayerState
 
 
-#what happens when the state is initialized?
-func init() -> void:
-	pass
-
-
 #what happens when we enter this state?
 func enter() -> void:
 	#Play animation
@@ -15,21 +10,11 @@ func enter() -> void:
 	player.dash_count = 0
 
 
-#what happens when we exit this state?
-func exit() -> void:
-	pass
-
-
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
-	if(_event.is_action_pressed("dash") && player._can_dash()):
-		return dash
-
-	if(_event.is_action_pressed("attack")):
-		return attack
-
-	if(_event.is_action_pressed("rewind")):
-		return rewind
+	var action_state : PlayerState = get_action_state(_event)
+	if(action_state):
+		return action_state
 
 	if(_event.is_action_pressed("jump")):
 		return jump

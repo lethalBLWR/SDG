@@ -64,7 +64,6 @@ func _ready() -> void:
 	visible = false
 	monitorable = false
 	monitoring = false
-	pass
 
 
 func _on_body_entered(body : Node2D) -> void:
@@ -95,7 +94,6 @@ func _end_attack(id : int) -> void:
 func set_active(value : bool = true) -> void:
 	monitoring = value
 	visible = value
-	pass
 
 
 func flip(direction_x : float) -> void:

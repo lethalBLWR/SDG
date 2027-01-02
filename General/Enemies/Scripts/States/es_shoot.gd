@@ -30,12 +30,6 @@ class_name ESShoot extends ESAttack
 #endregion
 
 
-#region / constant variables
-# The player's position is at their feet, so aim this much higher
-const PLAYER_CENTER : Vector2 = Vector2(0, -59)
-#endregion
-
-
 #region / standard variables
 var shots_fired : int = 0
 #endregion
@@ -60,6 +54,7 @@ func fire() -> void:
 	# A sibling and not a child, so shots don't move with the enemy, and stay when it dies
 	enemy.add_sibling(projectile)
 	projectile.global_position = enemy.global_position + Vector2(get_reach() * blackboard.dir, muzzle.y)
+	projectile.reset_physics_interpolation()
 
 	projectile.attack_area.damage = damage
 	projectile.shooter = enemy
@@ -84,7 +79,7 @@ func get_direction(from : Vector2) -> Vector2:
 	direction.x *= blackboard.dir
 
 	if(aim_at_player && blackboard.target):
-		direction = from.direction_to(blackboard.target.global_position + PLAYER_CENTER)
+		direction = from.direction_to(blackboard.target.global_position + Player.CENTER)
 
 		# Never backwards, if the player jumped over it during the wind-up
 		if(direction.x * blackboard.dir < 0):

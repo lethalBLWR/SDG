@@ -22,6 +22,8 @@ func start(type : TYPE) -> void:
 			position.y -= 14
 			rotation_degrees = randi_range(0,3) * 90
 
+	# It was just put here, so don't draw it sliding in from somewhere else
+	reset_physics_interpolation()
 	animation_player.play(anim_name)
 
 	await animation_player.animation_finished

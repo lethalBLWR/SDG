@@ -61,6 +61,10 @@ const LOCK_SPEED : float = 4.0
 var wave_number : int = 0
 var enemies_left : int = 0
 
+# The ones that are in the level right now, and the pits they could be knocked into
+var enemies : Array[Enemy] = []
+var pits : Array[OutOfBounds] = []
+
 var spawn_points : Array[Marker2D] = []
 var last_point : Marker2D
 var start_area : Area2D
@@ -94,7 +98,7 @@ func _ready() -> void:
 		elif(c is Area2D):
 			start_area = c
 
-	if(stays_cleared && SaveManager.persistent_data.get(unique_name(), "") == "cleared"):
+	if(stays_cleared && SaveManager.persistent_data.get(SaveManager.get_save_id(self), "") == "cleared"):
 		status_label.text = ""
 		open_doors_at_once()
 		return
@@ -102,6 +106,9 @@ func _ready() -> void:
 	if(waves.is_empty() || spawn_points.is_empty()):
 		push_warning("EnemyRush needs at least one wave and one Marker2D child")
 		return
+
+	for c in owner.find_children("*", "OutOfBounds"):
+		pits.append(c)
 
 	if(start_marker):
 		start_marker.started.connect(start_countdown)
@@ -122,6 +129,16 @@ func _process(delta : float) -> void:
 
 	RushRun.add_time(timed_room, delta)
 	update_time()
+
+
+# An enemy in a pit can't be reached, so without this the wave would never end
+func _physics_process(_delta : float) -> void:
+	# A copy, because burn_up() removes the enemy from the list
+	for enemy in enemies.duplicate():
+		for pit in pits:
+			if(pit.has_caught(enemy)):
+				enemy.burn_up()
+				break
 
 
 #region // Starting and finishing
@@ -167,12 +184,6 @@ func open_doors_at_once() -> void:
 	for c in get_children():
 		if(c is Door && !c.is_bridge):
 			c.open_at_once()
-
-
-# Builds an ID like "uid://abc123/EnemyRush", so the save file can tell rushes apart.
-# Renaming or re-parenting a rush gives it a new ID
-func unique_name() -> String:
-	return ResourceUID.path_to_uid(owner.scene_file_path) + "/" + str(owner.get_path_to(self))
 #endregion
 
 
@@ -204,7 +215,8 @@ func start_wave() -> void:
 		tween.tween_callback(spawn_enemy.bind(enemy_scene))
 
 
-func _on_enemy_killed() -> void:
+func _on_enemy_killed(enemy : Enemy) -> void:
+	enemies.erase(enemy)
 	enemies_left -= 1
 	update_status()
 
@@ -239,7 +251,7 @@ func finish(player : Player) -> void:
 
 	# Kept in the save file the next time the player uses a save point
 	if(stays_cleared):
-		SaveManager.persistent_data[unique_name()] = "cleared"
+		SaveManager.persistent_data[SaveManager.get_save_id(self)] = "cleared"
 		fade_status()
 
 	if(finishes_challenge != "none"):
@@ -305,11 +317,13 @@ func spawn_enemy(enemy_scene : PackedScene) -> void:
 
 	var enemy : Enemy = enemy_scene.instantiate()
 	enemy.face_left_on_start = player.global_position.x < point.global_position.x
-	enemy.was_killed.connect(_on_enemy_killed)
+	enemy.was_killed.connect(_on_enemy_killed.bind(enemy))
 
 	# A sibling and not a child, so the enemy and its coins are a part of the level
 	add_sibling(enemy)
 	enemy.global_position = point.global_position
+	enemy.reset_physics_interpolation()
+	enemies.append(enemy)
 
 	VisualEffects.hit_dust(point.global_position)
 	hunt_player(enemy, player)

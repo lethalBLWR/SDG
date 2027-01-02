@@ -56,18 +56,20 @@ func _ready() -> void:
 
 func _on_new_scene_ready(target_name : String, offset : Vector2) -> void:
 	if(target_name == name):
-		var player : Node = get_tree().get_first_node_in_group("Player")
+		var player : Player = get_tree().get_first_node_in_group("Player")
 
 		# An exit over a hole would drop the player straight back down. Give it a
 		# Marker2D child named "ArrivalSpot" to choose where they stand instead
 		var spot : Node2D = get_node_or_null("ArrivalSpot")
 		if(spot):
-			player.global_position = spot.global_position
+			player.teleport(spot.global_position)
 			return
 
 		player.global_position = global_position + offset
 		_move_out_of_area(player)
-	pass
+
+		# So the player isn't drawn sliding here from where they were in the last level
+		player.reset_physics_interpolation()
 
 
 # Moves the player into the level until their whole body is outside of the Area2D.
@@ -106,7 +108,6 @@ func _on_load_scene_finished() -> void:
 	await get_tree().physics_frame
 
 	area_2d.monitoring = true
-	pass
 
 
 func _on_player_entered(player: Node2D) -> void:
@@ -157,8 +158,6 @@ func apply_area_settings() -> void:
 			area_2d.scale.y = -1
 		else:
 			area_2d.scale.y = 1
-
-	pass
 
 
 func get_offset(player : Node2D) -> Vector2:

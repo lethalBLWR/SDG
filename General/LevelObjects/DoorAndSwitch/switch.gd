@@ -43,6 +43,9 @@ var is_open : bool = false
 
 # Cannons Defeated only: how many are still standing
 var cannons_left : int = 0
+
+# Interact only, empty for the other triggers
+var listener : InteractListener
 #endregion
 
 
@@ -60,7 +63,7 @@ func _ready() -> void:
 	if(Engine.is_editor_hint()):
 		return
 
-	if(SaveManager.persistent_data.get_or_add(unique_name(), "closed") == "open"):
+	if(SaveManager.persistent_data.get_or_add(SaveManager.get_save_id(self), "closed") == "open"):
 		set_open()
 
 		# The room was already beaten, so its cannons don't come back
@@ -80,29 +83,16 @@ func _ready() -> void:
 		area_2d.set_collision_mask_value(Rewindable.REWINDABLE_LAYER, true)
 		area_2d.area_entered.connect(_on_shot_entered)
 	else:
-		area_2d.body_entered.connect(_on_player_entered)
-		area_2d.body_exited.connect(_on_player_exited)
+		listener = InteractListener.new()
+		listener.interacted.connect(_on_player_interacted)
+		add_child(listener)
+		listener.watch(area_2d)
 
 
 func _check_ability() -> void:
 	var player : Player = get_tree().get_first_node_in_group("Player")
 	if(player && player.get(needed_ability)):
 		activate()
-
-
-func _on_player_entered(node : Node2D) -> void:
-	if(node is not Player):
-		return
-
-	Messages.input_hint_changed.emit("interact")
-	if(!Messages.player_interacted.is_connected(_on_player_interacted)):
-		Messages.player_interacted.connect(_on_player_interacted)
-
-
-func _on_player_exited(node : Node2D) -> void:
-	if(node is not Player):
-		return
-	_stop_listening()
 
 
 func _on_player_interacted(player : Player) -> void:
@@ -165,7 +155,7 @@ func activate() -> void:
 		return
 
 	Audio.play_spatial_sound(DOOR_SWITCH_AUDIO, global_position)
-	SaveManager.persistent_data[unique_name()] = "open"
+	SaveManager.persistent_data[SaveManager.get_save_id(self)] = "open"
 
 	if(finishes_challenge != "none"):
 		SaveManager.finish_challenge(finishes_challenge)
@@ -180,16 +170,10 @@ func set_open() -> void:
 
 	# Stop listening right away instead of relying on body_exited
 	# firing when the Area2D is deleted
-	_stop_listening()
+	if(listener):
+		listener.stop()
+
 	switch_node.queue_free()
-
-
-# Hides the interact hint and stops reacting to the interact button.
-# Safe to call more than once.
-func _stop_listening() -> void:
-	if(Messages.player_interacted.is_connected(_on_player_interacted)):
-		Messages.player_interacted.disconnect(_on_player_interacted)
-		Messages.input_hint_changed.emit("")
 
 
 func _apply_flip() -> void:
@@ -206,10 +190,3 @@ func _apply_flip() -> void:
 
 	if(flip_vertical):
 		switch_node.scale.y *= -1
-
-
-# Builds an ID like "uid://abc123/Doors/Door/Switch" from the level and where this
-# switch sits in it, so its open/closed state can be saved.
-# Renaming or re-parenting a switch gives it a new ID
-func unique_name() -> String:
-	return ResourceUID.path_to_uid(owner.scene_file_path) + "/" + str(owner.get_path_to(self))

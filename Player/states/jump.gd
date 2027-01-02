@@ -4,12 +4,6 @@ class_name PlayerStateJump extends PlayerState
 const JUMP_AUDIO = preload("res://Assets/audio/player/jump.wav")
 
 
-
-#what happens when the state is initialized?
-func init() -> void:
-	pass
-
-
 #what happens when we enter this state?
 func enter() -> void:
 	if(player.is_on_floor()):
@@ -24,7 +18,7 @@ func enter() -> void:
 
 	#player.velocity.y = -player.jump_velocity * 1.1
 	#jump_audio.play()
-	
+
 	do_jump()
 
 	# Buffered jump (pressed while falling) but the button was already
@@ -33,21 +27,11 @@ func enter() -> void:
 		player.velocity.y *= 0.5
 
 
-#what happens when we exit this state?
-func exit() -> void:
-	pass
-
-
 #what happens when an input is pressed?
 func handle_input(_event : InputEvent) -> PlayerState:
-	if(_event.is_action_pressed("dash") && player._can_dash()):
-		return dash
-
-	if(_event.is_action_pressed("attack")):
-		return attack
-
-	if(_event.is_action_pressed("rewind")):
-		return rewind
+	var action_state : PlayerState = get_action_state(_event)
+	if(action_state):
+		return action_state
 
 	# Double jump while still rising. Calls do_jump() directly because
 	# change_state() ignores a switch to the state we're already in
@@ -99,8 +83,6 @@ func set_jump_frame() -> void:
 	frame = clampf(frame, 0.0, 1.0)
 
 	player.animation_player.seek(frame, true)
-
-	pass
 
 
 func do_jump() -> void:

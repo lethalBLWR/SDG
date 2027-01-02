@@ -11,9 +11,6 @@ extends Node
 @onready var spell_attuned: TextureRect = %Attuned
 
 
-
-
-
 func _ready() -> void:
 	update_list()
 
@@ -33,8 +30,3 @@ func update_list() -> void:
 	ability_weapon_swap.visible = player.weapon_swap
 	spell_radiate.visible = player.weapon_swap
 	spell_attuned.visible = player.weapon_swap
-	pass
-
-	
-	
-	pass
